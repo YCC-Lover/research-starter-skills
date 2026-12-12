@@ -31,7 +31,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / 'skills/rsk-research-workflow/scripts'
 TEST_ROOT = Path(os.environ.get('RSK_PRESENTATION_TEST_ROOT', tempfile.gettempdir())).resolve()
-PINNED_COMMIT = '5e8856be0da8e6bc85c4aa28acc614478f7b7137'
+PINNED_COMMIT = 'f266a32917550b9adbeff692883c3068f8732c4a'
 HOST_RUN = subprocess.run
 
 
@@ -1114,6 +1114,18 @@ class PresentationRunnerTests(RetainedFixtures):
                     PRESENTATIONS.run_tool(name, [], self.work, **options)
         self.prepare.assert_not_called()
         self.launch.assert_not_called()
+
+    def test_ocr_model_fetch_requires_explicit_network_authorization(self):
+        for operation in ('scan', 'merge-base'):
+            with self.subTest(operation=operation), self.assertRaisesRegex(ValueError, 'allow-network'):
+                PRESENTATIONS.run_tool('image_ocr.py', [operation], self.work)
+        self.prepare.assert_not_called()
+        self.launch.assert_not_called()
+        for name, operation, online in [('image_ocr.py', 'text-layer', False),
+                                        ('image_ocr.py', 'scan', True),
+                                        ('image_layers.py', '--help', False)]:
+            self.assertEqual(PRESENTATIONS.run_tool(name, [operation], self.work, allow_network=online), 7)
+            self.assertEqual(self.tool_arguments(name), [operation])
 
     def test_url_arguments_require_network_permission_even_for_local_tools(self):
         for url in ('http://example.invalid/source', 'https://example.invalid/source',

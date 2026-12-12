@@ -93,6 +93,14 @@ class InstallTests(unittest.TestCase):
             'rsk-experiments-figures/scripts/check_thermal_data.py',
             'rsk-rebuttal/references/revision-trace.md',
             'rsk-research-workflow/references/rehearsal.md',
+            'research-starter-paper/scripts/research_trace.py',
+            'rsk-research-design/scripts/design_check.py',
+            'rsk-literature/scripts/literature_check.py',
+            'rsk-literature/scripts/library_audit.py',
+            'rsk-experiments-figures/scripts/compare_groups.py',
+            'rsk-paper-writing/scripts/office_guard.py',
+            'rsk-rebuttal/scripts/check_replies.py',
+            'rsk-research-workflow/scripts/check_access.py',
         ]
         for relative in paths:
             self.assertEqual((self.destination / relative).read_bytes(),
@@ -210,6 +218,43 @@ class InstallTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             INSTALLER.install(self.destination, update=True, backup_dir=linked)
         self.assertEqual(list(real.iterdir()), [])
+
+    def test_nested_directory_collision_precedes_any_copy(self):
+        folder = self.destination / NAMES[-1]
+        folder.mkdir(parents=True)
+        (folder / 'references').write_text('keep', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Unsafe destination'):
+            INSTALLER.install(self.destination, update=True, backup_dir=self.work / 'backups')
+        self.assertFalse((self.destination / NAMES[0]).exists())
+
+    def test_backup_failure_does_not_replace_original(self):
+        target = self.destination / NAMES[0] / 'SKILL.md'
+        target.parent.mkdir(parents=True)
+        target.write_text('keep', encoding='utf-8')
+        with patch.object(INSTALLER.shutil, 'copy2', side_effect=lambda src, dst: dst.write_bytes(b'broken')):
+            with self.assertRaisesRegex(ValueError, 'Backup verification failed'):
+                INSTALLER.install(self.destination, update=True, backup_dir=self.work / 'backups')
+        self.assertEqual(target.read_bytes(), b'keep')
+        self.assertFalse((self.destination / INSTALLER.RECEIPT).exists())
+
+    def test_preflight_does_not_authorize_newly_appeared_file(self):
+        first = self.destination / NAMES[0] / 'SKILL.md'
+        extra = self.destination / NAMES[-1] / 'SKILL.md'
+        first.parent.mkdir(parents=True)
+        first.write_text('previous', encoding='utf-8')
+        copy = INSTALLER.shutil.copy2
+
+        def concurrent_copy(src, dst):
+            copy(src, dst)
+            if src == first:
+                extra.parent.mkdir(parents=True)
+                extra.write_bytes(b'unplanned')
+
+        with patch.object(INSTALLER.shutil, 'copy2', side_effect=concurrent_copy):
+            with self.assertRaisesRegex(ValueError, 'Destination changed'):
+                INSTALLER.install(self.destination, update=True, backup_dir=self.work / 'backups')
+        self.assertEqual(extra.read_bytes(), b'unplanned')
+        self.assertFalse((self.destination / INSTALLER.RECEIPT).exists())
 
     def test_catalog_path_must_match_skill_name(self):
         malformed = {'version': '1.0.0', 'skills': [{'name': 'rsk-paper-writing',

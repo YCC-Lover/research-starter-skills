@@ -1,6 +1,6 @@
 interface:
   display_name: "审稿回复与返修"
-  short_description: "逐条回应真实审稿意见，核对证据、实际修改和新增实验的状态"
-  default_prompt: "使用 $rsk-rebuttal，根据审稿意见和稿件准备逐条、有证据的回复。"
+  short_description: "拆分审稿意见并比对新旧稿，定位遗漏、证据缺口与未完成承诺"
+  default_prompt: "使用 $rsk-rebuttal，把每条意见拆成可以回答的问题，对照稿件写逐点回复，标出尚未完成或无法确认的改动。"
 policy:
   allow_implicit_invocation: true

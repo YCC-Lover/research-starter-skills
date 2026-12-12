@@ -1,6 +1,6 @@
 ---
 name: rsk-research-workflow
-description: "准备组会、论文汇报、开题与答辩，支持可编辑 PPTX 制作、既有模板改稿、讲稿与问答演练；也用于会议交流、研究记录与 AI 协作。只要提纲或练习时不启动制稿，现行会议与资助规则另行核验。"
+description: "组会、开题和答辩演练、学术会议、可编辑 PPTX 制作与模板改稿、实验日志、数据和代码可用性声明、AI 协作。只要提纲或互动练习时不制稿；不代投、不自动上传研究材料。"
 ---
 
 # 科研工作流与学术交流
@@ -12,6 +12,7 @@ description: "准备组会、论文汇报、开题与答辩，支持可编辑 PP
 不知从何开始的组会、科研记录或学习任务，按 [引导起步](../research-starter-paper/references/guided-start.md) 推进一个产物并自动保存进度。介绍、交流信和讲稿可按 [自然表达](../rsk-paper-writing/references/prose-editing.md) 匹配作者语气；保留真实称呼、身份、结果及约定，不向正文插入编辑过程。
 
 - 组会、论文汇报、meeting、实验日志和习惯：[科研实践](references/practice.md)。
+- 实验日志到复现包、数据与代码可用性、汇报证据回查：[研究记录与共享](references/records-sharing.md)。声明不等于已公开，不自动测试外链或发布。
 - 学术会议计划、现场交流、研究介绍与会后跟进：[会议参会](references/conferences.md)。
 - 开题、阶段汇报、预答辩和问答训练：[演练与反馈](references/rehearsal.md)。
 - 制作、重构、美化或修改科研 PPT/PPTX，复用模板，补充讲稿、动画与旁白：[科研演示制作](references/presentations.md)。需要真实文件时按该指南执行；提纲、讲解和互动演练不自动启动制作工具。

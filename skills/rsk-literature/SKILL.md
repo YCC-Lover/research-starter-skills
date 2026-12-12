@@ -1,6 +1,6 @@
 ---
 name: rsk-literature
-description: "检索与批判阅读论文，综合证据、核对引用与版本；支持深度调研、系统综述和元分析，以及按用户确认协议进行题摘/全文筛选。用于文献任务，论文章节写作由写作模块承担。"
+description: "找论文、精读图表和公式、批判性综述与元分析、核验 DOI 和更正撤稿、检查 BibTeX/RIS 和 LaTeX 引用。按问题深读或按协议筛选，区分题录匹配、原文支持与研究独立性。"
 ---
 
 # 文献检索、阅读与引用
@@ -12,6 +12,7 @@ description: "检索与批判阅读论文，综合证据、核对引用与版本
 不知道准备什么材料或需要逐步学习时，按 [引导起步](../research-starter-paper/references/guided-start.md) 先从一个片段开始，并在已授权项目自动留存进度。学科证据方式不明时参考 [适配指南](../research-starter-paper/references/discipline-fit.md)。整理后的综述表达可按 [自然表达](../rsk-paper-writing/references/prose-editing.md) 复核，不改引用、观点归属与证据强度。
 
 - 找论文、读论文、复现与阅读卡：[检索和阅读](references/search-reading.md)。
+- 仅问一图一式、双语精读、可复现检索、DOI 版本风险、BibTeX/RIS 和 TeX 文件实查：[从索引到原文](references/verification.md)。在线查询需先确认可外发范围。
 - 引用核验、去重、BibTeX 格式：[引用管理](references/references.md)。
 - 多文献比较、矛盾结论与综述准备：[证据综合](references/synthesis.md)。
 - 深度调研、系统综述、元分析、WHY/HOW/WHAT 对照及题摘/全文筛选：[进阶文献流程](references/advanced-literature.md)。

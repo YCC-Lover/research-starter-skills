@@ -1,0 +1,4 @@
+# Public method paper and its figure correction. Not two independent studies.
+10.1371/journal.pcbi.1005619 Article
+https://doi.org/10.1371/journal.pcbi.1005830 Figure correction
+10.1371/JOURNAL.PCBI.1005619 Duplicate

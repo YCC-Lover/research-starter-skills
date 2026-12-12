@@ -17,8 +17,8 @@ The frozen post-main measurement was executed once on 2026-08-10 against commit
 status 0 with 190 of 190 collected tests passed. The
 [measurement row](measurement-2026-08-10.json) uses zero judges,
 `judge_plan.exception: mechanical_suite`, and `adjudication.applies: false`; its
-[raw transcript](https://github.com/Imbad0202/academic-research-skills/blob/3224a27a2571cefef0fddfd437004cb006f2b0cb/evals/heldout/tortured_phrase_conformance/runs/2026-08-10/raw/pytest-transcript.json) and
-[write-once execution manifest](https://github.com/Imbad0202/academic-research-skills/blob/3224a27a2571cefef0fddfd437004cb006f2b0cb/evals/heldout/tortured_phrase_conformance/runs/2026-08-10/execution-manifest.json) retain the
+[raw transcript](https://github.com/Imbad0202/academic-research-skills/blob/945ab12a08a106dfe58a4233620371295ca59627/evals/heldout/tortured_phrase_conformance/runs/2026-08-10/raw/pytest-transcript.json) and
+[write-once execution manifest](https://github.com/Imbad0202/academic-research-skills/blob/945ab12a08a106dfe58a4233620371295ca59627/evals/heldout/tortured_phrase_conformance/runs/2026-08-10/execution-manifest.json) retain the
 exact execution evidence.
 
 The supported conclusion is only that the pinned deterministic runtime passed the

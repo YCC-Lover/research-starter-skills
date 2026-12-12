@@ -33,6 +33,18 @@ def local_file(root, relative):
     return path
 
 
+def check_readme(text, name):
+    visible = re.sub(r'<!--.*?-->|<details\b[^>]*>.*?</details>|(?:~~~|```).*?(?:~~~|```)',
+                     '', text, flags=re.I | re.S)
+    require(not re.search(r'<details\b', visible, re.I), 'Unclosed details in ' + name)
+    for filename in ('workflow-product.png', 'presentation-native.png'):
+        require(re.search(r'!\[[^\]\n]+\]\(docs/images/' + re.escape(filename) + r'\)', visible),
+                'Missing visible preview in ' + name + ': ' + filename)
+    for anchor in ('quick-start', 'deliverables', 'credits'):
+        require(f'<a name="{anchor}"></a>' in visible and f'](#{anchor})' in visible,
+                'Missing README navigation in ' + name + ': ' + anchor)
+
+
 def validate(root=ROOT):
     root = Path(root).resolve()
     catalog = json.loads((root / 'catalog.json').read_text(encoding='utf-8'))
@@ -97,6 +109,9 @@ def validate(root=ROOT):
     engine_module = importlib.util.module_from_spec(engine_spec)
     engine_spec.loader.exec_module(engine_module)
     engine_result = engine_module.verify_bundle()
+    require(catalog['research_engine']['source_commit'] == engine_result['source_commit']
+            and catalog['research_engine']['registered_modes'] == engine_result['modes'],
+            'Research source or modes differ from the catalog.')
     presentation_script = local_file(root, 'skills/rsk-research-workflow/scripts/research_presentations.py')
     presentation_spec = importlib.util.spec_from_file_location('rsk_presentations_validation', presentation_script)
     presentation_module = importlib.util.module_from_spec(presentation_spec)
@@ -106,8 +121,11 @@ def validate(root=ROOT):
         presentation_result = presentation_module.verify()
     finally:
         sys.path.pop(0)
-    require(catalog['presentation_engine']['source_commit'] == presentation_result['source_commit'],
+    require(catalog['presentation_engine']['source_commit'] == presentation_result['source_commit']
+            and catalog['presentation_engine']['source_version'] == presentation_result['source_version'],
             'Presentation source version differs from the catalog.')
+    for name in ('README.md', 'README_EN.md'):
+        check_readme(local_file(root, name).read_text(encoding='utf-8'), name)
     # Four zero-byte filename fixtures exercise PDF-folder import, not PDF reading.
     # Only exact manifest-bound empty files are exempt; actual documents remain banned.
     empty_pdf_fixtures = {local_file(root, 'skills/research-starter-paper/resources/research-engine/' + name)

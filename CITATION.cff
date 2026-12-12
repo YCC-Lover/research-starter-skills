@@ -2,19 +2,34 @@ cff-version: 1.2.0
 message: "Cite this independent adaptation and acknowledge Research-Starter-Kit separately; see NOTICE.md."
 type: software
 title: Research Starter Skills
-version: 2.1.0
-date-released: 2026-10-31
+version: 2.2.0
+date-released: 2026-12-13
 authors:
   - name: YCC-Lover
 repository-code: https://github.com/YCC-Lover/research-starter-skills
 url: https://github.com/YCC-Lover/research-starter-skills
-abstract: "An unofficial Codex skill bundle independently distilled from Research-Starter-Kit, with a router and six focused research-writing skills."
+abstract: "Seven Codex skills for research training, evidence tracing, literature synthesis, writing, statistical checks, revision and editable presentations. Independently adapted from Research-Starter-Kit."
 keywords:
   - codex-skills
   - research-writing
   - academic-writing
   - research-starter-kit
 references:
+  - type: software
+    title: Academic Research Skills
+    authors:
+      - name: Cheng-I Wu
+    url: https://github.com/Imbad0202/academic-research-skills
+  - type: software
+    title: Humanizer
+    authors:
+      - name: Siqi Chen
+    url: https://github.com/blader/humanizer
+  - type: software
+    title: nature-skills
+    authors:
+      - name: Yuan1z0825
+    url: https://github.com/Yuan1z0825/nature-skills
   - type: software
     title: PPT Master
     authors:

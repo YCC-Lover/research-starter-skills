@@ -1,5 +1,7 @@
 # 科研与论文写作使用示例
 
+想在没有私人材料的情况下先试手？[用一份 CSV 跑通配对、图注和返修核对](worked/checks.md)。在仓库根目录执行 `python scripts/try_examples.py` 即可离线查看七项预设结果。
+
 [返回首页](../README.md) · [下载最新技能包](https://github.com/YCC-Lover/research-starter-skills/releases/latest)
 
 这里有 19 个可以按自己的材料改用的任务提示词，覆盖总入口和六个小 skill。安装七个技能，在 Codex 中附上文件或提供可读取的项目路径，就可以从一个具体交付开始。每个示例都说明输入、提示词和你会拿到的成果。

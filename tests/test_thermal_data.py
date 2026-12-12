@@ -2,6 +2,8 @@ import importlib.util
 import hashlib
 import json
 import tempfile
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -36,6 +38,24 @@ class ThermalTests(unittest.TestCase):
         self.assertEqual(before, self.data.read_bytes())
         self.assertTrue(result['comparison']['unknown_conditions'])
         self.assertEqual(len(list(self.work.iterdir())), 1)
+
+    def test_cli_help_displays_derivative_definition(self):
+        run = subprocess.run([sys.executable, '-B', THERMAL.__file__, '--help'],
+                             capture_output=True, text=True, timeout=15)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn('-d(mass%)/dT', run.stdout)
+
+    def test_unreported_metadata_does_not_hide_known_conflict(self):
+        self.data.write_text('temperature_C,A_pct,B_pct,C_pct\n0,100,100,100\n1,99,98,97\n', encoding='utf-8')
+        result = THERMAL.check_data(self.data, {'samples': {
+            'A_pct': {'atmosphere': 'air'}, 'B_pct': {'atmosphere': 'nitrogen'}}})
+        self.assertIn('atmosphere', result['comparison']['unknown_conditions'])
+        self.assertIn('atmosphere', result['comparison']['different_conditions'])
+
+    def test_invalid_metadata_never_becomes_a_default(self):
+        for value in ([], False, {'samples': {'A_pct': {'independent_repeats': True}}}):
+            with self.assertRaises(ValueError):
+                THERMAL.check_data(self.data, value)
 
     def test_gradient_uses_actual_uneven_temperature_grid(self):
         result = THERMAL.check_data(self.data, derive=True)

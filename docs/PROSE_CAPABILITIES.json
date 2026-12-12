@@ -1,24 +1,13 @@
 {
   "source": {
     "repository": "https://github.com/blader/humanizer",
-    "revision": "8c307f367c91bd974002f10f2be2965d642c13df",
-    "version": "3.1.0",
+    "revision": "a32f24407364c74c812b43c15926d638bee1e072",
+    "version": "4.0.0",
     "license": "MIT",
     "files_sha256": {
-      ".claude-plugin/marketplace.json": "526628a00f86ef02d9c6d49d96c33da4982520df8df4e60126f588de5288a589",
-      ".claude-plugin/plugin.json": "8d51e98f399907cc444e827f23dcc547ed90715679584b68d29be9b480ad0058",
-      ".cursor-plugin/plugin.json": "07fb037cb67e0bd2d55476f2f64ca438709a0fb408a86526ccf6266da6bc11a6",
-      ".github/ISSUE_TEMPLATE/config.yml": "eb8e9726c1e7be3e997ebbf7427a1ad0c483fd540e0add83d942aaae5037c649",
-      ".github/ISSUE_TEMPLATE/new-pattern.yml": "78f5aca80684de5c0269918249ce360779c2ae565ca887ead75681e9cc40ee6f",
-      ".github/ISSUE_TEMPLATE/rewrite-problem.yml": "a063eb30061d4e7d97849ec77c63948dc7a5eb3be997809fc74cf03806e5e37f",
-      ".github/workflows/validate.yml": "067f32a16cd1fa9038c9214650992a6910aa0b04bca8f1e16d5f43b330c3ee83",
-      "AGENTS.md": "7496aabb42428fe817715fda65174d7c3ccc3cdcefe674d3366e651ab8bbc477",
-      "CHANGELOG.md": "3b6b79749d1176d8fcd8bbe3cdf76ba37beeef7c3b5e675cd887075a178c4276",
-      "LICENSE": "caa1be9cba41c1afb88fe730ab1a4e04728295ea5b29ac2ee9f003a4ffbe3a77",
-      "README.md": "eed2be4556a02b8cd9361f14f4a29a0e18d411374d6dd297ce7c17459836300d",
-      "SKILL.md": "3ac977c2c963a3b483988733b57d4087b87d4d6b80a17f5d2640489c7c2f2c90",
-      "agents/openai.yaml": "d9ca04edb13bf6d7096e3b9127615e010d0c864652db2b6a080252fe5d00a08f",
-      "scripts/validate-package.py": "7301395da982b7df224afcacf588dad7042c0175435ce99d641a30417db24022"
+      "SKILL.md": "3013910ef5433dab12f0d2b86d9cf9e3421a253ef986518a68ef07aa29629bdc",
+      "LICENSE": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96",
+      "CHANGELOG.md": "553a2873a5b888f2224cae57eade8062434f2434ab925c8be6352286572d8173"
     }
   },
   "method": "REA skill routing identifies a complete Markdown source repository: inspect source directly; no binary engine or runtime decompilation is claimed.",
@@ -123,7 +112,7 @@
     },
     {
       "id": "P15",
-      "source_heading": "Shallow -ing riders",
+      "source_heading": "Shallow -ing phrases",
       "adapted_heading": "附加的浅层解释",
       "target": "skills/rsk-paper-writing/references/prose-editing.md",
       "section": "P15 附加的浅层解释"

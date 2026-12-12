@@ -1,6 +1,6 @@
 # Cross-paper workflow — carrying your own prior work forward
 
-ARS deliberately keeps no memory across papers ([POSITIONING.md § Recorded non-goals](https://github.com/Imbad0202/academic-research-skills/blob/3224a27a2571cefef0fddfd437004cb006f2b0cb/POSITIONING.md#recorded-non-goals-scope-boundaries-without-a-mechanism)): no claim registry, no carried-forward limitations, no reviewer-history profile. The per-paper Material Passport is the only state carrier. That is not a missing feature — gates that trusted ambient cross-paper memory would be evaluating state nobody declared in the current run, which is exactly the laundering channel the anti-leakage discipline closes.
+ARS deliberately keeps no memory across papers ([POSITIONING.md § Recorded non-goals](https://github.com/Imbad0202/academic-research-skills/blob/945ab12a08a106dfe58a4233620371295ca59627/POSITIONING.md#recorded-non-goals-scope-boundaries-without-a-mechanism)): no claim registry, no carried-forward limitations, no reviewer-history profile. The per-paper Material Passport is the only state carrier. That is not a missing feature — gates that trusted ambient cross-paper memory would be evaluating state nobody declared in the current run, which is exactly the laundering channel the anti-leakage discipline closes.
 
 A returning author still has everything needed to build on their own prior work. The carry-forward is **scholar-initiated, explicit, and per-run** — three moves, no new mechanism:
 

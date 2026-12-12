@@ -46,6 +46,29 @@ class ProseTests(unittest.TestCase):
             with self.subTest(before=before):
                 self.assertFalse(PROSE.compare(before, before.replace('alpha2024', 'beta2024').replace('fig:a', 'fig:b'))['protected_spans_unchanged'])
 
+    def test_numbers_in_unspaced_prose_and_scientific_signs(self):
+        for before, after in [('共有12个', '共有13个'), ('为25%', '为26%'), ('为1.2e−4', '为1.2e4'),
+                              ('差为−2.1', '差为2.1'), ('在400℃', '在400℉'), ('历时2秒', '历时2小时'),
+                              ('为3 μm', '为3 mm'), ('浓度为.3 mg/L', '浓度为.3 mg/mL'),
+                              ('范围≤0.01', '范围≥0.01'), ('图2a', '图2b'),
+                              (r'文中\parencite{liu}', r'文中\parencite{lee}'),
+                              ('文献[@li2023]所示', '文献[@lu2023]所示'),
+                              ('见[1,2]', '见[1][2]')]:
+            with self.subTest(before=before):
+                self.assertFalse(PROSE.compare(before, after)['protected_spans_unchanged'])
+
+    def test_adjacent_prose_may_change_without_altering_values(self):
+        self.assertTrue(PROSE.compare('共有12个样本，在300 °C时为95.0%。',
+                                      '共测了12个样本，300 °C时为95.0%。')['protected_spans_unchanged'])
+        self.assertTrue(PROSE.compare('We used 12 samples.', 'We measured 12 specimens.')['protected_spans_unchanged'])
+
+    def test_reassigned_values_and_same_numbers_different_scope_need_review(self):
+        result = PROSE.compare('甲组25%，乙组30%。', '甲组30%，乙组25%。')
+        self.assertIn('numbers', result['sequence_review'])
+        self.assertTrue(result['needs_review'])
+        self.assertTrue(PROSE.compare('尚未证明因果', '证明因果')['scope_review'])
+        self.assertFalse(PROSE.compare('甲组25%。', '甲组25%。')['needs_review'])
+
     def test_math_dollar_delimiters_and_environments_are_protected(self):
         for before in ('$x > y$', '$$x > y$$', r'\(x > y\)', r'\[x > y\]', r'\begin{align}x > y\end{align}'):
             with self.subTest(before=before):

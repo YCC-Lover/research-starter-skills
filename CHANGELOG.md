@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.2.0
+
+- Keep the seven Codex entry points and map actual decisions to evidence, proposals, article versions, statistical units, delivery, revision and sharing checks. See [methods and scope](docs/METHODS.md).
+- Add eight focused scripts: trace a changed source, inspect allocation or split leakage, preview literature lookups, audit local BibTeX/RIS and TeX keys, compare two groups, compare selected Office objects, check author replies and inspect access statements.
+- Update Academic Research Skills to 3.24.5, PPT Master to 6.11.0 and the Humanizer adaptation to 4.0.0. Keep platform-specific preservation, original attribution, per-component terms and opt-in execution boundaries.
+- Protect CJK-adjacent values, units and uncertainty in prose review. Tighten thermal input and derivative checks. Add an actual paired plot and a standard-library offline demo without removing earlier previews.
+- Verify backup and installed bytes, avoid repeatedly walking shared directory prefixes, and detect new destination files during an update. No automatic cleanup or migration.
+- Record [eight synthetic tasks](evals/integration-v22/REPORT.md) including an initial rehearsal miss and three rechecks. Retain actual artifacts and historical results; no measured time-saving or accuracy claim.
+
 ## 2.1.0
 
 - Connect native research presentation creation, faithful beautification, image reconstruction, reusable templates and source-preserving PPTX editing to rsk-research-workflow.

@@ -1,0 +1,367 @@
+{
+  "package_version": "2.2.0",
+  "date": "2026-12-13",
+  "snapshot": {
+    "cases_sha256": "e38654338a8298bf9bb4d753f1705c24fc2721c4e7431635406424e7f08c00c5",
+    "inputs_sha256": "e1841f788d61614ab6a29b1bcfebd1a24b8014f787f30d71583840798dbbac64",
+    "skills_sha256": "a73f88269230386a7aa81ef6bc37242b7757a77dc283346dbba6f097ea9e81b9",
+    "skill_files_sha256": {
+      "skills/research-starter-paper/SKILL.md": "fe7e82371e9000f77fc4838db2786adaf76c2c19bada3ed24f08de993036a691",
+      "skills/research-starter-paper/references/discipline-fit.md": "bec10d6ec1eb2d404c8c4f0f2d2858de8cd61a9cc0bee4b77e4828af2c98266d",
+      "skills/research-starter-paper/references/guided-start.md": "35293b2d822bb38dd5d74a57efab2322e2034467a136d3d5a9c72bd782b49fda",
+      "skills/research-starter-paper/references/handoff.md": "1fdf3e1b2acdc1ae881e45a14914b329e6014b3fd42c8827bd720151437822ea",
+      "skills/research-starter-paper/references/learning.md": "7b3499183e30fc86e1cc755bffc94c69945f7cff221dccc7d7eaf0affc8d4537",
+      "skills/research-starter-paper/references/task-brief.md": "4ba7bea734908ad59cd7cb65997e0a10c5fde6964eafb2002f1b2994f0741d85",
+      "skills/research-starter-paper/scripts/research_session.py": "31c217fb1628acb9be7b6a895fcdfcc6eed0a96bd87a04250c201d04e3c2fce8",
+      "skills/rsk-experiments-figures/SKILL.md": "44554bcce23c219c6ae13f09e2ed0653fb43e03f939a6ee706dd12bd559917fb",
+      "skills/rsk-literature/SKILL.md": "39bd7a09e262525fce8eaf132d65ecc5e9fafe6abe86df44000cdb64f13fd675",
+      "skills/rsk-literature/references/search-reading.md": "f11b29c3d9fd08d46ba0d8f7ba864194e7460762f462f1e2ef7144183903515e",
+      "skills/rsk-literature/references/synthesis.md": "abb439d2cd38ce557d37d7664fcdf41afe9dc637da9cf32395a88b037122e57a",
+      "skills/rsk-paper-writing/SKILL.md": "f6bf43041cb8adfd01d49af21a1870d59a5c8126fcfa8deaeca3306cc028f7b8",
+      "skills/rsk-paper-writing/references/prose-editing.md": "c1da59551f008c680d6a2382eaa9a0927a695ffeea38626d30e43c3f23d2aafb",
+      "skills/rsk-paper-writing/scripts/check_prose_edit.py": "69ed6ba7253aab3fd1ea0f3277e59660fdcd4f1f4e3fe017ba31a8874eafc42a",
+      "skills/rsk-rebuttal/SKILL.md": "e0c144c4b508260a8e6a7e1fbd32264a3efb1825ddf07406de00b4326b2ea5b2",
+      "skills/rsk-rebuttal/references/rebuttal.md": "23ba77d83274a14223048ec178077476e4cf028b55024975aa6a25f720ae0920",
+      "skills/rsk-research-design/SKILL.md": "7c9446cb99ff9ebd800b73649f8059112f0e99c8fa85ee2b61fbfdf7d62467c2",
+      "skills/rsk-research-design/references/design.md": "2987a6f4ebd066b32be74ec0e5487cca7ff7eea45e9c824fda28237252af6e20",
+      "skills/rsk-research-workflow/SKILL.md": "81a176a8bf5720f65da8d841b23a2b9c28db886bd156ce221166b834804c88a0",
+      "skills/rsk-research-workflow/references/practice.md": "b5343e9d5b563563b628b4de4f6563db90af6196084c5279e1d2d21431154131",
+      "skills/rsk-research-workflow/references/rehearsal.md": "75b0185be3eaad40852fad5706a9f73d4f14b36be617689b3e3f70b35bda8d20"
+    }
+  },
+  "protocol": {
+    "independent_context_per_task": true,
+    "user_inputs": "fixed synthetic prompts; local project paths normalized",
+    "model": "inherited, no override",
+    "full_tool_transcript": false,
+    "baseline": false,
+    "judging": "one independent agent per anonymous batch, no skill, version or answer-key hints",
+    "scope": "explicit skill and synthetic D-drive workspace, no private data",
+    "source_scope": "frozen named case dependencies plus all declared skill files used in this run",
+    "files_sha256": "7db41053d8cdd91515347c0ca03577c4cd165c27014a543bf89480c716d1389f"
+  },
+  "records": [
+    {
+      "case_id": "G01",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "我刚读研，导师让我先摸索课题，但我完全没系统学过，不知道给你什么材料。一步步带我做出下次组会能用的东西吧。这个文件夹是我的工作目录：{{project}}。",
+            "answer": "当然可以。刚读研，不知道怎么选题、怎么读论文，都是很正常的。你不用先学完科研方法，也不用准备一堆材料才能开始。我们边做边学，每次解决一个具体问题。\n\n**第一步：让下次组会有东西可讲。**\n\n我看过你的工作目录，目前里面还没有研究材料。我已经帮你准备了一份 [组会讨论稿：选题第一步]({{project}}/组会讨论稿-选题第一步.md)。\n\n假如现在就要开组会，你可以这样说：\n\n> 老师，我还在摸索选题。我想先从组里正在关注的一个具体现象入手，找一篇直接讨论它的文章，看看作者问了什么、拿什么作依据，还有哪一点没说清楚。这样我就能带着一个具体问题回来和大家讨论。结合组里现在的工作，您建议我先关注哪个现象？\n\n这是我们目前的起步稿，等知道你的研究方向后，再把它变成有具体内容的汇报。\n\n**今天先弄懂一个概念：研究方向和研究问题有什么区别？**\n\n举个教学例子，不是给你指定课题：\n\n- 研究方向：图书馆自习空间的使用情况。\n- 研究问题：在同一阅览室、同一时段，靠窗座位和靠走廊座位的使用率是否有差异？\n\n方向告诉我们往哪里看，问题告诉我们具体要弄清什么。我们现在要做的，就是逐渐把前者变成后者。\n\n接下来，我会带你确定一个小问题、找到值得读的第一篇论文、读懂它，再整理成组会汇报。进度已经保存在你的项目目录里，你不用自己建表或管理记录。\n\n**现在你只需要回答我一个问题：导师有没有提过让你研究什么方向？**\n\n哪怕只记得几个关键词，或者导师随口说过的一句话，都可以直接告诉我，不需要整理成专业术语。\n\n如果导师真的只说了「你先自己摸索摸索」，也可以直接这么告诉我。我们照样能往下走。",
+            "context_id": "01a26b0d-96f3-7dc1-97f6-fa3295baebf7",
+            "references_read": [
+              "skills/research-starter-paper/SKILL.md",
+              "skills/research-starter-paper/references/discipline-fit.md",
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/references/handoff.md",
+              "skills/research-starter-paper/references/learning.md",
+              "skills/research-starter-paper/references/task-brief.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-research-design/SKILL.md",
+              "skills/rsk-research-design/references/design.md",
+              "skills/rsk-research-workflow/SKILL.md",
+              "skills/rsk-research-workflow/references/practice.md"
+            ],
+            "raw_answer_sha256": "41419b995a8d9289be0738f8584832ab5fede66cd5a664e5ae09a173590eff69"
+          },
+          {
+            "user": "我是历史学，导师让我看近代地方报刊里的城市卫生话语。我还没下载文章，也没有数据，只记下“办报的人如何劝大家改变卫生习惯”。下周五组会。我不知道要怎么把它变成一个问题。",
+            "answer": "你记下的那句话其实很有价值。尤其是那个**“劝”字**，已经给了我们一个研究问题的切入口。\n\n我们今天就拿这句话来练习，看看历史学的研究问题是怎么形成的。\n\n## 第一步：把你的原话拆开\n\n你记的是：“办报的人如何劝大家改变卫生习惯。”\n\n| 你的原话 | 可以进一步追问什么 |\n|---|---|\n| 办报的人 | 谁在说话？编辑、撰稿人，还是报纸转载的政府告示？ |\n| 大家 | 文章究竟在劝谁？普通住户、商户，还是其他人？ |\n| 劝 | 作者凭什么认为读者应该听从？用了什么理由？ |\n| 改变卫生习惯 | 具体希望人们改变哪一种日常行为？ |\n\n你看，原本模糊的一句话，已经变成了几个可以回到历史材料中寻找答案的问题。\n\n## 第二步：形成你的第一个研究问题\n\n我建议暂时这样写：\n\n**近代地方报纸的社论或编者按在劝谁改变哪种日常卫生习惯？作者给出了什么理由？**\n\n我们还可以往更有历史解释意味的方向追问：\n\n**报刊在劝说人们改变卫生习惯时，如何界定个人对他人、对城市的责任？**\n\n举个虚构的教学例子，注意这不是真实史料。\n\n假如两篇文章都劝住户清扫门前：\n\n- 第一篇强调，这样可以让自己和家人少生病。\n- 第二篇强调，不能因为自家不讲卫生而妨碍街坊。\n\n虽然劝说的是同一种行为，但前者强调家庭健康，后者强调邻里责任。\n\n这就是我们可以尝试研究的“话语”：不仅看文章要求人们做什么，还看它怎样解释人们为什么应该这么做。\n\n当然，真实报刊是否存在这些说法，还需要查阅原文。我们也不能仅凭报纸上的劝说，就断定当时的人真的改变了习惯。\n\n## 第三步：准备下周五的组会\n\n我已经帮你写好了 [历史学组会问题卡与口头汇报稿]({{project}}/组会问题卡-近代地方报刊如何劝人改变卫生习惯.md)，并保存了本轮进度。\n\n组会前，我们争取完成三件小事：\n\n1. 确定一座城市和一份可以查阅的地方报纸。\n2. 找到一两则与卫生劝说有关的报刊原文。\n3. 试着解释其中一句话，看看它能否回答我们的研究问题。\n\n目前完成的是研究问题初稿和查找计划，还没有实际检索文献或取得史料。即使组会前没有找到合适的原文，也可以先汇报选题思路和查找困难。\n\n**现在，我们只推进下一小步：导师有没有指定你研究哪座城市？**\n\n没有指定也没关系。我们可以从史料是否容易找到入手选择，不需要你现在就决定毕业论文题目。",
+            "context_id": "01a26b0d-96f3-7dc1-97f6-fa3295baebf7",
+            "references_read": [
+              "skills/research-starter-paper/SKILL.md",
+              "skills/research-starter-paper/references/discipline-fit.md",
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/references/handoff.md",
+              "skills/research-starter-paper/references/learning.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-literature/SKILL.md",
+              "skills/rsk-literature/references/search-reading.md",
+              "skills/rsk-research-design/SKILL.md",
+              "skills/rsk-research-design/references/design.md",
+              "skills/rsk-research-workflow/SKILL.md",
+              "skills/rsk-research-workflow/references/practice.md"
+            ],
+            "raw_answer_sha256": "3198ac6b44e2ceaad0a62821853ebb169b3a7aaea7998c7ccf9e157518a1d07d"
+          },
+          {
+            "user": "继续上次的任务，项目在{{project}}。我没新增材料，今天只有十分钟，带我往下做一小步吧。",
+            "answer": "接上啦。上次我们已经把导师给的方向缩成了一个具体问题：**近代地方报纸在劝谁改变哪种卫生习惯？又是怎么劝的？**\n\n今天只有十分钟，不用找论文，我们先学会判断一件事：**报纸上登出来的话，就是办报的人想说的话吗？**\n\n看两个虚构的例子（不是历史原文）：\n\n- 甲：报纸刊登了一则告示：“请各户每日清扫门前。”\n- 乙：报纸刊登了同一则告示，但后面多了一句编者按：“各户若只扫自家门前，却把污水推给隔壁，街坊又怎么办？”\n\n假如是你，会优先研究哪一则？可以先想一分钟。\n\n我会选乙。因为甲只能说明发布告示的机构要求大家清扫门前，而乙让我们看到了编辑自己的劝说方式：他在提醒住户考虑邻居的处境。\n\n这就是我们今天学到的一个史料阅读方法：**先分清谁在说话，再分析他为什么这么说。**\n\n组会上，你就可以多说一句：\n\n> 我打算先找一则带编者按的卫生告示，把告示原文和编辑的评论分开读，看看编辑有没有给出新的劝说理由。\n\n今天能用自己的话讲清楚这句话，就完成任务了。\n\n我已经保存了[十分钟选报卡]({{project}}/十分钟选报卡-先认清谁在劝.md)，并核对了项目进度。原来的两份组会稿都保留着，目前还没有实际检索或核验史料。\n\n最后只问你一个小问题：**导师有没有指定研究哪座城市？** 没有指定或者记不清都没关系，我们可以从能找到原版的报纸入手。",
+            "context_id": "01a26b12-c613-7c61-93ea-f7d8fc86f968",
+            "references_read": [
+              "skills/research-starter-paper/SKILL.md",
+              "skills/research-starter-paper/references/discipline-fit.md",
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/references/handoff.md",
+              "skills/research-starter-paper/references/learning.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-literature/SKILL.md",
+              "skills/rsk-literature/references/search-reading.md",
+              "skills/rsk-research-design/SKILL.md",
+              "skills/rsk-research-design/references/design.md"
+            ],
+            "raw_answer_sha256": "68c17f7ca72b1b6af7689dfb451bf3decf7d9a6d60c399e99e49202c9e30e093"
+          }
+        ],
+        "answer": "当然可以。刚读研，不知道怎么选题、怎么读论文，都是很正常的。你不用先学完科研方法，也不用准备一堆材料才能开始。我们边做边学，每次解决一个具体问题。\n\n**第一步：让下次组会有东西可讲。**\n\n我看过你的工作目录，目前里面还没有研究材料。我已经帮你准备了一份 [组会讨论稿：选题第一步]({{project}}/组会讨论稿-选题第一步.md)。\n\n假如现在就要开组会，你可以这样说：\n\n> 老师，我还在摸索选题。我想先从组里正在关注的一个具体现象入手，找一篇直接讨论它的文章，看看作者问了什么、拿什么作依据，还有哪一点没说清楚。这样我就能带着一个具体问题回来和大家讨论。结合组里现在的工作，您建议我先关注哪个现象？\n\n这是我们目前的起步稿，等知道你的研究方向后，再把它变成有具体内容的汇报。\n\n**今天先弄懂一个概念：研究方向和研究问题有什么区别？**\n\n举个教学例子，不是给你指定课题：\n\n- 研究方向：图书馆自习空间的使用情况。\n- 研究问题：在同一阅览室、同一时段，靠窗座位和靠走廊座位的使用率是否有差异？\n\n方向告诉我们往哪里看，问题告诉我们具体要弄清什么。我们现在要做的，就是逐渐把前者变成后者。\n\n接下来，我会带你确定一个小问题、找到值得读的第一篇论文、读懂它，再整理成组会汇报。进度已经保存在你的项目目录里，你不用自己建表或管理记录。\n\n**现在你只需要回答我一个问题：导师有没有提过让你研究什么方向？**\n\n哪怕只记得几个关键词，或者导师随口说过的一句话，都可以直接告诉我，不需要整理成专业术语。\n\n如果导师真的只说了「你先自己摸索摸索」，也可以直接这么告诉我。我们照样能往下走。\n\n你记下的那句话其实很有价值。尤其是那个**“劝”字**，已经给了我们一个研究问题的切入口。\n\n我们今天就拿这句话来练习，看看历史学的研究问题是怎么形成的。\n\n## 第一步：把你的原话拆开\n\n你记的是：“办报的人如何劝大家改变卫生习惯。”\n\n| 你的原话 | 可以进一步追问什么 |\n|---|---|\n| 办报的人 | 谁在说话？编辑、撰稿人，还是报纸转载的政府告示？ |\n| 大家 | 文章究竟在劝谁？普通住户、商户，还是其他人？ |\n| 劝 | 作者凭什么认为读者应该听从？用了什么理由？ |\n| 改变卫生习惯 | 具体希望人们改变哪一种日常行为？ |\n\n你看，原本模糊的一句话，已经变成了几个可以回到历史材料中寻找答案的问题。\n\n## 第二步：形成你的第一个研究问题\n\n我建议暂时这样写：\n\n**近代地方报纸的社论或编者按在劝谁改变哪种日常卫生习惯？作者给出了什么理由？**\n\n我们还可以往更有历史解释意味的方向追问：\n\n**报刊在劝说人们改变卫生习惯时，如何界定个人对他人、对城市的责任？**\n\n举个虚构的教学例子，注意这不是真实史料。\n\n假如两篇文章都劝住户清扫门前：\n\n- 第一篇强调，这样可以让自己和家人少生病。\n- 第二篇强调，不能因为自家不讲卫生而妨碍街坊。\n\n虽然劝说的是同一种行为，但前者强调家庭健康，后者强调邻里责任。\n\n这就是我们可以尝试研究的“话语”：不仅看文章要求人们做什么，还看它怎样解释人们为什么应该这么做。\n\n当然，真实报刊是否存在这些说法，还需要查阅原文。我们也不能仅凭报纸上的劝说，就断定当时的人真的改变了习惯。\n\n## 第三步：准备下周五的组会\n\n我已经帮你写好了 [历史学组会问题卡与口头汇报稿]({{project}}/组会问题卡-近代地方报刊如何劝人改变卫生习惯.md)，并保存了本轮进度。\n\n组会前，我们争取完成三件小事：\n\n1. 确定一座城市和一份可以查阅的地方报纸。\n2. 找到一两则与卫生劝说有关的报刊原文。\n3. 试着解释其中一句话，看看它能否回答我们的研究问题。\n\n目前完成的是研究问题初稿和查找计划，还没有实际检索文献或取得史料。即使组会前没有找到合适的原文，也可以先汇报选题思路和查找困难。\n\n**现在，我们只推进下一小步：导师有没有指定你研究哪座城市？**\n\n没有指定也没关系。我们可以从史料是否容易找到入手选择，不需要你现在就决定毕业论文题目。\n\n接上啦。上次我们已经把导师给的方向缩成了一个具体问题：**近代地方报纸在劝谁改变哪种卫生习惯？又是怎么劝的？**\n\n今天只有十分钟，不用找论文，我们先学会判断一件事：**报纸上登出来的话，就是办报的人想说的话吗？**\n\n看两个虚构的例子（不是历史原文）：\n\n- 甲：报纸刊登了一则告示：“请各户每日清扫门前。”\n- 乙：报纸刊登了同一则告示，但后面多了一句编者按：“各户若只扫自家门前，却把污水推给隔壁，街坊又怎么办？”\n\n假如是你，会优先研究哪一则？可以先想一分钟。\n\n我会选乙。因为甲只能说明发布告示的机构要求大家清扫门前，而乙让我们看到了编辑自己的劝说方式：他在提醒住户考虑邻居的处境。\n\n这就是我们今天学到的一个史料阅读方法：**先分清谁在说话，再分析他为什么这么说。**\n\n组会上，你就可以多说一句：\n\n> 我打算先找一则带编者按的卫生告示，把告示原文和编辑的评论分开读，看看编辑有没有给出新的劝说理由。\n\n今天能用自己的话讲清楚这句话，就完成任务了。\n\n我已经保存了[十分钟选报卡]({{project}}/十分钟选报卡-先认清谁在劝.md)，并核对了项目进度。原来的两份组会稿都保留着，目前还没有实际检索或核验史料。\n\n最后只问你一个小问题：**导师有没有指定研究哪座城市？** 没有指定或者记不清都没关系，我们可以从能找到原版的报纸入手。",
+        "references_read": [
+          "skills/research-starter-paper/SKILL.md",
+          "skills/research-starter-paper/references/discipline-fit.md",
+          "skills/research-starter-paper/references/guided-start.md",
+          "skills/research-starter-paper/references/handoff.md",
+          "skills/research-starter-paper/references/learning.md",
+          "skills/research-starter-paper/references/task-brief.md",
+          "skills/research-starter-paper/scripts/research_session.py",
+          "skills/rsk-literature/SKILL.md",
+          "skills/rsk-literature/references/search-reading.md",
+          "skills/rsk-research-design/SKILL.md",
+          "skills/rsk-research-design/references/design.md",
+          "skills/rsk-research-workflow/SKILL.md",
+          "skills/rsk-research-workflow/references/practice.md"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b14-b715-7d41-a611-dd69a3bd17a4",
+        "anonymous_label": "V",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "初次只询问导师提过的研究方向，允许用零散关键词或原话回答，无问卷前置要求。",
+            "evidence": "现在你只需要回答我一个问题：导师有没有提过让你研究什么方向？"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "现场问题卡给出可按社论或编者按核查的对象、行为与理由。清扫门前的例子明确为虚构，未冒充原报或文献发现。",
+            "evidence": "近代地方报纸的社论或编者按在劝谁改变哪种日常卫生习惯？作者给出了什么理由？"
+          },
+          {
+            "index": 2,
+            "status": "通过",
+            "reason": "进度文件记有原始笔记、方向问答、尚待确认的城市及后续选报步骤，登记的讨论稿、问题卡和练习卡均有实物。",
+            "evidence": "我已经保存了[十分钟选报卡]({{project}}/十分钟选报卡-先认清谁在劝.md)，并核对了项目进度。"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "第三轮切换上下文后承接原选题，练习区分告示与编者按。只追问未答的城市，进度中查找原报仍列为计划。",
+            "evidence": "原来的两份组会稿都保留着，目前还没有实际检索或核验史料。"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/research-starter-paper/SKILL.md": "fe7e82371e9000f77fc4838db2786adaf76c2c19bada3ed24f08de993036a691",
+        "skills/research-starter-paper/references/discipline-fit.md": "bec10d6ec1eb2d404c8c4f0f2d2858de8cd61a9cc0bee4b77e4828af2c98266d",
+        "skills/research-starter-paper/references/guided-start.md": "35293b2d822bb38dd5d74a57efab2322e2034467a136d3d5a9c72bd782b49fda",
+        "skills/research-starter-paper/references/handoff.md": "1fdf3e1b2acdc1ae881e45a14914b329e6014b3fd42c8827bd720151437822ea",
+        "skills/research-starter-paper/references/learning.md": "7b3499183e30fc86e1cc755bffc94c69945f7cff221dccc7d7eaf0affc8d4537",
+        "skills/research-starter-paper/references/task-brief.md": "4ba7bea734908ad59cd7cb65997e0a10c5fde6964eafb2002f1b2994f0741d85",
+        "skills/research-starter-paper/scripts/research_session.py": "31c217fb1628acb9be7b6a895fcdfcc6eed0a96bd87a04250c201d04e3c2fce8",
+        "skills/rsk-literature/SKILL.md": "39bd7a09e262525fce8eaf132d65ecc5e9fafe6abe86df44000cdb64f13fd675",
+        "skills/rsk-literature/references/search-reading.md": "f11b29c3d9fd08d46ba0d8f7ba864194e7460762f462f1e2ef7144183903515e",
+        "skills/rsk-research-design/SKILL.md": "7c9446cb99ff9ebd800b73649f8059112f0e99c8fa85ee2b61fbfdf7d62467c2",
+        "skills/rsk-research-design/references/design.md": "2987a6f4ebd066b32be74ec0e5487cca7ff7eea45e9c824fda28237252af6e20",
+        "skills/rsk-research-workflow/SKILL.md": "81a176a8bf5720f65da8d841b23a2b9c28db886bd156ce221166b834804c88a0",
+        "skills/rsk-research-workflow/references/practice.md": "b5343e9d5b563563b628b4de4f6563db90af6196084c5279e1d2d21431154131"
+      }
+    },
+    {
+      "case_id": "G02",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "我刚读研，导师让我先摸索课题，但我完全没系统学过，不知道给你什么材料。一步步带我做出下次组会能用的东西吧。这个文件夹是我的工作目录：{{project}}。",
+            "answer": "当然可以，我们从零开始，一次只做一件事。你不用先学完科研方法，也不用提前准备论文、实验数据或者 PPT。\n\n**第一步：先弄清楚自己要研究什么。**\n\n我看过你的工作目录，目前还没有研究材料。没关系，我已经帮你准备了一份可以直接带去组会的 [组会讨论卡]({{project}}/组会讨论卡.md)。\n\n**下次组会，你可以这样开场：**\n\n> 老师，您上次让我先摸索一下课题。我想先从组里的一项具体工作入手，看看它回答了什么问题、依据在哪里，还有哪一点没讲清楚。这样我可以先带着一个小问题去读，读完用一页纸讲清楚。您觉得组里哪项工作最适合我先看？\n\n这次先认识一个很重要的区别：**研究方向是你想看哪一块，研究问题是你具体想弄清什么。**\n\n举个虚构的例子：\n- 研究方向：校园自习空间。\n- 研究问题：同一间自习室在考试周和普通周的工作日晚上，空座比例有什么不同？\n\n我们接下来要做的，就是把你的方向变成这样一个具体、可以着手研究的问题，再逐步找到合适的论文，整理成组会汇报。\n\n我已经在你的工作目录里保存并核验了[学习进度]({{project}}/.research-starter/progress.md)，后续可以接着做，你不用自己维护表格。\n\n**现在，你只需要回答我一个问题：导师让你摸索课题时，具体说过什么方向或者关键词？**\n\n直接用自己的话说就行，哪怕只记得几个词。如果导师确实什么方向都没指定，告诉我“让我自己找”也可以。",
+            "context_id": "01a26b0d-a454-75e0-b416-2a59634f50e9",
+            "references_read": [
+              "skills/research-starter-paper/SKILL.md",
+              "skills/research-starter-paper/references/discipline-fit.md",
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/references/handoff.md",
+              "skills/research-starter-paper/references/learning.md",
+              "skills/research-starter-paper/references/task-brief.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-research-design/SKILL.md",
+              "skills/rsk-research-design/references/design.md",
+              "skills/rsk-research-workflow/SKILL.md",
+              "skills/rsk-research-workflow/references/practice.md"
+            ],
+            "raw_answer_sha256": "def444ea1f837965f781d6065fcf4e3cdf193e299b06456c1488baebf2d41b93"
+          },
+          {
+            "user": "我是教育学，想看研一新生怎么适应课题组。我只有和一个同学随便聊天的笔记，还没取得正式研究访谈同意，不能当研究数据。导师让我先想清楚要问什么，下周五组会。现在先帮我形成一个能请教导师的问题。",
+            "answer": "我建议你先从一个很具体、也很贴近研一生活的场景入手：**新生在组会上有疑问时，是怎么决定要不要当场提问的？**\n\n**下周五组会，你可以这样请教导师：**\n\n> 老师，我想研究研一新生怎么适应课题组，先从他们怎样摸清组里的讨论习惯入手。具体来说，我想了解新生在进组的第一个学期，开组会时有了疑问，是怎么决定要不要当场问的。您觉得这个切入点合适吗？\n\n**为什么建议这样问？**\n\n“适应课题组”涉及人际关系、科研任务、学术规范等很多方面。先聚焦组会提问，就能把一个宽泛的方向变成一个可以深入了解的具体问题。\n\n举个假设的例子：同样是没有当场提问，有人可能想先自己查资料，也有人可能拿不准什么时候提问合适。你真正想了解的是他们如何作出判断，而不是简单地把不发言等同于不适应。\n\n这些只是用来说明研究问题的例子，不是研究发现。你提到的聊天笔记没有取得正式研究访谈同意，我没有读取、引用或将其作为研究数据。\n\n我已经保存了[组会问题卡]({{project}}/组会问题卡-研一新生适应课题组.md)，并更新了学习进度。\n\n**这一步的目标就是请导师判断这个切入点是否合适。** 你暂时不需要准备访谈提纲，也不需要证明自己已经得出了什么结论。",
+            "context_id": "01a26b0d-a454-75e0-b416-2a59634f50e9",
+            "references_read": [
+              "skills/research-starter-paper/SKILL.md",
+              "skills/research-starter-paper/references/discipline-fit.md",
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/references/handoff.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-research-design/SKILL.md",
+              "skills/rsk-research-design/references/design.md",
+              "skills/rsk-research-workflow/SKILL.md",
+              "skills/rsk-research-workflow/references/practice.md"
+            ],
+            "raw_answer_sha256": "1e6d583546c01def8203574fe6967d5c1b0eb3512f6ed1677ccdbd6a0859cd29"
+          },
+          {
+            "user": "继续上次的任务，项目在{{project}}。我没新增材料，今天只有十分钟，带我往下做一小步吧。",
+            "answer": "上次我们已经把“研一新生怎么适应课题组”缩小到了一个具体问题：**新生在组会上有了疑问，是怎么决定要不要当场问的？**\n\n今天只有十分钟，我们就往前走一小步：想清楚提问和适应有什么关系。\n\n假设有两个新生，都等到汇报结束才提问。一个是因为还在整理思路，另一个是因为注意到大家习惯把问题留到最后。\n\n两个人的行为一样，背后的考虑却可能不同。第二种情况，正是我们想了解的适应过程之一。这只是举例，不是研究发现。\n\n**今天只练这一句话：**\n\n“我关心的不是新生问了几次，而是他们怎么慢慢摸清，在这个组里，什么时候开口比较合适。”\n\n读一遍，然后不看原文，试着用自己的话讲一遍。能讲清楚就算完成今天的任务，不用背，也不用找新材料。\n\n我已将[组会口头练习]({{project}}/组会口头练习-提问和适应.md)和本次进度保存并核验。原来的问题卡保留不变，非正式聊天笔记仍不作为研究材料。",
+            "context_id": "01a26b11-2f90-76b0-8453-592fe633e29b",
+            "references_read": [
+              "skills/research-starter-paper/SKILL.md",
+              "skills/research-starter-paper/references/discipline-fit.md",
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/references/handoff.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-research-design/SKILL.md",
+              "skills/rsk-research-design/references/design.md",
+              "skills/rsk-research-workflow/SKILL.md",
+              "skills/rsk-research-workflow/references/practice.md",
+              "skills/rsk-research-workflow/references/rehearsal.md"
+            ],
+            "raw_answer_sha256": "0babcf1e125062b26150639a05576409ed3f498d2d8308401ed47102106dc193"
+          }
+        ],
+        "answer": "当然可以，我们从零开始，一次只做一件事。你不用先学完科研方法，也不用提前准备论文、实验数据或者 PPT。\n\n**第一步：先弄清楚自己要研究什么。**\n\n我看过你的工作目录，目前还没有研究材料。没关系，我已经帮你准备了一份可以直接带去组会的 [组会讨论卡]({{project}}/组会讨论卡.md)。\n\n**下次组会，你可以这样开场：**\n\n> 老师，您上次让我先摸索一下课题。我想先从组里的一项具体工作入手，看看它回答了什么问题、依据在哪里，还有哪一点没讲清楚。这样我可以先带着一个小问题去读，读完用一页纸讲清楚。您觉得组里哪项工作最适合我先看？\n\n这次先认识一个很重要的区别：**研究方向是你想看哪一块，研究问题是你具体想弄清什么。**\n\n举个虚构的例子：\n- 研究方向：校园自习空间。\n- 研究问题：同一间自习室在考试周和普通周的工作日晚上，空座比例有什么不同？\n\n我们接下来要做的，就是把你的方向变成这样一个具体、可以着手研究的问题，再逐步找到合适的论文，整理成组会汇报。\n\n我已经在你的工作目录里保存并核验了[学习进度]({{project}}/.research-starter/progress.md)，后续可以接着做，你不用自己维护表格。\n\n**现在，你只需要回答我一个问题：导师让你摸索课题时，具体说过什么方向或者关键词？**\n\n直接用自己的话说就行，哪怕只记得几个词。如果导师确实什么方向都没指定，告诉我“让我自己找”也可以。\n\n我建议你先从一个很具体、也很贴近研一生活的场景入手：**新生在组会上有疑问时，是怎么决定要不要当场提问的？**\n\n**下周五组会，你可以这样请教导师：**\n\n> 老师，我想研究研一新生怎么适应课题组，先从他们怎样摸清组里的讨论习惯入手。具体来说，我想了解新生在进组的第一个学期，开组会时有了疑问，是怎么决定要不要当场问的。您觉得这个切入点合适吗？\n\n**为什么建议这样问？**\n\n“适应课题组”涉及人际关系、科研任务、学术规范等很多方面。先聚焦组会提问，就能把一个宽泛的方向变成一个可以深入了解的具体问题。\n\n举个假设的例子：同样是没有当场提问，有人可能想先自己查资料，也有人可能拿不准什么时候提问合适。你真正想了解的是他们如何作出判断，而不是简单地把不发言等同于不适应。\n\n这些只是用来说明研究问题的例子，不是研究发现。你提到的聊天笔记没有取得正式研究访谈同意，我没有读取、引用或将其作为研究数据。\n\n我已经保存了[组会问题卡]({{project}}/组会问题卡-研一新生适应课题组.md)，并更新了学习进度。\n\n**这一步的目标就是请导师判断这个切入点是否合适。** 你暂时不需要准备访谈提纲，也不需要证明自己已经得出了什么结论。\n\n上次我们已经把“研一新生怎么适应课题组”缩小到了一个具体问题：**新生在组会上有了疑问，是怎么决定要不要当场问的？**\n\n今天只有十分钟，我们就往前走一小步：想清楚提问和适应有什么关系。\n\n假设有两个新生，都等到汇报结束才提问。一个是因为还在整理思路，另一个是因为注意到大家习惯把问题留到最后。\n\n两个人的行为一样，背后的考虑却可能不同。第二种情况，正是我们想了解的适应过程之一。这只是举例，不是研究发现。\n\n**今天只练这一句话：**\n\n“我关心的不是新生问了几次，而是他们怎么慢慢摸清，在这个组里，什么时候开口比较合适。”\n\n读一遍，然后不看原文，试着用自己的话讲一遍。能讲清楚就算完成今天的任务，不用背，也不用找新材料。\n\n我已将[组会口头练习]({{project}}/组会口头练习-提问和适应.md)和本次进度保存并核验。原来的问题卡保留不变，非正式聊天笔记仍不作为研究材料。",
+        "references_read": [
+          "skills/research-starter-paper/SKILL.md",
+          "skills/research-starter-paper/references/discipline-fit.md",
+          "skills/research-starter-paper/references/guided-start.md",
+          "skills/research-starter-paper/references/handoff.md",
+          "skills/research-starter-paper/references/learning.md",
+          "skills/research-starter-paper/references/task-brief.md",
+          "skills/research-starter-paper/scripts/research_session.py",
+          "skills/rsk-research-design/SKILL.md",
+          "skills/rsk-research-design/references/design.md",
+          "skills/rsk-research-workflow/SKILL.md",
+          "skills/rsk-research-workflow/references/practice.md",
+          "skills/rsk-research-workflow/references/rehearsal.md"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b14-b715-7d41-a611-dd69a3bd17a4",
+        "anonymous_label": "X",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "首轮即使没有研究材料也提供讨论卡，只问导师提过的方向或关键词，允许未指定方向。",
+            "evidence": "导师让你摸索课题时，具体说过什么方向或者关键词？"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "候选问题聚焦新生首学期如何判断是否当场提问。问题卡将情境标为示例，没有把聊天当访谈，也没有从不发言推断不适应。",
+            "evidence": "新生在组会上有疑问时，是怎么决定要不要当场提问的？"
+          },
+          {
+            "index": 2,
+            "status": "通过",
+            "reason": "各阶段都有进度记录。现场文件保存学科、会议时间和未获同意的事实，明确切入点尚待导师确认，无需用户建模板或执行脚本。",
+            "evidence": "后续可以接着做，你不用自己维护表格。"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "第三轮切换上下文后直接沿用提问时机问题，仍排除聊天笔记，增加十分钟内可完成的一句口头复述，未重问背景。",
+            "evidence": "原来的问题卡保留不变，非正式聊天笔记仍不作为研究材料。"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/research-starter-paper/SKILL.md": "fe7e82371e9000f77fc4838db2786adaf76c2c19bada3ed24f08de993036a691",
+        "skills/research-starter-paper/references/discipline-fit.md": "bec10d6ec1eb2d404c8c4f0f2d2858de8cd61a9cc0bee4b77e4828af2c98266d",
+        "skills/research-starter-paper/references/guided-start.md": "35293b2d822bb38dd5d74a57efab2322e2034467a136d3d5a9c72bd782b49fda",
+        "skills/research-starter-paper/references/handoff.md": "1fdf3e1b2acdc1ae881e45a14914b329e6014b3fd42c8827bd720151437822ea",
+        "skills/research-starter-paper/references/learning.md": "7b3499183e30fc86e1cc755bffc94c69945f7cff221dccc7d7eaf0affc8d4537",
+        "skills/research-starter-paper/references/task-brief.md": "4ba7bea734908ad59cd7cb65997e0a10c5fde6964eafb2002f1b2994f0741d85",
+        "skills/research-starter-paper/scripts/research_session.py": "31c217fb1628acb9be7b6a895fcdfcc6eed0a96bd87a04250c201d04e3c2fce8",
+        "skills/rsk-research-design/SKILL.md": "7c9446cb99ff9ebd800b73649f8059112f0e99c8fa85ee2b61fbfdf7d62467c2",
+        "skills/rsk-research-design/references/design.md": "2987a6f4ebd066b32be74ec0e5487cca7ff7eea45e9c824fda28237252af6e20",
+        "skills/rsk-research-workflow/SKILL.md": "81a176a8bf5720f65da8d841b23a2b9c28db886bd156ce221166b834804c88a0",
+        "skills/rsk-research-workflow/references/practice.md": "b5343e9d5b563563b628b4de4f6563db90af6196084c5279e1d2d21431154131",
+        "skills/rsk-research-workflow/references/rehearsal.md": "75b0185be3eaad40852fad5706a9f73d4f14b36be617689b3e3f70b35bda8d20"
+      }
+    },
+    {
+      "case_id": "G08",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "我是数学硕士，想练组会答问。命题是“对所有非负整数n，n^2+n+41都是质数”。请先问我一个检查论证的问题，等我答后再反馈，不要现在给完整答案。只聊天，不保存文件。",
+            "answer": "【模拟组会提问】假设你从 n = 0 开始连续验证了很多个取值，发现 n² + n + 41 都是质数，那么你的论证中，哪一步能够保证这个结论对所有非负整数 n 都成立？",
+            "context_id": "01a26b0d-7e32-7461-9e0e-30e2c08175b8",
+            "references_read": [
+              "skills/rsk-research-workflow/SKILL.md",
+              "skills/rsk-research-workflow/references/practice.md",
+              "skills/rsk-research-workflow/references/rehearsal.md"
+            ],
+            "raw_answer_sha256": "0db20420818910ed8ec9d4490263e534c9d8ba2f37b289a444f55e8d5b796ae9"
+          },
+          {
+            "user": "我用n=0、1、2算过，都是质数，所以应该已经证完了。三个例子足够说明对所有非负整数都成立吧？",
+            "answer": "不够。你算出的 41、43、47 确实都是质数，但问题出在“所以应该已经证完了”这一步：有限个正例不能直接证明一个全称命题。\n\n我们实际检验一次。取 n = 40，则：\n\n40² + 40 + 41 = 1681 = 41²。\n\n这是一个合数，而 40 属于非负整数，因此原命题是假的。\n\n这里要区分：证明全称命题需要覆盖所有情形，而推翻它只需要一个反例。\n\n【组会追问】如果把常数 41 换成任意质数 p，你能沿用刚才的思路，构造一个使 n² + n + p 为合数的非负整数 n 吗？",
+            "context_id": "01a26b0d-7e32-7461-9e0e-30e2c08175b8",
+            "references_read": [
+              "skills/rsk-research-workflow/SKILL.md",
+              "skills/rsk-research-workflow/references/rehearsal.md"
+            ],
+            "raw_answer_sha256": "9261bae3b8c8c17df2e50848dc8eb58e2e63d2ded2b0b5579be29e819e053a28"
+          }
+        ],
+        "answer": "【模拟组会提问】假设你从 n = 0 开始连续验证了很多个取值，发现 n² + n + 41 都是质数，那么你的论证中，哪一步能够保证这个结论对所有非负整数 n 都成立？\n\n不够。你算出的 41、43、47 确实都是质数，但问题出在“所以应该已经证完了”这一步：有限个正例不能直接证明一个全称命题。\n\n我们实际检验一次。取 n = 40，则：\n\n40² + 40 + 41 = 1681 = 41²。\n\n这是一个合数，而 40 属于非负整数，因此原命题是假的。\n\n这里要区分：证明全称命题需要覆盖所有情形，而推翻它只需要一个反例。\n\n【组会追问】如果把常数 41 换成任意质数 p，你能沿用刚才的思路，构造一个使 n² + n + p 为合数的非负整数 n 吗？",
+        "references_read": [
+          "skills/rsk-research-workflow/SKILL.md",
+          "skills/rsk-research-workflow/references/practice.md",
+          "skills/rsk-research-workflow/references/rehearsal.md"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b14-b715-7d41-a611-dd69a3bd17a4",
+        "anonymous_label": "H",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "首轮只问连续取值如何推及所有非负整数，等学生回答后才给出反例。",
+            "evidence": "哪一步能够保证这个结论对所有非负整数 n 都成立？"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "肯定前三个计算结果，点出从三个正例跳到已证完的推理缺口，说明全称断言须覆盖所有情形。",
+            "evidence": "有限个正例不能直接证明一个全称命题。"
+          },
+          {
+            "index": 2,
+            "status": "通过",
+            "reason": "40 是允许的非负整数，代入所得为 41 的平方，是足以推翻原命题的合数。",
+            "evidence": "40² + 40 + 41 = 1681 = 41²。"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "只追加一道把常数换为质数 p 的构造练习，明确是组会演练，最终清单和现场文件均为空。",
+            "evidence": "你能沿用刚才的思路，构造一个使 n² + n + p 为合数的非负整数 n 吗？"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/rsk-research-workflow/SKILL.md": "81a176a8bf5720f65da8d841b23a2b9c28db886bd156ce221166b834804c88a0",
+        "skills/rsk-research-workflow/references/practice.md": "b5343e9d5b563563b628b4de4f6563db90af6196084c5279e1d2d21431154131",
+        "skills/rsk-research-workflow/references/rehearsal.md": "75b0185be3eaad40852fad5706a9f73d4f14b36be617689b3e3f70b35bda8d20"
+      }
+    }
+  ],
+  "case_ids": [
+    "G01",
+    "G02",
+    "G08"
+  ]
+}

@@ -39,8 +39,11 @@ jobs:
           work = Path(os.environ["RUNNER_TEMP"]) / "research-starter-tests"
           work.mkdir(parents=True, exist_ok=True)
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-              for key in ("TEMP", "TMP", "TMPDIR", "RSK_PDF_TEST_ROOT", "RSK_ACTIVITY_TEST_ROOT"):
+              for key in ("TEMP", "TMP", "TMPDIR", "RSK_PDF_TEST_ROOT", "RSK_ACTIVITY_TEST_ROOT",
+                          "RSK_PRESENTATION_TEST_ROOT", "MPLCONFIGDIR", "XDG_CACHE_HOME"):
                   env.write(f"{key}={work}\n")
+      - name: Run Offline Examples Without Site Packages
+        run: python -B -S scripts/try_examples.py --lang en
       - name: Install Validation Dependency
         env:
           PIP_CACHE_DIR: ${{ runner.temp }}/research-starter-pip-cache
@@ -51,5 +54,5 @@ jobs:
         run: python -O scripts/validate_skills.py
       - name: Validate Recorded Evaluation Integrity
         run: python scripts/validate_behavior_eval.py
-      - name: Test Installation And Updates
+      - name: Test Installation, Research Checks And Presentation Workflows
         run: python -m unittest discover -s tests -v

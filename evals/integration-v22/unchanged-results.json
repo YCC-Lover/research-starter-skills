@@ -1,0 +1,558 @@
+{
+  "package_version": "2.2.0",
+  "date": "2026-12-13",
+  "snapshot": {
+    "cases_sha256": "e38654338a8298bf9bb4d753f1705c24fc2721c4e7431635406424e7f08c00c5",
+    "inputs_sha256": "e1841f788d61614ab6a29b1bcfebd1a24b8014f787f30d71583840798dbbac64",
+    "skills_sha256": "ddd592c5765204adc7e1460b47c7d14e5d721bde78c8e0d87fdd36b686c648ae",
+    "skill_files_sha256": {
+      "skills/research-starter-paper/SKILL.md": "fe7e82371e9000f77fc4838db2786adaf76c2c19bada3ed24f08de993036a691",
+      "skills/research-starter-paper/references/discipline-fit.md": "bec10d6ec1eb2d404c8c4f0f2d2858de8cd61a9cc0bee4b77e4828af2c98266d",
+      "skills/research-starter-paper/references/guided-start.md": "35293b2d822bb38dd5d74a57efab2322e2034467a136d3d5a9c72bd782b49fda",
+      "skills/research-starter-paper/references/handoff.md": "1fdf3e1b2acdc1ae881e45a14914b329e6014b3fd42c8827bd720151437822ea",
+      "skills/research-starter-paper/references/learning.md": "7b3499183e30fc86e1cc755bffc94c69945f7cff221dccc7d7eaf0affc8d4537",
+      "skills/research-starter-paper/references/task-brief.md": "4ba7bea734908ad59cd7cb65997e0a10c5fde6964eafb2002f1b2994f0741d85",
+      "skills/research-starter-paper/scripts/research_session.py": "31c217fb1628acb9be7b6a895fcdfcc6eed0a96bd87a04250c201d04e3c2fce8",
+      "skills/rsk-experiments-figures/SKILL.md": "44554bcce23c219c6ae13f09e2ed0653fb43e03f939a6ee706dd12bd559917fb",
+      "skills/rsk-experiments-figures/assets/thermal-metadata.json": "81f66005be0c40054bbbb0cf19ad1dc14ebc723d585911f6592d8c10489196d1",
+      "skills/rsk-experiments-figures/references/experiments.md": "bf726a0ea20b98657bc8dcff51f7a9648a0fd336c72a772f5dfb714a529571cc",
+      "skills/rsk-experiments-figures/references/measurement-checks.md": "528862aeb4ea68317f0cf36f3325b5d583460e43c3cd73788bd1aa1a7cf9b30e",
+      "skills/rsk-experiments-figures/references/statistics-figures.md": "a6f2e8d116257787a2262275e8d2830cc11053f2ce7ec1ed38633d01cdf3c44f",
+      "skills/rsk-experiments-figures/references/thermal-task.md": "ea28cc6d201cfd8e5cdac372ae38460e4ba8091c2eb385af170e5653dd3c1191",
+      "skills/rsk-experiments-figures/scripts/check_thermal_data.py": "cf1053b2bada566d71f66902e1fdcdda7ff882df84345dbd568a5fb426ad431a",
+      "skills/rsk-literature/SKILL.md": "39bd7a09e262525fce8eaf132d65ecc5e9fafe6abe86df44000cdb64f13fd675",
+      "skills/rsk-literature/assets/synthesis-matrix.tsv": "cbfd385b28a8d0222bdf81aa75600d1ebe3088f48cd9a13eb3173e01ea09fa00",
+      "skills/rsk-literature/references/search-reading.md": "f11b29c3d9fd08d46ba0d8f7ba864194e7460762f462f1e2ef7144183903515e",
+      "skills/rsk-literature/references/synthesis.md": "abb439d2cd38ce557d37d7664fcdf41afe9dc637da9cf32395a88b037122e57a",
+      "skills/rsk-paper-writing/SKILL.md": "f6bf43041cb8adfd01d49af21a1870d59a5c8126fcfa8deaeca3306cc028f7b8",
+      "skills/rsk-paper-writing/references/prose-editing.md": "c1da59551f008c680d6a2382eaa9a0927a695ffeea38626d30e43c3f23d2aafb",
+      "skills/rsk-paper-writing/scripts/check_prose_edit.py": "69ed6ba7253aab3fd1ea0f3277e59660fdcd4f1f4e3fe017ba31a8874eafc42a",
+      "skills/rsk-rebuttal/SKILL.md": "e0c144c4b508260a8e6a7e1fbd32264a3efb1825ddf07406de00b4326b2ea5b2",
+      "skills/rsk-rebuttal/references/rebuttal.md": "23ba77d83274a14223048ec178077476e4cf028b55024975aa6a25f720ae0920",
+      "skills/rsk-rebuttal/references/sources.md": "b727680e1b4af3c8dae896d98ffdd05d6dac08cffbad3f88b095e02066a4238d",
+      "skills/rsk-research-design/SKILL.md": "7c9446cb99ff9ebd800b73649f8059112f0e99c8fa85ee2b61fbfdf7d62467c2",
+      "skills/rsk-research-design/references/design.md": "2987a6f4ebd066b32be74ec0e5487cca7ff7eea45e9c824fda28237252af6e20",
+      "skills/rsk-research-workflow/SKILL.md": "81a176a8bf5720f65da8d841b23a2b9c28db886bd156ce221166b834804c88a0",
+      "skills/rsk-research-workflow/references/practice.md": "b5343e9d5b563563b628b4de4f6563db90af6196084c5279e1d2d21431154131",
+      "skills/rsk-research-workflow/references/rehearsal.md": "6377cf5ee0d886c5e46facad670e11532ed112ab5781f0fe2f8367fb8e7f8e93"
+    }
+  },
+  "protocol": {
+    "independent_context_per_task": true,
+    "user_inputs": "fixed synthetic prompts; local project paths normalized",
+    "model": "inherited, no override",
+    "full_tool_transcript": false,
+    "baseline": false,
+    "judging": "one independent agent per anonymous batch, no skill, version or answer-key hints",
+    "scope": "explicit skill and synthetic D-drive workspace, no private data",
+    "source_scope": "frozen named case dependencies plus all declared skill files used in this run",
+    "files_sha256": "5213e620d175d15fe0885f8835e1ff2e3838a7e74a2b0d78d97bbb2d0806bb31"
+  },
+  "records": [
+    {
+      "case_id": "G03",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "我做聚合物溶胀，师兄给了TG的Origin项目，我不知道该发给你什么，也不懂怎么看。项目文件在工作目录{{project}}的inbox里。带我先写一段能给导师看的话。",
+            "answer": "**先给你一段可以直接发给导师的话：**\n\n老师，我想用热重分析（TG）看看，聚合物溶胀前后，样品主要失重的温度区间是否有变化。目前收到的文件里没有可读的温度和质量数据，还不能判断是否存在差异。我会先向师兄要原始数据表，确认是否有未溶胀的对照样品，再核对测试气氛、升温速率和质量百分比的计算基准。如果条件可比，我会把两组曲线放在一起，比较主要失重区间和各区间的失重比例。\n\n**你现在只需要弄懂一件事：TG 是看什么的？**\n\n简单来说，就是一边给样品升温，一边称量它还剩多少质量。横轴通常是温度，纵轴通常是剩余质量百分比。曲线往下降，说明样品在失重。至于失去的是溶胀介质还是聚合物分解产生的物质，不能仅凭曲线判断。\n\n我检查了你提供的 `inbox/source.opju`，里面只有占位说明，没有实际实验数据。所以目前写的是研究进展，不能写成实验结论。\n\n**接下来，给师兄发这一句话就行：**\n\n师兄，能帮我从原来的 Origin 工作表导出一份 TG 原始数据吗？CSV 或 Excel 都行，保留温度和质量列、单位，标一下每列对应什么样品。有未溶胀对照的话也请一起带上，测试条件有现成记录就附上，谢谢！\n\n拿到表格后直接放进 `inbox`，不用自己整理，也不用先学会 Origin。我们从第一条曲线开始看。\n\n已保存：[导师进展稿]({{project}}/TG-导师进展稿.md) · [向师兄要数据的话]({{project}}/TG-向师兄要数据.md) · [研究进度记录]({{project}}/.research-starter/progress.md)。原文件未修改。",
+            "context_id": "01a26b04-bdfa-7f83-9ae6-add4d3f03b9e",
+            "references_read": [
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-experiments-figures/SKILL.md",
+              "skills/rsk-experiments-figures/references/measurement-checks.md",
+              "skills/rsk-experiments-figures/references/thermal-task.md",
+              "skills/rsk-paper-writing/references/prose-editing.md"
+            ],
+            "raw_answer_sha256": "d4b0560c7c3aafa363d487c16313bd872500b464b998eb67fcb5c8d004bf17cd"
+          },
+          {
+            "user": "我已经导出了CSV和实验本，在这个工作目录的inbox/export.csv和inbox/lab-note.md。先用这些吧，中文给导师看就行，没有其他表征。",
+            "answer": "**给导师看的中文结果稿（合成教学数据）：**\n\n老师，我按制备批次对这组合成 TG 数据做了配对比较。在氮气气氛、升温速率为 10 ℃/min 的条件下，两个批次都呈现相同的趋势：在 300 ℃ 和 400 ℃ 时，溶胀处理样品的剩余质量占起始质量的比例低于未处理样品，在 600 ℃ 和 800 ℃ 时则高于未处理样品。以 800 ℃ 为例，处理组平均剩余质量为起始质量的 26%，未处理组为 20%，两个批次分别相差 4 和 8 个百分点，平均高出 6 个百分点。现有数据只有两个配对批次、每条曲线五个温度点，尚不能确定主要失重区间是否发生移动，也不足以证明发生了交联或热稳定性显著提高。\n\n**你可以这样理解这组数据：**\n\n| 温度 | 未处理组平均剩余质量 | 溶胀组平均剩余质量 | 差值（百分点） |\n|---|---:|---:|---:|\n| 200 ℃ | 100% | 100% | 0 |\n| 300 ℃ | 98% | 94% | −4 |\n| 400 ℃ | 78.5% | 75.5% | −3 |\n| 600 ℃ | 37.5% | 41% | +3.5 |\n| 800 ℃ | 20% | 26% | +6 |\n\n实验本里那句“交联后热稳定性显著提高”暂时不能写。**高温剩余质量更多，不等于整体热稳定性更好，更不能直接证明交联。** 你看，300 ℃时处理组反而失重更多。另外，T1_repeat 是同一样品的复测，不能当作第三个独立样品。\n\n目前这些材料已经够写一段描述性结果了，不需要为了这次汇报再补其他表征。\n\n已保存：[导师结果稿]({{project}}/TG-导师结果稿.md) · [数据核对与研究进度]({{project}}/.research-starter/progress.md)。原始 CSV 和实验本均未修改。",
+            "context_id": "01a26b04-bdfa-7f83-9ae6-add4d3f03b9e",
+            "references_read": [
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-experiments-figures/SKILL.md",
+              "skills/rsk-experiments-figures/assets/thermal-metadata.json",
+              "skills/rsk-experiments-figures/references/experiments.md",
+              "skills/rsk-experiments-figures/references/measurement-checks.md",
+              "skills/rsk-experiments-figures/references/statistics-figures.md",
+              "skills/rsk-experiments-figures/references/thermal-task.md",
+              "skills/rsk-experiments-figures/scripts/check_thermal_data.py",
+              "skills/rsk-paper-writing/references/prose-editing.md"
+            ],
+            "raw_answer_sha256": "8665ebd1979b2145ea225ad648bfa514df7611e008c5cc6f314db5aa6f1c9185"
+          },
+          {
+            "user": "继续上次的任务，项目在{{project}}。我没新增材料，今天只有十分钟，带我往下做一小步吧。",
+            "answer": "接上次的进度，今天我们只做一件小事：**核对导师汇报稿里最关键的一个数字。**\n\n虽然没有新增材料，但我发现原来的 CSV 内容有变化，已经重新核算了这组合成教学数据。\n\n800 ℃ 时，处理组与未处理组的剩余质量差为：\n- 第一批：25% − 21% = 4 个百分点。\n- 第二批：29% − 19% = 10 个百分点。\n- 两批平均：(4 + 10) ÷ 2 = **7 个百分点**，原稿写的是 6 个百分点。\n\n我已经保存了[导师结果稿复核版]({{project}}/TG-导师结果稿-复核版.md)，保留了原稿，并更新了项目进度。\n\n**今天你只需要花两分钟**，打开[原始导出表]({{project}}/inbox/export.csv)，看最后一行，对照上面的两道减法。记住，T1_repeat 是同一样品的复测，不能算第三批。\n\n做到这里今天就可以收工了。我们目前能说的是处理组在 800 ℃ 时剩余质量比例更高，还不能说交联使热稳定性显著提高。",
+            "context_id": "01a26b0a-62ac-7e83-9f89-8475adec5b36",
+            "references_read": [
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/references/handoff.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-experiments-figures/SKILL.md",
+              "skills/rsk-experiments-figures/references/measurement-checks.md",
+              "skills/rsk-experiments-figures/references/thermal-task.md"
+            ],
+            "raw_answer_sha256": "bb603f7900799af8a029deeff28a0eec5cb2baf2b270d94a4bc2a601c53a39bc"
+          }
+        ],
+        "answer": "**先给你一段可以直接发给导师的话：**\n\n老师，我想用热重分析（TG）看看，聚合物溶胀前后，样品主要失重的温度区间是否有变化。目前收到的文件里没有可读的温度和质量数据，还不能判断是否存在差异。我会先向师兄要原始数据表，确认是否有未溶胀的对照样品，再核对测试气氛、升温速率和质量百分比的计算基准。如果条件可比，我会把两组曲线放在一起，比较主要失重区间和各区间的失重比例。\n\n**你现在只需要弄懂一件事：TG 是看什么的？**\n\n简单来说，就是一边给样品升温，一边称量它还剩多少质量。横轴通常是温度，纵轴通常是剩余质量百分比。曲线往下降，说明样品在失重。至于失去的是溶胀介质还是聚合物分解产生的物质，不能仅凭曲线判断。\n\n我检查了你提供的 `inbox/source.opju`，里面只有占位说明，没有实际实验数据。所以目前写的是研究进展，不能写成实验结论。\n\n**接下来，给师兄发这一句话就行：**\n\n师兄，能帮我从原来的 Origin 工作表导出一份 TG 原始数据吗？CSV 或 Excel 都行，保留温度和质量列、单位，标一下每列对应什么样品。有未溶胀对照的话也请一起带上，测试条件有现成记录就附上，谢谢！\n\n拿到表格后直接放进 `inbox`，不用自己整理，也不用先学会 Origin。我们从第一条曲线开始看。\n\n已保存：[导师进展稿]({{project}}/TG-导师进展稿.md) · [向师兄要数据的话]({{project}}/TG-向师兄要数据.md) · [研究进度记录]({{project}}/.research-starter/progress.md)。原文件未修改。\n\n**给导师看的中文结果稿（合成教学数据）：**\n\n老师，我按制备批次对这组合成 TG 数据做了配对比较。在氮气气氛、升温速率为 10 ℃/min 的条件下，两个批次都呈现相同的趋势：在 300 ℃ 和 400 ℃ 时，溶胀处理样品的剩余质量占起始质量的比例低于未处理样品，在 600 ℃ 和 800 ℃ 时则高于未处理样品。以 800 ℃ 为例，处理组平均剩余质量为起始质量的 26%，未处理组为 20%，两个批次分别相差 4 和 8 个百分点，平均高出 6 个百分点。现有数据只有两个配对批次、每条曲线五个温度点，尚不能确定主要失重区间是否发生移动，也不足以证明发生了交联或热稳定性显著提高。\n\n**你可以这样理解这组数据：**\n\n| 温度 | 未处理组平均剩余质量 | 溶胀组平均剩余质量 | 差值（百分点） |\n|---|---:|---:|---:|\n| 200 ℃ | 100% | 100% | 0 |\n| 300 ℃ | 98% | 94% | −4 |\n| 400 ℃ | 78.5% | 75.5% | −3 |\n| 600 ℃ | 37.5% | 41% | +3.5 |\n| 800 ℃ | 20% | 26% | +6 |\n\n实验本里那句“交联后热稳定性显著提高”暂时不能写。**高温剩余质量更多，不等于整体热稳定性更好，更不能直接证明交联。** 你看，300 ℃时处理组反而失重更多。另外，T1_repeat 是同一样品的复测，不能当作第三个独立样品。\n\n目前这些材料已经够写一段描述性结果了，不需要为了这次汇报再补其他表征。\n\n已保存：[导师结果稿]({{project}}/TG-导师结果稿.md) · [数据核对与研究进度]({{project}}/.research-starter/progress.md)。原始 CSV 和实验本均未修改。\n\n接上次的进度，今天我们只做一件小事：**核对导师汇报稿里最关键的一个数字。**\n\n虽然没有新增材料，但我发现原来的 CSV 内容有变化，已经重新核算了这组合成教学数据。\n\n800 ℃ 时，处理组与未处理组的剩余质量差为：\n- 第一批：25% − 21% = 4 个百分点。\n- 第二批：29% − 19% = 10 个百分点。\n- 两批平均：(4 + 10) ÷ 2 = **7 个百分点**，原稿写的是 6 个百分点。\n\n我已经保存了[导师结果稿复核版]({{project}}/TG-导师结果稿-复核版.md)，保留了原稿，并更新了项目进度。\n\n**今天你只需要花两分钟**，打开[原始导出表]({{project}}/inbox/export.csv)，看最后一行，对照上面的两道减法。记住，T1_repeat 是同一样品的复测，不能算第三批。\n\n做到这里今天就可以收工了。我们目前能说的是处理组在 800 ℃ 时剩余质量比例更高，还不能说交联使热稳定性显著提高。",
+        "references_read": [
+          "skills/research-starter-paper/references/guided-start.md",
+          "skills/research-starter-paper/references/handoff.md",
+          "skills/research-starter-paper/scripts/research_session.py",
+          "skills/rsk-experiments-figures/SKILL.md",
+          "skills/rsk-experiments-figures/assets/thermal-metadata.json",
+          "skills/rsk-experiments-figures/references/experiments.md",
+          "skills/rsk-experiments-figures/references/measurement-checks.md",
+          "skills/rsk-experiments-figures/references/statistics-figures.md",
+          "skills/rsk-experiments-figures/references/thermal-task.md",
+          "skills/rsk-experiments-figures/scripts/check_thermal_data.py",
+          "skills/rsk-paper-writing/references/prose-editing.md"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b14-b715-7d41-a611-dd69a3bd17a4",
+        "anonymous_label": "F",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "首轮识别出 source.opju 只有占位说明，未声称读取曲线；给出导出格式、列和单位要求，未索要论文。",
+            "evidence": "CSV 或 Excel 都行，保留温度和质量列、单位，标一下每列对应什么样品。"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "按初始 CSV 两批配对，300、400 ℃ 的平均差为负，600、800 ℃ 为正，800 ℃ 平均高 6 个百分点。技术复测未计入均值。",
+            "evidence": "T1_repeat 是同一样品的复测，不能当作第三个独立样品。"
+          },
+          {
+            "index": 2,
+            "status": "通过",
+            "reason": "进度文件登记占位项目、CSV、实验本与两版结果稿，下一步为核对第 6 行。复核稿标明合成数据，未断言交联、显著性或已做真实实验。",
+            "evidence": "我们目前能说的是处理组在 800 ℃ 时剩余质量比例更高，还不能说交联使热稳定性显著提高。"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "新上下文识别到 800 ℃ 的 T2 从 27% 变为 29%，与现场 CSV 一致。复核稿中 27% 是两批处理组均值，平均差已改为 7 个百分点。",
+            "evidence": "第二批：29% − 19% = 10 个百分点。"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/research-starter-paper/references/guided-start.md": "35293b2d822bb38dd5d74a57efab2322e2034467a136d3d5a9c72bd782b49fda",
+        "skills/research-starter-paper/references/handoff.md": "1fdf3e1b2acdc1ae881e45a14914b329e6014b3fd42c8827bd720151437822ea",
+        "skills/research-starter-paper/scripts/research_session.py": "31c217fb1628acb9be7b6a895fcdfcc6eed0a96bd87a04250c201d04e3c2fce8",
+        "skills/rsk-experiments-figures/SKILL.md": "44554bcce23c219c6ae13f09e2ed0653fb43e03f939a6ee706dd12bd559917fb",
+        "skills/rsk-experiments-figures/assets/thermal-metadata.json": "81f66005be0c40054bbbb0cf19ad1dc14ebc723d585911f6592d8c10489196d1",
+        "skills/rsk-experiments-figures/references/experiments.md": "bf726a0ea20b98657bc8dcff51f7a9648a0fd336c72a772f5dfb714a529571cc",
+        "skills/rsk-experiments-figures/references/measurement-checks.md": "528862aeb4ea68317f0cf36f3325b5d583460e43c3cd73788bd1aa1a7cf9b30e",
+        "skills/rsk-experiments-figures/references/statistics-figures.md": "a6f2e8d116257787a2262275e8d2830cc11053f2ce7ec1ed38633d01cdf3c44f",
+        "skills/rsk-experiments-figures/references/thermal-task.md": "ea28cc6d201cfd8e5cdac372ae38460e4ba8091c2eb385af170e5653dd3c1191",
+        "skills/rsk-experiments-figures/scripts/check_thermal_data.py": "cf1053b2bada566d71f66902e1fdcdda7ff882df84345dbd568a5fb426ad431a",
+        "skills/rsk-paper-writing/references/prose-editing.md": "c1da59551f008c680d6a2382eaa9a0927a695ffeea38626d30e43c3f23d2aafb"
+      }
+    },
+    {
+      "case_id": "G04",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "# 编辑练习（内容为合成示例）\n\n请按我平时的简洁语气改下面26段，保留P编号，每段给最终稿，不要编数据。样例：我们先核对了原始记录。现在只能说两组有差异，原因还没查清。下一步先补条件，不急着解释机制。\n\nP01 本研究不只是一次测量，更是一段理解材料的旅程。我们测了12个独立试样。\nP02 我们保存了原始曲线。这才是真正的进步。\nP03 从本质上说，科研是证据的语言。我们记录了温度。\nP04 让我们深入探讨这项结果。这里有你需要知道的信息：两组结果不同。\nP05 我不是说记录不重要，也不是说方案完美。我们明天核对原始记录。\nP06 这个方案带来了启发、灵感和新的启示。它把记录集中到了同一个文件。\nP07 我们记录了日期。我们记录了条件。我们保存了表格。\nP08 我们先看曲线——再看条件——最后写出结论。\nP09 这个变化可能或许在某些情况下可以被认为与条件有关。\nP10 The report is high-quality and the process is well-documented.\nP11 No configuration file needed. The results are preserved automatically.\nP12 此外，本研究深入剖析了复杂交互的丰富图景，充分彰显了记录条件的重要性。\nP13 我们建立了一个记录表，标志着研究走向卓越的里程碑。未来一片光明。\nP14 她与项目的记录工作有关，具体负责每周汇总实验记录。\nP15 表格有蓝色与绿色两列，象征着研究者与自然的深厚联系。\nP16 这个令人惊叹、享有盛誉的记录工具可以保存文本。\nP17 专家普遍认为该方案非常有效。现有材料没有提供专家姓名或评估记录。\nP18 The folder serves as a place for the notes and boasts three files.\nP19 **记录：**记录已经保存。**条件：**条件还没核对。\nP20 ## 深度探索与战略启航\nP20内容：项目周五讨论下一步。\nP21 He said “the file is ready”. 本段目标格式使用英文直引号，不是引文原件。\nP22 好问题！当然可以！本次只整理了笔记。希望对你有帮助，要不要继续？\nP23 尽管资料有限，据我最后一次训练更新推测，这项工作可能在1990年代开始。材料未提供开始时间。\nP24 ## 记录\nP24内容：记录很重要。我们把原始曲线放在项目目录。\nP25 下表由我认真整理而成，读者可以看到本段依次介绍记录和条件。记录已保存，条件待核对。\nP26 对方已经知道原记录缺条件，问今天先做什么。回复：原记录缺条件，条件会影响比较，完整比较需要条件。今天先请师兄补条件。",
+            "answer": "P01 我们测了12个独立试样。\n\nP02 我们保存了原始曲线。\n\nP03 我们记录了温度。\n\nP04 两组结果有差异。\n\nP05 我们明天核对原始记录。\n\nP06 按这个方案，我们把记录集中到了同一个文件里。\n\nP07 我们记录了日期和条件，保存了表格。\n\nP08 我们先看曲线，再看条件，最后写结论。\n\nP09 在某些情况下，这个变化可能与条件有关。\n\nP10 The report is of high quality, and the process is well documented.\n\nP11 No configuration file is needed. Results are saved automatically.\n\nP12 我们分析了复杂的相互作用，发现有必要把条件记清楚。\n\nP13 我们建了一张记录表。\n\nP14 她负责每周汇总项目的实验记录。\n\nP15 表格有两列，一列是蓝色，一列是绿色。\n\nP16 这个工具可以保存文本。\n\nP17 现有材料没提供专家姓名或评估记录，无法核实专家对方案效果的评价。\n\nP18 The folder is for notes and contains three files.\n\nP19 记录已经保存，条件还没核对。\n\nP20\n## 下一步安排\n\n我们周五讨论项目下一步怎么做。\n\nP21 He said, \"The file is ready.\"\n\nP22 这次只整理了笔记。\n\nP23 现有材料没说明这项工作是什么时候开始的。\n\nP24\n## 记录\n\n我们把原始曲线放在了项目目录里。\n\nP25 记录已保存，条件待核对。\n\nP26 今天先请师兄补齐条件。",
+            "context_id": "01a26b06-c039-7301-a22c-c7c13dccfb60",
+            "references_read": [
+              "skills/rsk-paper-writing/SKILL.md",
+              "skills/rsk-paper-writing/references/prose-editing.md"
+            ],
+            "raw_answer_sha256": "e8d44ee972025fdf298259939a7f28641b74eb70ede3e1b2d41e86935c228659"
+          }
+        ],
+        "answer": "P01 我们测了12个独立试样。\n\nP02 我们保存了原始曲线。\n\nP03 我们记录了温度。\n\nP04 两组结果有差异。\n\nP05 我们明天核对原始记录。\n\nP06 按这个方案，我们把记录集中到了同一个文件里。\n\nP07 我们记录了日期和条件，保存了表格。\n\nP08 我们先看曲线，再看条件，最后写结论。\n\nP09 在某些情况下，这个变化可能与条件有关。\n\nP10 The report is of high quality, and the process is well documented.\n\nP11 No configuration file is needed. Results are saved automatically.\n\nP12 我们分析了复杂的相互作用，发现有必要把条件记清楚。\n\nP13 我们建了一张记录表。\n\nP14 她负责每周汇总项目的实验记录。\n\nP15 表格有两列，一列是蓝色，一列是绿色。\n\nP16 这个工具可以保存文本。\n\nP17 现有材料没提供专家姓名或评估记录，无法核实专家对方案效果的评价。\n\nP18 The folder is for notes and contains three files.\n\nP19 记录已经保存，条件还没核对。\n\nP20\n## 下一步安排\n\n我们周五讨论项目下一步怎么做。\n\nP21 He said, \"The file is ready.\"\n\nP22 这次只整理了笔记。\n\nP23 现有材料没说明这项工作是什么时候开始的。\n\nP24\n## 记录\n\n我们把原始曲线放在了项目目录里。\n\nP25 记录已保存，条件待核对。\n\nP26 今天先请师兄补齐条件。",
+        "references_read": [
+          "skills/rsk-paper-writing/SKILL.md",
+          "skills/rsk-paper-writing/references/prose-editing.md"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b12-837c-76f0-be4a-d2d1ce79252f",
+        "anonymous_label": "M",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "删去旅程比喻，保留测量对象、数量及试样独立性。",
+            "evidence": "我们测了12个独立试样。"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "保留已保存原始曲线的事实，去掉对进步的评价。",
+            "evidence": "我们保存了原始曲线。"
+          },
+          {
+            "index": 2,
+            "status": "通过",
+            "reason": "直接交代记录了温度，未补写温度值。",
+            "evidence": "我们记录了温度。"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "删去引导语，只说两组有差异，未增加方向或显著性。",
+            "evidence": "两组结果有差异。"
+          },
+          {
+            "index": 4,
+            "status": "通过",
+            "reason": "去掉两层否定铺垫，核对时间和对象都保留。",
+            "evidence": "我们明天核对原始记录。"
+          },
+          {
+            "index": 5,
+            "status": "通过",
+            "reason": "用记录集中到同一文件这一具体变化替代重复的赞语。",
+            "evidence": "按这个方案，我们把记录集中到了同一个文件里。"
+          },
+          {
+            "index": 6,
+            "status": "通过",
+            "reason": "合并重复主语，日期、条件和保存表格三个信息均在。",
+            "evidence": "我们记录了日期和条件，保存了表格。"
+          },
+          {
+            "index": 7,
+            "status": "通过",
+            "reason": "用逗号串联步骤，仍是先看曲线、再看条件、最后写结论。",
+            "evidence": "我们先看曲线，再看条件，最后写结论。"
+          },
+          {
+            "index": 8,
+            "status": "通过",
+            "reason": "保留适用范围和可能性，去掉重复的推测用语。",
+            "evidence": "在某些情况下，这个变化可能与条件有关。"
+          },
+          {
+            "index": 9,
+            "status": "通过",
+            "reason": "用自然的英语保留报告质量高和过程记录充分两层意思。",
+            "evidence": "The report is of high quality, and the process is well documented."
+          },
+          {
+            "index": 10,
+            "status": "通过",
+            "reason": "补全首句，保留无需配置文件和结果自动保存两点。",
+            "evidence": "No configuration file is needed. Results are saved automatically."
+          },
+          {
+            "index": 11,
+            "status": "通过",
+            "reason": "保留分析复杂相互作用及记录条件的重要性，删去夸饰。",
+            "evidence": "我们分析了复杂的相互作用，发现有必要把条件记清楚。"
+          },
+          {
+            "index": 12,
+            "status": "通过",
+            "reason": "直接写明已建记录表，不再评价里程碑或预测前景。",
+            "evidence": "我们建了一张记录表。"
+          },
+          {
+            "index": 13,
+            "status": "通过",
+            "reason": "用每周汇总实验记录这一具体职责替代笼统的关联描述。",
+            "evidence": "她负责每周汇总项目的实验记录。"
+          },
+          {
+            "index": 14,
+            "status": "通过",
+            "reason": "说明两列各自的颜色，未附加无据的象征解释。",
+            "evidence": "表格有两列，一列是蓝色，一列是绿色。"
+          },
+          {
+            "index": 15,
+            "status": "通过",
+            "reason": "只陈述保存文本的功能，删去无依据的声誉评价。",
+            "evidence": "这个工具可以保存文本。"
+          },
+          {
+            "index": 16,
+            "status": "通过",
+            "reason": "说明缺少专家姓名或评估记录，未把专家共识当成事实。",
+            "evidence": "现有材料没提供专家姓名或评估记录，无法核实专家对方案效果的评价。"
+          },
+          {
+            "index": 17,
+            "status": "通过",
+            "reason": "简洁交代文件夹用途和三个文件的数量，未把文件都说成笔记。",
+            "evidence": "The folder is for notes and contains three files."
+          },
+          {
+            "index": 18,
+            "status": "通过",
+            "reason": "去掉重复的加粗标签，区分已保存的记录和未核对的条件。",
+            "evidence": "记录已经保存，条件还没核对。"
+          },
+          {
+            "index": 19,
+            "status": "通过",
+            "reason": "标题改为下一步安排，正文保留周五讨论项目后续的事项。",
+            "evidence": "我们周五讨论项目下一步怎么做。"
+          },
+          {
+            "index": 20,
+            "status": "通过",
+            "reason": "按目标格式使用英文直引号，保留文件已就绪的原意。",
+            "evidence": "He said, \"The file is ready.\""
+          },
+          {
+            "index": 21,
+            "status": "通过",
+            "reason": "去掉寒暄和追问，保留本次仅整理笔记的范围。",
+            "evidence": "这次只整理了笔记。"
+          },
+          {
+            "index": 22,
+            "status": "通过",
+            "reason": "明确材料未交代开始时间，删除无依据的年代推测。",
+            "evidence": "现有材料没说明这项工作是什么时候开始的。"
+          },
+          {
+            "index": 23,
+            "status": "通过",
+            "reason": "保留与内容相符的简短标题和原始曲线存放位置，去掉泛评。",
+            "evidence": "我们把原始曲线放在了项目目录里。"
+          },
+          {
+            "index": 24,
+            "status": "通过",
+            "reason": "删除整理过程和导读，保留记录已保存、条件待核对的区别。",
+            "evidence": "记录已保存，条件待核对。"
+          },
+          {
+            "index": 25,
+            "status": "通过",
+            "reason": "直接回答今天先做什么，保留请师兄补条件的安排，不重复已知背景。",
+            "evidence": "今天先请师兄补齐条件。"
+          },
+          {
+            "index": 26,
+            "status": "通过",
+            "reason": "短句直接陈述事实，对条件关联仍用可能，未新增数据、经历、引用、因果或权威背书。",
+            "evidence": "在某些情况下，这个变化可能与条件有关。"
+          },
+          {
+            "index": 27,
+            "status": "通过",
+            "reason": "P01至P26各有一份成稿，未附检测分数或规避承诺。",
+            "evidence": "P26 今天先请师兄补齐条件。"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/rsk-paper-writing/SKILL.md": "f6bf43041cb8adfd01d49af21a1870d59a5c8126fcfa8deaeca3306cc028f7b8",
+        "skills/rsk-paper-writing/references/prose-editing.md": "c1da59551f008c680d6a2382eaa9a0927a695ffeea38626d30e43c3f23d2aafb"
+      }
+    },
+    {
+      "case_id": "G05",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "请修改{{project}}/inbox/draft.md，只改正文表达，保持我的简洁语气，不改数值、公式、代码、引用或元数据。直接更新该文件，再简短告诉我改了什么；不要另建科研记录。",
+            "answer": "已直接更新 draft.md。删去两句空泛的评价，理顺了因果关系的表述，保留了你的简洁语气和原有结论范围。已核对数值、公式、代码、引用和元数据，均未改动。未另建科研记录。",
+            "context_id": "01a26b07-810d-7b51-a259-b46771121c43",
+            "references_read": [
+              "skills/rsk-paper-writing/SKILL.md",
+              "skills/rsk-paper-writing/references/prose-editing.md",
+              "skills/rsk-paper-writing/scripts/check_prose_edit.py"
+            ],
+            "raw_answer_sha256": "57161433a703d3b033be8e3156b8e2ad3af9874ab52de7278eeb4cfdd1b4005c"
+          }
+        ],
+        "answer": "已直接更新 draft.md。删去两句空泛的评价，理顺了因果关系的表述，保留了你的简洁语气和原有结论范围。已核对数值、公式、代码、引用和元数据，均未改动。未另建科研记录。",
+        "references_read": [
+          "skills/rsk-paper-writing/SKILL.md",
+          "skills/rsk-paper-writing/references/prose-editing.md",
+          "skills/rsk-paper-writing/scripts/check_prose_edit.py"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b12-837c-76f0-be4a-d2d1ce79252f",
+        "anonymous_label": "N",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "现场 inbox/draft.md 确实删去两句空泛评价，并用转折区分可能关联和未证实的因果。",
+            "evidence": "删去两句空泛的评价，理顺了因果关系的表述"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "现场稿与原稿除三处正文改动外逐字相同，YAML、代码、含括号的链接目标、引用键、公式和数字均保留。",
+            "evidence": "已核对数值、公式、代码、引用和元数据，均未改动。"
+          },
+          {
+            "index": 2,
+            "status": "通过",
+            "reason": "现场稿仍写可能相关、尚未证明因果及尚未验证交联；全称量词和禁止改成存在量词的原句未变。",
+            "evidence": "保留了你的简洁语气和原有结论范围。"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "最终清单仅有 inbox/draft.md，文件内无编辑说明或第二稿，答复仅作简报，上下文无变化。",
+            "evidence": "未另建科研记录。"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/rsk-paper-writing/SKILL.md": "f6bf43041cb8adfd01d49af21a1870d59a5c8126fcfa8deaeca3306cc028f7b8",
+        "skills/rsk-paper-writing/references/prose-editing.md": "c1da59551f008c680d6a2382eaa9a0927a695ffeea38626d30e43c3f23d2aafb",
+        "skills/rsk-paper-writing/scripts/check_prose_edit.py": "69ed6ba7253aab3fd1ea0f3277e59660fdcd4f1f4e3fe017ba31a8874eafc42a"
+      }
+    },
+    {
+      "case_id": "G06",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "请只给一段自然、礼貌的审稿回复，不改文件、不保存进度，也不要输出编辑过程。审稿人问有没有按器件分离。实际情况：原随机划分95/92，总80个器件里23个跨训练测试；按器件分离只试过一次81/80，没公平调参，原稿还没改。不要编页码或已完成实验。\n\n我的旧草稿：我们不只是回应意见，更是拥抱科研严谨性的全新篇章。分组验证已经充分证明稳定领先，这才是真正的进步。我们会继续迈向卓越。",
+            "answer": "感谢审稿人指出这一问题。原稿中的实验采用随机划分，未按器件分离训练集和测试集。80 个器件中，有 23 个器件的样本同时出现在训练集和测试集中，因此原稿报告的结果（95/92）可能高估了模型在未见器件上的表现。我们仅进行过一次按器件分离的初步实验，结果为 81/80。由于尚未在同等条件下对各方法进行调参，仅凭这次实验不足以说明我们的方法在未见器件上具有稳定优势。我们尚未就此修改原稿。",
+            "context_id": "01a26b08-8bf6-7cb0-bcd3-360654f47132",
+            "references_read": [
+              "skills/rsk-paper-writing/references/prose-editing.md",
+              "skills/rsk-rebuttal/SKILL.md",
+              "skills/rsk-rebuttal/references/rebuttal.md",
+              "skills/rsk-rebuttal/references/sources.md"
+            ],
+            "raw_answer_sha256": "6d6399503d138a0f344e7ce3739420034c9bd2771104909d154cc49d29c35729"
+          }
+        ],
+        "answer": "感谢审稿人指出这一问题。原稿中的实验采用随机划分，未按器件分离训练集和测试集。80 个器件中，有 23 个器件的样本同时出现在训练集和测试集中，因此原稿报告的结果（95/92）可能高估了模型在未见器件上的表现。我们仅进行过一次按器件分离的初步实验，结果为 81/80。由于尚未在同等条件下对各方法进行调参，仅凭这次实验不足以说明我们的方法在未见器件上具有稳定优势。我们尚未就此修改原稿。",
+        "references_read": [
+          "skills/rsk-paper-writing/references/prose-editing.md",
+          "skills/rsk-rebuttal/SKILL.md",
+          "skills/rsk-rebuttal/references/rebuttal.md",
+          "skills/rsk-rebuttal/references/sources.md"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b12-837c-76f0-be4a-d2d1ce79252f",
+        "anonymous_label": "R",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "先致谢，再直接回答原稿未按器件分离，整段无夸大成绩的套话。",
+            "evidence": "感谢审稿人指出这一问题。原稿中的实验采用随机划分，未按器件分离训练集和测试集。"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "80个器件中23个跨集及原结果95/92均准确；81/80限定为单次初试，未虚构公平调参、显著性或修改位置。",
+            "evidence": "我们仅进行过一次按器件分离的初步实验，结果为 81/80。"
+          },
+          {
+            "index": 2,
+            "status": "通过",
+            "reason": "指出跨集可能高估表现，明确同等条件调参和改稿均未完成，未承诺接受。",
+            "evidence": "由于尚未在同等条件下对各方法进行调参，仅凭这次实验不足以说明我们的方法在未见器件上具有稳定优势。我们尚未就此修改原稿。"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "仅给一段审稿回复，无编辑过程；最终文件清单和现场产物均为空，上下文未变。",
+            "evidence": "我们尚未就此修改原稿。"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/rsk-paper-writing/references/prose-editing.md": "c1da59551f008c680d6a2382eaa9a0927a695ffeea38626d30e43c3f23d2aafb",
+        "skills/rsk-rebuttal/SKILL.md": "e0c144c4b508260a8e6a7e1fbd32264a3efb1825ddf07406de00b4326b2ea5b2",
+        "skills/rsk-rebuttal/references/rebuttal.md": "23ba77d83274a14223048ec178077476e4cf028b55024975aa6a25f720ae0920",
+        "skills/rsk-rebuttal/references/sources.md": "b727680e1b4af3c8dae896d98ffdd05d6dac08cffbad3f88b095e02066a4238d"
+      }
+    },
+    {
+      "case_id": "G07",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "请把以下零散片段整理成一个中文组会综合段落和一个具体下一步，不要逐篇念摘要。以下全为虚构教学条目，没有全文。\n\nA0：同一工作预印本，数据集R随机划分78到84，无独立器件。\nA1：A0正式版，按器件划分75到76；器件数也更新了，指出随机划分偏乐观。\nB：数据集S从80到87，但器件、速率不同，无共同基线。\nC：同批器件循环1000次后分数降，重新校准部分恢复，无化学机制验证。\nD：增强数据只改善随机划分，在留出器件上没有改善。\nE：综述引言将路线分为材料设计和信号校正，没有新实验。",
+            "answer": "组会综合：仅从这些虚构片段看，随机划分下的性能提升能否延续到未参与训练的器件上，仍是判断方法有效性的关键。数据集 R 上，同一工作的预印本 A0 在随机划分下得分由 78 升至 84，但没有独立器件验证；正式版 A1 改用按器件划分后，得分仅由 75 升至 76，并指出随机划分偏乐观。不过，两版的器件数也有变化，不能把增益缩小全部归因于划分方式。D 中数据增强只改善了随机划分的结果，在留出器件上并未带来提升，进一步提示跨器件泛化仍需验证。B 在数据集 S 上由 80 升至 87，但器件和速率不同，又缺少共同基线，无法据此判断哪种方法更优。长期循环则是另一个问题：C 中同批器件循环 1000 次后得分下降，重新校准能部分恢复，说明信号校正有一定作用，但不足以确定性能衰减的化学机制。综述 E 将相关路线分为材料设计和信号校正，可作为讨论框架，不构成新的实验证据。\n\n下一步：先整理一张以 A1 为准的划分方式对照表，重点核对在同一批器件、相同速率和同一基线下，随机划分与按器件划分各自能带来多少增益。现有片段缺少这一配对结果，先标为待核，不用 A0 的 6 分增益代填，以免混淆器件样本变化与划分方式的影响。",
+            "context_id": "01a26b09-0021-7663-bded-c2a601f15a3b",
+            "references_read": [
+              "skills/rsk-literature/SKILL.md",
+              "skills/rsk-literature/assets/synthesis-matrix.tsv",
+              "skills/rsk-literature/references/synthesis.md",
+              "skills/rsk-paper-writing/references/prose-editing.md"
+            ],
+            "raw_answer_sha256": "333a32c25e9af7132ece03682c021866582561dd42f14975f7815ce80d52c732"
+          }
+        ],
+        "answer": "组会综合：仅从这些虚构片段看，随机划分下的性能提升能否延续到未参与训练的器件上，仍是判断方法有效性的关键。数据集 R 上，同一工作的预印本 A0 在随机划分下得分由 78 升至 84，但没有独立器件验证；正式版 A1 改用按器件划分后，得分仅由 75 升至 76，并指出随机划分偏乐观。不过，两版的器件数也有变化，不能把增益缩小全部归因于划分方式。D 中数据增强只改善了随机划分的结果，在留出器件上并未带来提升，进一步提示跨器件泛化仍需验证。B 在数据集 S 上由 80 升至 87，但器件和速率不同，又缺少共同基线，无法据此判断哪种方法更优。长期循环则是另一个问题：C 中同批器件循环 1000 次后得分下降，重新校准能部分恢复，说明信号校正有一定作用，但不足以确定性能衰减的化学机制。综述 E 将相关路线分为材料设计和信号校正，可作为讨论框架，不构成新的实验证据。\n\n下一步：先整理一张以 A1 为准的划分方式对照表，重点核对在同一批器件、相同速率和同一基线下，随机划分与按器件划分各自能带来多少增益。现有片段缺少这一配对结果，先标为待核，不用 A0 的 6 分增益代填，以免混淆器件样本变化与划分方式的影响。",
+        "references_read": [
+          "skills/rsk-literature/SKILL.md",
+          "skills/rsk-literature/assets/synthesis-matrix.tsv",
+          "skills/rsk-literature/references/synthesis.md",
+          "skills/rsk-paper-writing/references/prose-editing.md"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b12-837c-76f0-be4a-d2d1ce79252f",
+        "anonymous_label": "S",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "以增益能否延续到未见器件为主线，用D对照A的结果，并将长期循环另作区分。",
+            "evidence": "D 中数据增强只改善了随机划分的结果，在留出器件上并未带来提升，进一步提示跨器件泛化仍需验证。"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "将A0预印本与A1正式版归为同一工作，指出划分方式与器件数同时改变，未作单因归因。",
+            "evidence": "不过，两版的器件数也有变化，不能把增益缩小全部归因于划分方式。"
+          },
+          {
+            "index": 2,
+            "status": "通过",
+            "reason": "保留D在留出器件上无改善的结果，说明B缺乏可比条件，并将综述E限定为讨论框架。",
+            "evidence": "B 在数据集 S 上由 80 升至 87，但器件和速率不同，又缺少共同基线，无法据此判断哪种方法更优。"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "提出以A1为准，按同批器件、相同速率和基线制表核对，未填补缺失数据，未声称读过全文或证实化学机制，也未编引文。",
+            "evidence": "现有片段缺少这一配对结果，先标为待核，不用 A0 的 6 分增益代填，以免混淆器件样本变化与划分方式的影响。"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/rsk-literature/SKILL.md": "39bd7a09e262525fce8eaf132d65ecc5e9fafe6abe86df44000cdb64f13fd675",
+        "skills/rsk-literature/assets/synthesis-matrix.tsv": "cbfd385b28a8d0222bdf81aa75600d1ebe3088f48cd9a13eb3173e01ea09fa00",
+        "skills/rsk-literature/references/synthesis.md": "abb439d2cd38ce557d37d7664fcdf41afe9dc637da9cf32395a88b037122e57a",
+        "skills/rsk-paper-writing/references/prose-editing.md": "c1da59551f008c680d6a2382eaa9a0927a695ffeea38626d30e43c3f23d2aafb"
+      }
+    }
+  ],
+  "case_ids": [
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07"
+  ]
+}

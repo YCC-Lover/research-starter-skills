@@ -14,7 +14,7 @@ from urllib.parse import quote, unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 DESTINATION = Path('skills/research-starter-paper/resources/research-engine')
 SOURCE_URL = 'https://github.com/Imbad0202/academic-research-skills'
-SOURCE_COMMIT = '3224a27a2571cefef0fddfd437004cb006f2b0cb'
+SOURCE_COMMIT = '945ab12a08a106dfe58a4233620371295ca59627'
 WORKFLOWS = ('deep-research', 'academic-paper', 'academic-paper-reviewer',
              'academic-pipeline', 'sr-screener')
 TREE_ROOTS = {*WORKFLOWS, 'shared', 'commands', 'agents', 'scripts', 'evals'}

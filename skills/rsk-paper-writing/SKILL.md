@@ -1,6 +1,6 @@
 ---
 name: rsk-paper-writing
-description: "组织论文论证、起草或修改章节、核对学位论文一致性，也可单独自然润色并匹配作者语气。用于学术文字与实质写作；只润色时不启动整套研究流程。"
+description: "论文写作与自然润色、去模板腔并保留作者语气，学位论文长文一致性、投稿材料和 DOCX/LaTeX 改稿复核。按要求只改一句、一节或整篇，不因润色改变科学含义。"
 ---
 
 # 论文论证与章节写作
@@ -15,6 +15,7 @@ description: "组织论文论证、起草或修改章节、核对学位论文一
 
 - 全文论证、作者与投稿前准备：[论文结构](references/structure.md)。
 - 多阶段全文写作、作者风格校准、论证证据链、可核验格式转换：[进阶写作](references/advanced-writing.md)。明确要求这些任务时读取，不用于独立润色。
+- 首投材料、双语摘要对照、DOCX/PPTX 原生对象保护与 LaTeX 交付：[交稿检查](references/manuscript-delivery.md)。不为纯文字任务额外启动文件流程。
 - 学位论文、长文一致性与修改影响：[长篇论文](references/thesis-longform.md)。
 - 摘要与引言：[摘要和引言](references/abstract-introduction.md)。
 - 相关工作与方法：[相关工作和方法](references/related-methods.md)。

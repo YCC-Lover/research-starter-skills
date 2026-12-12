@@ -5,7 +5,7 @@ number of local stores. Each is documented at its own feature page; this file is
 single user-facing map — one row per network touchpoint and one row per local store.
 
 **Origin.** ISO/IEC 42001-spirit gap assessment
-([`audits/iso42001-spirit-gap-assessment-2026-08-17.md`](https://github.com/Imbad0202/academic-research-skills/blob/3224a27a2571cefef0fddfd437004cb006f2b0cb/audits/iso42001-spirit-gap-assessment-2026-08-17.md),
+([`audits/iso42001-spirit-gap-assessment-2026-08-17.md`](https://github.com/Imbad0202/academic-research-skills/blob/945ab12a08a106dfe58a4233620371295ca59627/audits/iso42001-spirit-gap-assessment-2026-08-17.md),
 finding T-7, [#758](https://github.com/Imbad0202/academic-research-skills/issues/758)).
 Transparency here is one of this repo's distilled operating principles (with
 informative anchors to ISO/IEC 42001) — not an ISO-mandated artifact.
@@ -26,7 +26,11 @@ boundaries around that scope:
   also sends the operator's own `ANTHROPIC_API_KEY` to the Anthropic API's
   `GET /v1/models` as a zero-cost credential preflight before the first billed
   call — `scripts/run_review_criteria_constructive_value.py` through
-  the Codex CLI, `scripts/check_ranking_lift.py` through `gh api`). They send
+  the Codex CLI, `scripts/check_ranking_lift.py` through `gh api`,
+  `scripts/dispatch_panel_claim_audit.py` (#1002) through the Codex CLI, the
+  agy CLI, the Gemini API with the operator's own `GEMINI_API_KEY`, which
+  goes only into the request header, and the Claude CLI with the operator's
+  own subscription token, which goes only into that call's environment). They send
   content through locally authenticated CLIs when a maintainer invokes them, are
   never triggered by any user-facing feature, and are deliberately excluded from
   the touchpoint tables below.
@@ -34,7 +38,7 @@ boundaries around that scope:
   your work anywhere autonomously — every network row below is a *lookup* (sending
   queries or citation metadata to read public indexes), an *update check*, or an
   *explicitly consented* verification call. This is the same first-party scope boundary
-  stated in [`POSITIONING.md`](https://github.com/Imbad0202/academic-research-skills/blob/3224a27a2571cefef0fddfd437004cb006f2b0cb/POSITIONING.md), and it inherits that page's
+  stated in [`POSITIONING.md`](https://github.com/Imbad0202/academic-research-skills/blob/945ab12a08a106dfe58a4233620371295ca59627/POSITIONING.md), and it inherits that page's
   qualifier: a scope boundary and review criterion, not a runtime guarantee.
 
 ## Network touchpoints
@@ -49,6 +53,12 @@ used locally for matching, not transmitted — and all four work
 without any account or key; keeping the gate key-free is a deliberate reproducibility
 choice. Off switch: don't run script-backed verification; prompt-only modes make no
 calls.
+
+After a review, `scripts/verify_panel_recommendations.py` (#1001) sends the same
+payload class for the works that Reviewer 2 and Reviewer 3 suggest: titles and any DOI or
+arXiv ID they give, through the same four clients. It runs live and does not read or write
+the verification cache. Off switch: don't run it; the letter's attachment then says the
+check did not run.
 
 | Resolver | Endpoint | Credentials (optional) | Per-index note |
 |---|---|---|---|
@@ -112,7 +122,7 @@ lint.
 
 ## Related
 
-- [`SECURITY.md`](https://github.com/Imbad0202/academic-research-skills/blob/3224a27a2571cefef0fddfd437004cb006f2b0cb/SECURITY.md) — data exfiltration and credential leakage are
+- [`SECURITY.md`](https://github.com/Imbad0202/academic-research-skills/blob/945ab12a08a106dfe58a4233620371295ca59627/SECURITY.md) — data exfiltration and credential leakage are
   explicitly in scope for vulnerability reports; anything beyond this map is
   report-worthy.
 - [`THIRD_PARTY.md`](../THIRD_PARTY.md) — community projects around ARS and their own

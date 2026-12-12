@@ -1,0 +1,1 @@
+-r skills/rsk-literature/assets/requirements-library.txt

@@ -26,7 +26,19 @@
  from pathlib import Path, PurePosixPath
  from typing import Any, Iterator, Sequence
  
-@@ -86,6 +96,11 @@
+@@ -27,10 +37,9 @@
+ from referencing import Registry, Resource
+ 
+ try:  # Dual-path import: sibling module on sys.path vs package import.
+-    import _anchored_open
+     import file_lock
+ except ImportError:  # pragma: no cover - package-import path
+-    from scripts import _anchored_open, file_lock  # type: ignore[no-redef]
++    from scripts import file_lock  # type: ignore[no-redef]
+ 
+ 
+ REPO_ROOT = Path(__file__).resolve().parents[1]
+@@ -87,6 +96,11 @@
  LIMITATION = "This records explicit adjudication activity only. It cannot determine correctness, attentiveness, engagement, or whether human ownership is real; genuine agreement and non-review can produce the same history."
  ADVISORY = "This series is advisory only; it never gates, blocks, scores, or changes any verdict."
  COVERAGE = "Coverage: only successfully retained records in this explicitly selected store are shown; runs without this store selection or whose append failed are not represented."
@@ -38,7 +50,7 @@
  DATA_MINIMIZATION = {
      "raw_prose_embedded": False,
      "user_identity_embedded": False,
-@@ -213,6 +228,8 @@
+@@ -214,6 +228,8 @@
  
  
  def _read_limited_identity(path: Path, limit: int, *, code: str) -> tuple[bytes, tuple[int, int, int]]:
@@ -47,7 +59,7 @@
      try:
          fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
          try:
-@@ -263,8 +280,9 @@
+@@ -264,8 +280,9 @@
  
  def _relative_binding(root: Path, path: Path) -> str:
      try:
@@ -59,7 +71,7 @@
          relative = path_real.relative_to(root_real).as_posix()
      except (OSError, ValueError):
          raise ActivityError("PATH", "path is not contained beneath artifact root") from None
-@@ -282,6 +300,10 @@
+@@ -283,6 +300,10 @@
          raise ActivityError("PATH", "unsafe relative artifact path")
      if any(ord(char) < 32 or ord(char) == 127 for char in relative):
          raise ActivityError("PATH", "unsafe relative artifact path")
@@ -70,19 +82,50 @@
      try:
          root_info = root.lstat()
          if stat.S_ISLNK(root_info.st_mode) or not stat.S_ISDIR(root_info.st_mode):
-@@ -315,6 +337,8 @@
+@@ -316,10 +337,19 @@
          or any(ord(char) < 32 or ord(char) == 127 for char in relative)
      ):
          raise ActivityError("PATH", "unsafe relative artifact path")
 +    if os.name == "nt":
 +        return _windows_read(root, relative, limit, code="SOURCE")[0]
-     directory_flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0)
++    directory_flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0)
      opened: list[int] = []
      try:
-@@ -359,6 +383,145 @@
+-        fd = _anchored_open.open_under(
+-            root, pure.parts, os.O_RDONLY, nofollow_anchor=True
++        directory_fd = os.open(root, directory_flags)
++        opened.append(directory_fd)
++        for part in pure.parts[:-1]:
++            directory_fd = os.open(part, directory_flags, dir_fd=directory_fd)
++            opened.append(directory_fd)
++        fd = os.open(
++            pure.parts[-1], os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0),
++            dir_fd=directory_fd,
+         )
+         opened.append(fd)
+         info = os.fstat(fd)
+@@ -344,22 +374,152 @@
+         return b"".join(chunks)
+     except ActivityError:
+         raise
+-    except _anchored_open.PlatformLimitation as exc:
+-        raise ActivityError("PATH", str(exc)) from None
+-    except _anchored_open.SymlinkRejected:
+-        raise ActivityError(
+-            "PATH", "symlink or reparse point in artifact path is forbidden"
+-        ) from None
+     except OSError as exc:
+         if exc.errno == errno.ELOOP:
+             raise ActivityError("PATH", "symlink artifact path is forbidden") from None
+         raise ActivityError("PATH", f"artifact traversal failed: {exc.__class__.__name__}") from None
+-    except ValueError:
+-        # The helper refuses a component that is not a plain name.
+-        raise ActivityError("PATH", "unsafe relative artifact path") from None
+     finally:
+         for opened_fd in reversed(opened):
              os.close(opened_fd)
- 
- 
++
++
 +def _windows_reader(root: Path):
 +    # Reuse the bundled reader, not resolve()+open(), which follows junctions.
 +    try:
@@ -220,12 +263,10 @@
 +            raise ActivityError("CONFLICT", "output path already exists; staging file retained") from None
 +        except OSError as exc:
 +            raise ActivityError("WRITE", f"Windows publication failed; staging file retained: {exc.__class__.__name__}") from None
-+
-+
+ 
+ 
  # Readers take a shared lock under flock and never wait.  msvcrt has no shared
- # mode, so there a read degrades to an exclusive lock with this short bounded
- # wait so two concurrent readers do not turn into a spurious LOCK failure;
-@@ -369,6 +532,21 @@
+@@ -372,6 +532,21 @@
  @contextmanager
  def _store_lock(path: Path, *, exclusive: bool) -> Iterator[None]:
      lock_path = path.with_name(path.name + ".lock")
@@ -247,7 +288,7 @@
      try:
          fd = os.open(lock_path, os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0), 0o600)
          info = os.fstat(fd)
-@@ -405,6 +583,9 @@
+@@ -408,6 +583,9 @@
  
  
  def _atomic_replace(path: Path, raw: bytes, *, expected_identity: tuple[int, int, int] | None = None) -> None:
@@ -257,7 +298,7 @@
      path.parent.mkdir(parents=False, exist_ok=True)
      temporary: str | None = None
      try:
-@@ -437,6 +618,9 @@
+@@ -440,6 +618,9 @@
  
  
  def _atomic_create(path: Path, raw: bytes) -> None:
@@ -267,7 +308,7 @@
      if path.exists() or path.is_symlink():
          raise ActivityError("CONFLICT", "output path already exists")
      temporary: str | None = None
-@@ -1595,6 +1779,8 @@
+@@ -1598,6 +1779,8 @@
          if getattr(args, "window", 10) not in range(2, 51):
              raise ActivityError("USAGE", "window must be in the closed range 2..50")
          output = args.handler(args)
@@ -396,7 +437,24 @@
      total_observed_size = 0
 --- a/scripts/inquiry_branch_ledger.py
 +++ b/scripts/inquiry_branch_ledger.py
-@@ -1420,10 +1420,13 @@
+@@ -62,7 +62,6 @@
+ from typing import Any, Callable, Iterable, Iterator, Mapping, NoReturn, Sequence
+ 
+ try:  # Dual-path import: script invocation vs package import under pytest.
+-    import _anchored_open
+     import file_lock
+     from research_workflow_profile import (
+         JCS_SAFE_INTEGER_MAX,
+@@ -73,7 +72,7 @@
+         validate_profile,
+     )
+ except ImportError:  # pragma: no cover - package-import path
+-    from scripts import _anchored_open, file_lock  # type: ignore[no-redef]
++    from scripts import file_lock  # type: ignore[no-redef]
+     from scripts.research_workflow_profile import (
+         JCS_SAFE_INTEGER_MAX,
+         ContractError as ProfileContractError,
+@@ -1421,10 +1420,13 @@
      normalized = pure.as_posix()
      if normalized != text or "//" in text or text.endswith("/"):
          _fail(path, "must be a normalized relative POSIX path")
@@ -412,7 +470,7 @@
      return text
  
  
-@@ -1431,6 +1434,14 @@
+@@ -1432,6 +1434,14 @@
      root = Path(path)
      if not root.is_absolute():
          _fail("workspace_root", "must be an explicit absolute path")
@@ -427,7 +485,7 @@
      try:
          resolved = root.resolve(strict=True)
      except OSError as exc:
-@@ -1510,15 +1521,19 @@
+@@ -1511,15 +1521,19 @@
  
  def _require_regular_nonsymlink(path: Path, field: str, *, may_absent: bool = False) -> None:
      try:
@@ -449,21 +507,23 @@
  
  
  def _yaml_runtime():
-@@ -1586,6 +1601,10 @@
+@@ -1587,11 +1601,52 @@
  
  
  def _fsync_directory(path: Path) -> None:
+-    _anchored_open.fsync_directory(path)
 +    if os.name == "nt":
 +        # Windows has no portable directory fsync. All namespace changes use
 +        # MoveFileExW(WRITE_THROUGH); the lock entry point reports this limit.
 +        return
-     flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
-     fd = os.open(path, flags)
-     try:
-@@ -1594,8 +1613,40 @@
-         os.close(fd)
- 
- 
++    flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
++    fd = os.open(path, flags)
++    try:
++        os.fsync(fd)
++    finally:
++        os.close(fd)
++
++
 +def _move_durable(source: Path, target: Path, *, replace: bool = True) -> None:
 +    """Same-directory publication; Windows failures remain explicit OSErrors."""
 +    if source.parent != target.parent:
@@ -494,15 +554,15 @@
 +    _move_durable(path, retained, replace=False)
 +    print(f"[inquiry_branch_ledger retained] {retained}", file=sys.stderr)
 +    return retained
-+
-+
+ 
+ 
  def _write_exclusive_durable(path: Path, data: bytes, *, mode: int = 0o600) -> None:
 -    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
 +    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0)
      fd = os.open(path, flags, mode)
      try:
          offset = 0
-@@ -1605,13 +1656,9 @@
+@@ -1601,13 +1656,9 @@
                  raise OSError(f"short write while staging transaction file: {path}")
              offset += written
          os.fsync(fd)
@@ -518,7 +578,7 @@
          os.close(fd)
  
  
-@@ -1664,12 +1711,17 @@
+@@ -1660,12 +1711,17 @@
  
  @contextmanager
  def _transaction_lock(passport: Path, *, timeout_seconds: float = 30.0) -> Iterator[None]:
@@ -540,7 +600,7 @@
          )
      if isinstance(timeout_seconds, bool) or not isinstance(
          timeout_seconds, (int, float)
-@@ -1779,14 +1831,18 @@
+@@ -1775,14 +1831,18 @@
  
  def _path_digest(path: Path, *, field: str = "transaction_target") -> str | None:
      try:
@@ -561,7 +621,7 @@
          raise TransactionRecoveryError(
              f"{field} must be a regular non-symlink file: {path}"
          )
-@@ -1797,7 +1853,7 @@
+@@ -1793,7 +1853,7 @@
      return hashlib.sha256(raw).hexdigest()
  
  
@@ -570,7 +630,7 @@
      paths = [_sidecars(passport)["journal_temp"], _sidecars(passport)["passport_temp"]]
      if ledger is not None:
          paths.append(_ledger_temp(ledger, passport))
-@@ -1806,10 +1862,9 @@
+@@ -1802,10 +1862,9 @@
              continue
          _require_regular_nonsymlink(path, "transaction_temp")
          try:
@@ -583,7 +643,7 @@
  
  
  def _write_journal(path: Path, temp: Path, journal: Mapping[str, Any]) -> None:
-@@ -1831,8 +1886,7 @@
+@@ -1827,8 +1886,7 @@
          ) from exc
      if path.exists() or path.is_symlink():
          raise TransactionRecoveryError(f"transaction journal appeared concurrently: {path}")
@@ -593,7 +653,7 @@
  
  
  def _recovery_passport_snapshot(
-@@ -1968,8 +2022,7 @@
+@@ -1964,8 +2022,7 @@
              raise TransactionRecoveryError("ledger target changed during recovery")
          if _path_digest(ledger_temp, field="staged ledger CAS") != new_digest:
              raise TransactionRecoveryError("staged ledger changed during recovery")
@@ -603,7 +663,7 @@
      if publish_passport:
          check_raw, check_document = _recovery_passport_snapshot(
              passport, "live passport CAS"
-@@ -1990,8 +2043,7 @@
+@@ -1986,8 +2043,7 @@
              != new_pointer
          ):
              raise TransactionRecoveryError("staged passport pointer changed during recovery")
@@ -613,7 +673,7 @@
  
      final_raw, final_document = _recovery_passport_snapshot(
          passport, "recovered passport"
-@@ -2011,17 +2063,16 @@
+@@ -2007,17 +2063,16 @@
                  _require_regular_nonsymlink(temp, "transaction_temp")
              except ContractError as exc:
                  raise TransactionRecoveryError(
@@ -634,7 +694,7 @@
      return True
  
  
-@@ -2176,7 +2227,9 @@
+@@ -2172,7 +2227,9 @@
      ``crash_hook`` is a deterministic test seam called after these durable
      boundaries: ``temps_durable``, ``journal_durable``, ``ledger_published``,
      ``passport_published``, and ``journal_cleared``.  Raising at or after
@@ -645,7 +705,7 @@
      """
  
      root = _workspace_root(workspace_root)
-@@ -2205,11 +2258,10 @@
+@@ -2201,11 +2258,10 @@
      hook = crash_hook or (lambda _phase: None)
      sidecars = _sidecars(passport)
      ledger_temp = _ledger_temp(ledger_target, passport)
@@ -658,7 +718,7 @@
  
          old_passport_raw, document = _load_passport_snapshot(passport)
          old_passport_digest = hashlib.sha256(old_passport_raw).hexdigest()
-@@ -2250,14 +2302,10 @@
+@@ -2246,14 +2302,10 @@
          passport_bytes = _passport_bytes(document)
          new_passport_digest = hashlib.sha256(passport_bytes).hexdigest()
          _write_exclusive_durable(ledger_temp, ledger_bytes)
@@ -677,7 +737,7 @@
          hook("temps_durable")
  
          journal = {
-@@ -2281,7 +2329,6 @@
+@@ -2277,7 +2329,6 @@
          _journal_shape(journal)
          try:
              _write_journal(sidecars["journal"], sidecars["journal_temp"], journal)
@@ -685,7 +745,7 @@
              hook("journal_durable")
  
              if _path_digest(ledger_temp, field="staged ledger") != new_digest:
-@@ -2322,8 +2369,7 @@
+@@ -2318,8 +2369,7 @@
                  raise TransactionRecoveryError(
                      "live passport pointer changed before publication"
                  )
@@ -695,7 +755,7 @@
              hook("ledger_published")
  
              staged_passport_raw, staged_passport = _recovery_passport_snapshot(
-@@ -2352,11 +2398,10 @@
+@@ -2348,11 +2398,10 @@
                  raise TransactionRecoveryError(
                      "live passport pointer changed before publication"
                  )
@@ -709,7 +769,7 @@
              committed_raw, committed_document = _recovery_passport_snapshot(
                  passport, "committed passport"
              )
-@@ -2370,25 +2415,16 @@
+@@ -2366,25 +2415,16 @@
              if _path_digest(ledger_target, field="committed ledger") != new_digest:
                  raise TransactionRecoveryError("committed ledger digest mismatch")
              _require_regular_nonsymlink(sidecars["journal"], "transaction_journal")
@@ -744,7 +804,7 @@
              raise
      return new_pointer
  
-@@ -2410,6 +2446,12 @@
+@@ -2406,6 +2446,12 @@
  def main(argv: list[str] | None = None) -> int:
      parser = argparse.ArgumentParser(description=__doc__)
      subparsers = parser.add_subparsers(dest="command", required=True)
@@ -757,7 +817,7 @@
  
      def add_ledger_inputs(
          command_parser: argparse.ArgumentParser, *, authoritative: bool = False
-@@ -2439,7 +2481,7 @@
+@@ -2435,7 +2481,7 @@
      add_ledger_inputs(append_parser, authoritative=True)
      append_parser.add_argument("--event", required=True, type=Path)
  
@@ -766,7 +826,7 @@
      add_ledger_inputs(summary_parser, authoritative=True)
      summary_parser.add_argument("--moment", choices=SUMMARY_MOMENTS, required=True)
      summary_parser.add_argument("--signal-event-id", type=int)
-@@ -2456,6 +2498,7 @@
+@@ -2452,6 +2498,7 @@
      load_parser.add_argument("--project-ref", required=True)
      load_parser.add_argument("--orphan-candidate", type=Path)
      load_parser.add_argument("--no-recover", action="store_true")
@@ -774,7 +834,7 @@
  
      commit_parser = subparsers.add_parser("commit")
      commit_parser.add_argument("--passport", required=True, type=Path)
-@@ -2464,13 +2507,18 @@
+@@ -2460,13 +2507,18 @@
      commit_parser.add_argument("--ledger", required=True, type=Path)
      commit_parser.add_argument("--profile", action="append", required=True, type=Path)
      commit_parser.add_argument("--project-ref", required=True)
@@ -795,7 +855,7 @@
              replay_ledger(
                  ledger,
                  catalog,
-@@ -2495,7 +2543,7 @@
+@@ -2491,7 +2543,7 @@
                  expected_project_ref=args.project_ref,
              )
              sys.stdout.buffer.write(canonical_bytes(updated))
@@ -804,7 +864,7 @@
              projection = replay_ledger(
                  ledger, catalog, expected_project_ref=args.project_ref
              )
-@@ -2517,6 +2565,7 @@
+@@ -2513,6 +2565,7 @@
                  expected_project_ref=args.project_ref,
                  orphan_candidate=args.orphan_candidate,
                  recover=not args.no_recover,
@@ -812,7 +872,7 @@
              )
              _emit_json(result)
          elif args.command == "commit":
-@@ -2529,11 +2578,14 @@
+@@ -2525,11 +2578,14 @@
                  ledger,
                  catalog,
                  args.project_ref,
@@ -840,7 +900,7 @@
  paths, never invokes a model or network service, and never derives a review
  verdict.
  """
-@@ -19,8 +20,12 @@
+@@ -19,14 +20,17 @@
  from pathlib import Path
  from typing import Any, Iterator, NoReturn
  
@@ -854,11 +914,57 @@
 +    from scripts.resolve_review_target_context import resolve
  
  try:  # Dual-path import: sibling module on sys.path vs package import.
+-    import _anchored_open
      import file_lock
-@@ -125,7 +130,43 @@
-         os.close(directory_fd)
+ except ImportError:  # pragma: no cover - package-import path
+-    from scripts import _anchored_open, file_lock  # type: ignore[no-redef]
++    from scripts import file_lock  # type: ignore[no-redef]
  
  
+ SCHEMA_VERSION = "review-criteria-binding/1.0"
+@@ -96,24 +100,73 @@
+ 
+ def _open_nofollow(path: Path, flags: int) -> int:
+     """Open one explicit path without traversing a symlinked component."""
++    directory_flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
++    nofollow = getattr(os, "O_NOFOLLOW", 0)
+     parts = path.parts
+-    if not (parts[1:] if path.is_absolute() else parts):
++    if path.is_absolute():
++        directory_fd = os.open(os.sep, directory_flags)
++        components = parts[1:]
++    else:
++        directory_fd = os.open(".", directory_flags)
++        components = parts
++    if not components:
++        os.close(directory_fd)
+         raise BindingError(f"explicit input must name a file: {path}")
+     try:
+-        return _anchored_open.open_explicit_path(path, flags)
+-    except (OSError, NotImplementedError) as exc:
++        for component in components[:-1]:
++            next_fd = os.open(
++                component,
++                directory_flags | nofollow,
++                dir_fd=directory_fd,
++            )
++            os.close(directory_fd)
++            directory_fd = next_fd
++        return os.open(components[-1], flags | nofollow, dir_fd=directory_fd)
++    except OSError as exc:
+         raise BindingError(
+             f"cannot traverse explicit input without symlinks {path}: {exc}"
+         ) from exc
+-    except ValueError as exc:
+-        # The helper refuses a component that is not a plain name (a Windows
+-        # drive or stream name) and os.open refuses an embedded NUL.
+-        raise BindingError(
+-            f"explicit input path cannot be opened safely {path!r}: {exc}"
+-        ) from exc
++    finally:
++        os.close(directory_fd)
++
++
 +def _read_windows_bytes(path: Path, limit: int) -> bytes:
 +    """Use the existing handle traversal, with this consumer's smaller byte cap."""
 +    if __package__:
@@ -891,24 +997,29 @@
 +            return b"".join(chunks)
 +    except (StoreError, OSError) as exc:
 +        raise BindingError(f"cannot safely read explicit input {path}: {exc}") from exc
-+
-+
+ 
+ 
  def _read_bytes(path: Path, limit: int) -> bytes:
 +    if os.name == "nt":
 +        return _read_windows_bytes(path, limit)
      try:
          fd = _open_nofollow(path, os.O_RDONLY)
      except BindingError:
-@@ -212,6 +253,8 @@
+@@ -200,10 +253,9 @@
  
  def _portable_ref(value: Any, path: str) -> str:
      text = _string(value, path)
+-    # A colon is refused everywhere, not only on Windows: there "C:/x" is
+-    # absolute, "C:x" is relative to drive C's current directory, and
+-    # "name:stream" is an alternate data stream.
+-    if len(text) > 512 or text.startswith("/") or "\\" in text or ":" in text:
 +    if os.name == "nt" and re.match(r"^[A-Za-z]:", text):
 +        _fail(path, "must not use a drive-qualified reference")
-     if len(text) > 512 or text.startswith("/") or "\\" in text:
++    if len(text) > 512 or text.startswith("/") or "\\" in text:
          _fail(path, "must be a portable relative POSIX reference")
      if any(part in ("", ".", "..") for part in text.split("/")):
-@@ -452,6 +495,8 @@
+         _fail(path, "must not contain empty, dot, or parent components")
+@@ -443,6 +495,8 @@
  def _atomic_create(path: Path, value: dict[str, Any]) -> None:
      raw = json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2).encode("utf-8") + b"\n"
      flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
@@ -917,7 +1028,7 @@
      if hasattr(os, "O_NOFOLLOW"):
          flags |= os.O_NOFOLLOW
      try:
-@@ -464,10 +509,11 @@
+@@ -455,10 +509,11 @@
          if os.fstat(fd).st_size != len(raw):
              raise BindingError(f"short atomic create for {path}")
      except Exception:
@@ -933,7 +1044,7 @@
          raise
      finally:
          os.close(fd)
-@@ -489,10 +535,12 @@
+@@ -480,10 +535,12 @@
      finally:
          if fd >= 0:
              os.close(fd)
@@ -960,7 +1071,24 @@
  from dataclasses import dataclass
  from pathlib import Path
  from typing import Any, Iterable
-@@ -271,10 +272,217 @@
+@@ -28,7 +29,6 @@
+ if __package__ in (None, ""):  # pragma: no cover - direct CLI invocation
+     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ 
+-from scripts import _anchored_open
+ from scripts._block_parser import (
+     BlockParseError,
+     ParsedDocument,
+@@ -71,7 +71,7 @@
+ )
+ PATCH_SCHEMA_PATH = REPO_ROOT / "shared" / "contracts" / "patch" / "revision_patch.schema.json"
+ 
+-CURRENT_ROADMAP_VERSION = "revision-roadmap/1.1"
++CURRENT_ROADMAP_VERSION = "revision-roadmap/1.0"
+ CURRENT_AUTHOR_VERSION = "author-adjudication/1.0"
+ CURRENT_PATCH_VERSION = "1.1"
+ CURRENT_REPORT_VERSION = "1.3"
+@@ -272,10 +272,217 @@
          return _json_from_raw(self.raw, label)
  
  
@@ -1178,7 +1306,7 @@
          try:
              self.root = root.resolve(strict=True)
          except OSError as exc:
-@@ -297,6 +505,13 @@
+@@ -298,11 +505,32 @@
  
      def _open_relative(self, relative: str, label: str) -> bytes:
          parts = self._parts(relative, label)
@@ -1189,9 +1317,53 @@
 +                raise ContractError(
 +                    [f"bundle {label}: cannot open regular no-symlink artifact {relative}: {exc}"]
 +                ) from exc
-         dir_flags = os.O_RDONLY
-         if hasattr(os, "O_DIRECTORY"):
-             dir_flags |= os.O_DIRECTORY
++        dir_flags = os.O_RDONLY
++        if hasattr(os, "O_DIRECTORY"):
++            dir_flags |= os.O_DIRECTORY
++        if hasattr(os, "O_NOFOLLOW"):
++            dir_flags |= os.O_NOFOLLOW
++        file_flags = os.O_RDONLY
++        if hasattr(os, "O_NOFOLLOW"):
++            file_flags |= os.O_NOFOLLOW
++        try:
++            current_fd = os.open(self.root, dir_flags)
++        except OSError as exc:  # pragma: no cover - root was validated
++            raise ContractError([f"bundle {label}: cannot open bundle root: {exc}"]) from exc
+         file_fd: int | None = None
+         try:
+-            file_fd = _anchored_open.open_under(
+-                self.root, parts, os.O_RDONLY, nofollow_anchor=True
+-            )
++            for part in parts[:-1]:
++                next_fd = os.open(part, dir_flags, dir_fd=current_fd)
++                os.close(current_fd)
++                current_fd = next_fd
++            file_fd = os.open(parts[-1], file_flags, dir_fd=current_fd)
+             before = os.fstat(file_fd)
+             if not stat.S_ISREG(before.st_mode):
+                 raise ContractError([f"bundle {label}: artifact is not a regular file"])
+@@ -324,20 +552,14 @@
+             if before_fp != after_fp or total != after.st_size:
+                 raise ContractError([f"bundle {label}: artifact changed while read"])
+             return b"".join(chunks)
+-        except ContractError:
+-            raise
+         except OSError as exc:
+             raise ContractError(
+                 [f"bundle {label}: cannot open regular no-symlink artifact {relative}: {exc}"]
+             ) from exc
+-        except ValueError as exc:
+-            # A component that is not a plain name, or an embedded NUL.
+-            raise ContractError(
+-                [f"bundle {label}: artifact path cannot be opened safely {relative!r}: {exc}"]
+-            ) from exc
+         finally:
+             if file_fd is not None:
+                 os.close(file_fd)
++            os.close(current_fd)
+ 
+     def read(self, entry: dict, label: str) -> LoadedArtifact:
+         relative = entry["path"]
 --- a/sr-screener/scripts/build_outputs.py
 +++ b/sr-screener/scripts/build_outputs.py
 @@ -3,7 +3,7 @@
@@ -1543,7 +1715,7 @@
      if not complete:
          md += [f"> **Provisional:** {len(pending_ids)} records are still pending.", ""]
          md += ["> " + problem for problem in state_problems]
-@@ -432,104 +532,59 @@
+@@ -432,105 +532,59 @@
      # --------------------------------------------------------- methods text
      mpath = os.path.join(out, f"{P}_methods_selection.md")
      with open(mpath, "w", encoding="utf-8") as f:
@@ -1565,8 +1737,9 @@
 -            qc_adv = sum(1 for r in rows if r["pre_qc"])
 -            tool = (f"the sr-screener skill (version {srlib.VERSION}) of the open-source Academic Research Skills suite "
 -                    f"({REPO_URL}), running in Claude Code")
--            access = ("The reviewer agents could only read the record file they were given (no web access). "
--                      if (cfg.get("agent_type") or "").split(":")[-1] == "screening_reviewer_agent" else "")
+-            access = ("The reviewer agents had read-only file tools and no web access; "
+-                      "each was instructed to read only the file it was given. "
+-                      if srlib.is_lean_reviewer(cfg.get("agent_type")) else "")
 -            if a.stage == "ta":
 -                conflict = (f"Disagreements between advancing (include or unclear) and excluding a record "
 -                            f"({n_conf} records) were resolved by a third AI reviewer ({mlab('ADJ')}) that re-read the record. "
@@ -1698,7 +1871,7 @@
  
      print(f"records with final decision: {len(rows)} / {len(universe)}" + ("" if complete else "  ** INCOMPLETE **"))
      print(f"include {count('include')}  unclear {count('unclear')}  exclude {count('exclude')}  by: {by}")
-@@ -537,7 +592,9 @@
+@@ -538,7 +592,9 @@
      for fn, n in ris_files:
          print(f"RIS: {fn} ({n})")
      print(f"PRISMA: {P}_prisma_counts.md / .json   methods: {os.path.basename(mpath)}")
@@ -1809,7 +1982,7 @@
  
  VERSION = "1.0.0"
  TOOL = "sr-screener"
-@@ -195,10 +197,24 @@
+@@ -230,10 +232,24 @@
          history = load_json(history_path, []) or []
          history.append({"context": old, "state": {n: load_json(os.path.join(work, n)) for n in names}})
          save_json(history_path, history, indent=1)
@@ -1838,7 +2011,7 @@
          print(f"{stage} protocol/config revision changed: earlier decisions archived; re-screen this revision")
      identity.update(config_scope="stage-v1", revision=(old or {}).get("revision", 0) + 1,
                      protocol_path=os.path.abspath(protocol_path))
-@@ -336,8 +352,8 @@
+@@ -371,8 +387,8 @@
      "qc": {"near_miss": {}, "random_exclusion_sample": 100, "random_seed": 2026, "policy": "advance"},
      "seeds": [],
      "languages_allowed": [],

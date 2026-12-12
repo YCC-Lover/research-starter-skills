@@ -1,0 +1,7 @@
+unit_id,split
+device01,train
+device01,test
+device02,train
+device02,train
+device03,validation
+device04,test

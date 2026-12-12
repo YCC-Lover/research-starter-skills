@@ -1,6 +1,6 @@
 {
   "record_kind": "actual-deterministic-tool-execution-not-a-model-response",
-  "date": "2026-10-20",
+  "date": "2026-12-12",
   "command": [
     "python",
     "skills/rsk-experiments-figures/scripts/check_thermal_data.py",
@@ -9,7 +9,7 @@
     "examples/worked/thermal.json",
     "--derive"
   ],
-  "script_sha256": "9aabafc976b0784cd9ddd89afdf46f8817ffcfcf1d43b79c606122a73a38405d",
+  "script_sha256": "cf1053b2bada566d71f66902e1fdcdda7ff882df84345dbd568a5fb426ad431a",
   "stdout_json": {
     "input_name": "thermal.csv",
     "input_sha256": "b12d4db3e128591e6d1c830252a5583bd1524603adea633f5b4c5da7d5408144",

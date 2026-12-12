@@ -1,7 +1,7 @@
 # 演示制作资源来源
 
 本模块的演示制作资源来自 Hugo He 的 [PPT Master](https://github.com/hugohe3/ppt-master)，
-固定提交 `5e8856be0da8e6bc85c4aa28acc614478f7b7137`，skill 版本 `6.8.0`。
+当前固定提交 `f266a32917550b9adbeff692883c3068f8732c4a`，skill 版本 `6.11.0`。
 Copyright (c) 2025-2026 Hugo He。对应代码与工作流按 MIT 许可提供，
 [完整许可](../resources/presentation-engine/LICENSE) 随包保留。
 

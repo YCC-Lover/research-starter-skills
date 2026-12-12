@@ -1,0 +1,5 @@
+unit_id,condition,block
+U1,control,Monday
+U2,control,Monday
+U3,treated,Friday
+U4,treated,Friday

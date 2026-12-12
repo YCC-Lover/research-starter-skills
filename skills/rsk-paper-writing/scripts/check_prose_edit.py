@@ -8,6 +8,18 @@ from pathlib import Path
 import re
 
 
+# ASCII boundaries keep digits beside Han characters visible. Restrict separated
+# units so an ordinary following word ("12 samples") is not locked as a unit.
+UNIT = (r'(?:[kMGTmunpμµ]?(?:Hz|Pa|mol|[gmsLlhWJVAKN])|MPa|bar|rpm|min|hr|'
+        r'[°º][CF]|[℃℉%％‰]|个|次|秒|分钟|小时|天|年|月|日|毫米|厘米|米|克|毫克|毫升|百分点)')
+NUMBER = re.compile(
+    r'(?<![A-Za-z_0-9])(?:[<>≤≥≈≠]=?[ \t]*)?[+−-]?(?:\d+(?:[.,]\d+)*|\.\d+)(?:[eE][+−-]?\d+)?'
+    rf'(?:[ \t]*{UNIT}(?:/{UNIT})*(?:[²³]|[−-]\d+)?(?![A-Za-z])|[A-Za-zμµ]+(?:/[A-Za-zμµ]+)*)?'
+)
+SCOPE = re.compile(r'尚未|并未|不能|没有|未|无|不|仅|可能|提示|推测|显著|所有|全部|至少|至多|'
+                   r'\b(?:no|not|never|without|all|every|only|may|might|could|significantly?)\b', re.I)
+
+
 class LinkTargets(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=False)
@@ -40,7 +52,7 @@ def markdown_targets(text):
     return targets
 
 
-def protected(text):
+def spans(text):
     result = {'frontmatter': [], 'code': [], 'link_targets': [], 'citations': [], 'math': [], 'numbers': []}
     frontmatter = re.match(r'\A---\n.*?\n(?:---|\.\.\.)\s*(?:\n|$)', text, re.S)
     if frontmatter:
@@ -71,21 +83,35 @@ def protected(text):
     html.feed(text)
     result['link_targets'].extend(html.targets)
     result['link_targets'].extend(re.findall(r'<((?:https?://|mailto:)[^<>]+)>', text))
-    result['citations'] = re.findall(r'\\(?:cite\w*|ref|eqref|label)(?:\[[^\]]*\])*\{[^}]*\}|(?<![\w@])@[A-Za-z][\w:./-]*', text)
+    result['citations'] = re.findall(
+        r'\\(?:[a-zA-Z]*[Cc]ite\w*|[Cc]ref|ref|eqref|autoref|label)\*?(?:\[[^\]]*\])*\{[^}]*\}'
+        r'|(?<![A-Za-z0-9_@])@[A-Za-z][A-Za-z0-9_:./-]*'
+        r'|\[\d[\d,;，\s–-]*\]|<!--ref:[^>]+-->', text)
     math = re.compile(r'(?s)\\\[.*?\\\]|\\\(.*?\\\)|(?<!\\)\$\$.*?(?<!\\)\$\$|(?<![\\$])\$(?!\$).*?(?<![\\$])\$(?!\$)|\\begin\{(equation\*?|align\*?|gather\*?)\}.*?\\end\{\1\}')
     result['math'] = [match.group() for match in math.finditer(text)]
-    result['numbers'] = re.findall(r'(?<![\w])[-+]?\d+(?:[.,]\d+)*(?:[eE][-+]?\d+)?(?:\s*(?:%|\u00b0[CＦF]|[A-Za-z\u03bc]+(?:/[A-Za-z]+)?))?', text)
-    return {name: Counter(values) for name, values in result.items()}
+    result['numbers'] = NUMBER.findall(text)
+    return result
+
+
+def protected(text):
+    return {name: Counter(values) for name, values in spans(text).items()}
 
 
 def compare(before, after):
-    left, right = protected(before), protected(after)
+    original, revised = spans(before), spans(after)
     changes = []
-    for kind in left:
-        if left[kind] != right[kind]:
-            changes.append({'kind': kind, 'removed': list((left[kind] - right[kind]).elements()),
-                            'added': list((right[kind] - left[kind]).elements())})
+    sequence = []
+    for kind, tokens in original.items():
+        left, right = Counter(tokens), Counter(revised[kind])
+        if left != right:
+            changes.append({'kind': kind, 'removed': list((left - right).elements()),
+                            'added': list((right - left).elements())})
+        elif tokens != revised[kind] and kind in ('numbers', 'citations', 'math'):
+            sequence.append(kind)
+    scope = SCOPE.findall(before.casefold()) != SCOPE.findall(after.casefold())
     return {'protected_spans_unchanged': not changes, 'changes': changes,
+            'sequence_review': sequence, 'scope_review': scope,
+            'needs_review': bool(changes or sequence or scope),
             'limits': ['Lexical checks cover common Markdown/text/LaTeX forms, not a complete document parser.',
                        'No semantic, authorship, scientific-validity or AI-detection judgment is made.',
                        'Negation, quantifiers, units, scope and author voice also need contextual review.'],
@@ -96,6 +122,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('before', type=Path)
     parser.add_argument('after', type=Path)
+    parser.add_argument('--strict', action='store_true', help='Also stop on order and wording review signals.')
     args = parser.parse_args()
     try:
         if args.before.suffix.lower() not in {'.md', '.txt', '.tex'} or args.after.suffix.lower() not in {'.md', '.txt', '.tex'}:
@@ -104,7 +131,7 @@ def main():
     except (ValueError, OSError) as error:
         parser.exit(2, 'Prose check failed: ' + str(error) + '\n')
     print(json.dumps(result, ensure_ascii=False))
-    if not result['protected_spans_unchanged']:
+    if not result['protected_spans_unchanged'] or args.strict and result['needs_review']:
         parser.exit(1)
 
 

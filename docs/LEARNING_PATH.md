@@ -6,6 +6,8 @@
 
 ## 选择当前一步
 
+原文解决“为什么这样做”；[七步练习](../examples/worked/checks.md)帮你试着识别常见问题；[方法依据](METHODS.md)把本项目新增的设计、统计、写作与审查建议对应到专业资料。三者来源和用途不同，飞书访问可能需要登录。
+
 | 阶段 | 先读原教程 | 再用 skill 做什么 | 你能怎样自查 |
 | --- | --- | --- | --- |
 | 认识科研 | [如何做科研](https://dy8q0bnq8y.feishu.cn/wiki/LfR9woW57iWpQWkRKJhcoFF7ndb) | research-starter-paper：解释阶段、定位当前困难 | 区分研究方向、问题与已有结果 |

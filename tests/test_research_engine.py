@@ -65,6 +65,12 @@ class ResearchEngineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Not a supported local'):
             ENGINE.run_local('scripts/verify_passport.py', [], Path(tempfile.gettempdir()))
 
+    def test_editorial_helpers_expose_local_cli(self):
+        work = Path(tempfile.mkdtemp(prefix='rsk-editorial-help-'))
+        for script in ('check_author_letter.py', 'audit_panel_claims.py'):
+            with self.subTest(script=script):
+                self.assertEqual(ENGINE.run_local('scripts/' + script, ['--help'], work), 0)
+
     @unittest.skipUnless(os.name == 'nt', 'Windows-only storage requirement')
     def test_c_drive_work_directory_is_rejected_before_creation(self):
         with self.assertRaisesRegex(ValueError, 'not C'):

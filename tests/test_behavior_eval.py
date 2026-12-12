@@ -197,6 +197,22 @@ class BehaviorRecordTests(unittest.TestCase):
         result = VALIDATOR.validate(self.package)
         self.assertEqual(result['records'], result['expected_records'])
 
+    def test_changed_captured_delivery_is_detected(self):
+        path = self.package / 'evals/integration-v22/initial-files.json'
+        files = json.loads(path.read_text(encoding='utf-8'))
+        files['G05']['final'][0]['text'] += 'tampered'
+        path.write_text(json.dumps(files), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Captured delivery files changed'):
+            VALIDATOR.validate(self.package)
+
+    def test_selected_records_keep_the_original_judgment(self):
+        path = self.package / 'evals/integration-v22/unchanged-results.json'
+        report = json.loads(path.read_text(encoding='utf-8'))
+        report['records'][0]['judgment']['checks'][0]['reason'] = 'post-hoc revision'
+        path.write_text(json.dumps(report), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Selected records differ'):
+            VALIDATOR.validate(self.package)
+
     def test_required_current_case_cannot_be_hidden_by_report_selection(self):
         path = self.package / 'evals/runs.json'
         index = json.loads(path.read_text(encoding='utf-8'))

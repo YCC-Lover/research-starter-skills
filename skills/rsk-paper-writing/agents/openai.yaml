@@ -1,6 +1,6 @@
 interface:
   display_name: "论文论证与章节写作"
-  short_description: "根据真实材料组织章节论证、学位论文长文一致性、结果与讨论"
-  default_prompt: "使用 $rsk-paper-writing，根据我的研究材料撰写或修改指定论文章节。"
+  short_description: "起草章节并保留作者语气，核对长文证据、原生字段和投稿材料"
+  default_prompt: "使用 $rsk-paper-writing，按我的原意和语气修改指定部分，保留数字、引文与限定条件，区分表达调整和证据问题。"
 policy:
   allow_implicit_invocation: true

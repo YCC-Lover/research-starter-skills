@@ -214,6 +214,7 @@ def validate(root=ROOT, impact_only=False):
     require(runs and len({item['id'] for item in runs}) == len(runs), 'Duplicate or empty run index.')
     catalog = json.loads(source_text(root, 'catalog.json'))
     results, covered, count, records, expected_records = [], set(), 0, 0, 0
+    archived = {}
     for item in runs:
         require(item['state'] in {'historical', 'current'}, 'Unknown run state.')
         for field in ('report', 'sources', 'cases'):
@@ -221,6 +222,20 @@ def validate(root=ROOT, impact_only=False):
         report = json.loads(source_text(root, item['report']))
         sources = json.loads(source_text(root, item['sources']))
         cases = validate_run(report, sources)
+        if 'files_sha256' in report['protocol'] or 'files' in item:
+            valid_relative(item.get('files'))
+            files = json.loads(source_text(root, item['files']))
+            require(report['protocol'].get('files_sha256') == digest(files),
+                    'Captured delivery files changed.')
+            require(all(case['id'] in files and isinstance(files[case['id']].get('final'), list)
+                        for case in cases), 'Missing final delivery snapshot.')
+        if 'subset_of' in item:
+            original = archived.get(item['subset_of'])
+            require(original and report['snapshot'] == original['snapshot']
+                    and original['protocol'] == report['protocol']
+                    and all(record in original['records'] for record in report['records']),
+                    'Selected records differ from the original run.')
+        archived[item['id']] = report
         affected = []
         if item['state'] == 'current':
             require(report['package_version'] == catalog['version'], 'Evaluation package version mismatch.')

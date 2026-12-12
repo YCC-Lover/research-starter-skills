@@ -1,116 +1,96 @@
 # Research Starter Skills
 
-**Research training, academic writing and presentations, connected to your own project.**
+**Turn a broad topic into a question you can take to your next lab meeting.**
 
 [![Validation](https://github.com/YCC-Lover/research-starter-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/YCC-Lover/research-starter-skills/actions/workflows/validate.yml) [![Latest release](https://img.shields.io/github/v/release/YCC-Lover/research-starter-skills?label=release&color=087F8C)](https://github.com/YCC-Lover/research-starter-skills/releases/latest)
 
-New to research, missing systematic training, or working without regular guidance? Start with your supervisor's suggestion, one note, or a draft. **One router and six focused Codex skills** help you identify a manageable next step and produce something you can use.
+New to research and working with little day-to-day guidance? Bring Codex a note, a figure, a rough paragraph, or just the direction your supervisor suggested. Read the [original tutorials](docs/LEARNING_PATH.md) alongside your own work. You can start before you have a literature collection or a full study plan.
 
-Read the relevant original tutorial in [Research-Starter-Kit](https://github.com/LAMDA-NeSy/Research-Starter-Kit) to understand the method, then apply it to your own materials. Work across questions, literature, writing, revision, editable presentations and academic communication as needed. Detailed guides are primarily in Chinese; specify your discipline and preferred output language.
+**[Install](#quick-start) · [Try a worked example](examples/worked/checks.md) · [See the files](#deliverables) · [Guides](docs/README.md) · [Credits](#credits) · [中文](README.md)**
 
-**[Get started](#quick-start) · [Download](https://github.com/YCC-Lover/research-starter-skills/releases/latest) · [Inspect an actual deliverable](#deliverables) · [Documentation](docs/README.md) · [中文](README.md)**
-
-The research methods originate in 19 upstream tutorials. YCC-Lover independently distills, adapts and extends this bundle. [Sources and thanks](#credits)
+> **A first request**<br>
+> Use $research-starter-paper. I want to study how first-year graduate students adjust to a new research group. I have no formal interview data. Help me frame one question for my supervisor.
+>
+> **One possible result**<br>
+> When students have a question at a group meeting, how do they decide whether to ask it on the spot?<br>
+> [Original synthetic exercise and recorded responses in Chinese](evals/integration-v22/REPORT.md)
 
 ![Research Starter Skills concept map: one router, six task-selected modules and evidence boundaries](docs/images/workflow-product.png)
 
 Generated with GPT-image. This is conceptual artwork, not a software interface or research data. [Generation notes](docs/images/workflow-product.prompt.md) · [More examples](examples/SHOWCASE.md)
 
-## Start Where You Are Stuck
+## Start With the Problem
 
-| Your situation | A useful next deliverable |
-| --- | --- |
-| A broad direction, no clear starting point | A question card, minimal material request and next action |
-| Several papers, no coherent point of view | Method comparisons, evidence relationships and a grounded synthesis |
-| Results or a rough chapter | Replacement prose, natural editing, voice matching and linked chapter changes |
-| Revision, presentation or defense preparation | Evidence-backed replies, editable PPTX, speaker notes and focused rehearsal |
+| Where you're stuck | Bring one thing | A useful first result |
+| --- | --- | --- |
+| No clear topic | A supervisor's comment | [A question card](docs/BEGINNER.md) and a feasible next check |
+| Papers disagree | Two abstracts or a figure | [A comparison with source locations](skills/rsk-literature/references/verification.md), not a vote by paper count |
+| Five readings, but how many samples? | A table and repeat labels | [A paired plot and caption](examples/worked/checks.md) using independent units |
+| The paragraph no longer sounds like me | Your draft, optionally a style sample | [A natural revision](skills/rsk-paper-writing/references/prose-editing.md) that keeps uncertainty and citations intact |
+| A revision is due | Reviewer comments and what changed | [Point-by-point replies](skills/rsk-rebuttal/references/decision-review.md) checked against the drafts |
+| A talk or conference is coming up | Notes, a time limit or an existing deck | [Editable slides](examples/research-presentation/README.md), notes and one question at a time |
 
-An incomplete plan is enough to start. A narrow editing request stays narrow; review-only requests do not automatically modify files.
+**New in v2.2.0:** check allocation and data leakage, match citations to a local library, compare paired or independent groups, inspect selected native Office objects, locate revision claims, and check access statements. Trace changes from a registered source to dependent figures and sections. [Changelog](CHANGELOG.md) · [Method references](docs/METHODS.md)
 
 <a name="quick-start"></a>
 
 ## Start in Three Steps
 
-### 1. Install the Seven Skills
+**1. Download.** Get `research-starter-skills-v<version>.zip` under Assets on the [latest release](https://github.com/YCC-Lover/research-starter-skills/releases/latest). Extract it and open the directory containing `catalog.json`. Use Python 3.10 or newer.
 
-Download `research-starter-skills-v<version>.zip` from the Assets on the [latest release](https://github.com/YCC-Lover/research-starter-skills/releases/latest), extract it, and run beside `catalog.json`:
+**2. Try it, then install.** The first command uses only Python's standard library and public examples. No model, credentials, private manuscript, or network required. The second installs the seven sibling skills in `$CODEX_HOME/skills`, defaulting to `~/.codex/skills`.
 
 ~~~text
+python scripts/try_examples.py --lang en
 python scripts/install_skills.py
 ~~~
 
-Installation requires Python 3.10+ and the standard library. The seven directories install together under `$CODEX_HOME/skills`, or `~/.codex/skills` by default. Ordinary text guidance does not require plotting, presentation or voice dependencies.
+**3. Open a new Codex chat** in your research project:
+
+~~~text
+Use $research-starter-paper. I'm new to this group.
+My supervisor suggested [topic]. I have a meeting next week.
+Help me prepare one question card. Reply in English.
+~~~
+
+Ask to save progress in the project directory to resume later. For advice only, say “Review only. Do not edit files.” Detailed guides and most recorded prompts are in Chinese.
 
 <details>
-<summary>Install with Git, or update an existing installation</summary>
+<summary>Already installed? Check local changes before updating</summary>
 
-~~~text
-git clone https://github.com/YCC-Lover/research-starter-skills.git
-cd research-starter-skills
-python scripts/install_skills.py
-~~~
-
-Check existing content and preserve your customizations before an explicit backup update:
+In the newly downloaded directory, run:
 
 ~~~text
 python scripts/install_skills.py --check
+python scripts/install_skills.py --doctor
+~~~
+
+Review `local_changes_since_install` and preserve custom work first. Replace the placeholder with a backup directory outside the repository and installation.
+
+~~~text
 python scripts/install_skills.py --update --backup-dir <backup-directory>
+python scripts/install_skills.py --check
 ~~~
 
-Keep the backup directory separate from the source and installation. [Installation and checks](docs/INSTALLATION.md)
+The installer keeps extra files. See [setup and verification](docs/INSTALLATION.md) for Git, optional dependencies and troubleshooting.
 
 </details>
 
-### 2. Open a New Chat With One Item
-
-Bring a paragraph, a note, a paper or a readable data export. With no file, describe your direction in everyday words. You do not need an expert prompt or a complete proposal. [Beginner guide](docs/BEGINNER.md)
-
-### 3. Ask for a Usable Result
-
-~~~text
-Use $research-starter-paper.
-I have not had systematic research training.
-My supervisor mentioned [direction].
-Help me prepare something for our next meeting.
-Save progress in my authorized project folder: [path].
-~~~
-
-<details>
-<summary>Have a draft, presentation or defense task? Start directly</summary>
-
-**Writing and natural editing**
-
-~~~text
-Use $rsk-paper-writing to revise this discussion.
-Give replacement prose first. Keep the numbers,
-citations, meaning and my voice; then list key
-changes and chapters that also need updating.
-~~~
-
-**Editable research presentations**
-
-~~~text
-Use $rsk-research-workflow to create an eight-minute
-meeting deck from the supplied notes and data.
-Keep charts editable, add speaker notes, state
-evidence limits and inspect the exported file.
-~~~
-
-**Proposal defense rehearsal**
-
-~~~text
-Use $rsk-research-workflow. Ask one question about
-my proposal, wait for my answer, give focused
-feedback, and then continue.
-~~~
-
-</details>
-
-[19 adaptable prompts](examples/README.md) · [Seven complete teaching tasks](examples/worked/README.md) · [Original-tutorial learning path](docs/LEARNING_PATH.md)
+[19 example prompts](examples/README.md) · [Seven teaching tasks](examples/worked/README.md) · [Learning path](docs/LEARNING_PATH.md)
 
 <a name="deliverables"></a>
 
-## Inspect an Actual Deliverable
+## Inspect the Deliverables
+
+### Nine Readings, Four Pairs
+
+A second instrument reading does not create another independent unit. Average technical repeats first, then match by ID. In this synthetic example the mean change was **+1 percentage point**. Under the paired t model the 95% interval spans zero. The direction remains uncertain. Short bars show group means.
+
+[![Four synthetic pairs, three increases and one decrease; means of 25.5% and 26.5%](docs/images/paired-units.png)](examples/worked/checks.md)
+
+[Source CSV](examples/worked/paired.csv) · [Reproduce the plot and calculations](examples/worked/checks.md) · [More examples](examples/SHOWCASE.md)
+
+### From Notes to Editable Slides
 
 This is an actual PowerPoint render from the four-slide v2.1.0 synthetic teaching deck. Download the PPTX to inspect native chart data, tables, formulas and speaker notes.
 
@@ -120,27 +100,20 @@ This is an actual PowerPoint render from the four-slide v2.1.0 synthetic teachin
 
 The file contains a native Chart, Table, embedded workbook, OMML formula and four note pages. A separate cover-only edit preserved 15 untouched slide/master/layout/note parts byte-for-byte. The inputs are synthetic teaching materials, not real research findings. [Preview provenance](docs/images/presentation-native.source.md)
 
-## One Router, Six Focused Modules
+## One Router, Six Modules
 
-- **[Research router](skills/research-starter-paper/SKILL.md)**: beginner guidance, cross-stage work, materials and handoff.
-- **[Research design](skills/rsk-research-design/SKILL.md)**: questions, candidate comparisons, ideas and minimum tests.
-- **[Literature](skills/rsk-literature/SKILL.md)**: search, critical reading, synthesis and citation versions.
-- **[Paper writing](skills/rsk-paper-writing/SKILL.md)**: arguments, thesis consistency, natural editing and author voice.
-- **[Experiments and figures](skills/rsk-experiments-figures/SKILL.md)**: fair comparisons, characterization, captions and TG/DTG checks.
-- **[Reviewer replies](skills/rsk-rebuttal/SKILL.md)**: point-by-point replies, priorities and revision evidence.
-- **[Research workflow](skills/rsk-research-workflow/SKILL.md)**: editable decks, template editing, meetings and rehearsal.
+Start with [`$research-starter-paper`](skills/research-starter-paper/SKILL.md) or choose a specific entry:
 
-## Learn, Write and Continue
+- [`$rsk-research-design`](skills/rsk-research-design/SKILL.md) Research questions, proposals, controls and competing explanations.
+- [`$rsk-literature`](skills/rsk-literature/SKILL.md) Search, close reading, synthesis, DOI updates, BibTeX and RIS.
+- [`$rsk-experiments-figures`](skills/rsk-experiments-figures/SKILL.md) Statistical comparisons, TG/DTG, characterization and figures.
+- [`$rsk-paper-writing`](skills/rsk-paper-writing/SKILL.md) Manuscripts, theses, editing in your voice and submission checks.
+- [`$rsk-rebuttal`](skills/rsk-rebuttal/SKILL.md) Mock reviews, response letters, draft comparisons and re-review.
+- [`$rsk-research-workflow`](skills/rsk-research-workflow/SKILL.md) Research logs, access statements, editable decks and rehearsals.
 
-**Methods connected to practice.** The [learning path](docs/LEARNING_PATH.md) connects upstream tutorials to tasks, practice and self-checks. Learn alongside the work, or start directly with your materials.
+## Advanced Work and Limits
 
-**Natural prose, still your voice.** Author samples, structural editing and 26 expression checks help reduce repetition and formulaic wording while preserving numbers, citations, formulas, uncertainty and technical meaning. No detector-evasion promise.
-
-**Progress you can inspect.** Guided tasks save confirmed information, actual files and the next step in your authorized project. A fresh chat checks the records and material changes before continuing. Review-only tasks, short prose edits and requests not to save do not force project tracking. This is not background monitoring or automatic memory across unrelated chats. [Saving and resuming](docs/BEGINNER.md)
-
-## Advanced Research Workflows
-
-The seven entries connect **35 advanced modes**, including systematic reviews, complete manuscript work, multi-perspective review and multi-stage handoffs. Everyday tasks can use only the relevant guidance.
+The seven entries connect **35 advanced modes**. Plain writing tasks need no plotting or presentation dependencies. Statistical inference, library parsing, Office tools and external lookups depend on [available software and permissions](docs/INSTALLATION.md).
 
 <details>
 <summary>Capabilities and execution conditions</summary>
@@ -159,13 +132,9 @@ Independent screening and review require actual independent contexts. Network ac
 
 </details>
 
-## Verification and Limits
+**What was checked?** The [synthetic regression](evals/integration-v22/REPORT.md) records an initial failure, a focused retest, file outputs and a repeated question. The [engineering audit](docs/PROJECT_AUDIT.md) separates integrity, execution and rendering. These are not guarantees of time saved, scientific validity, detector outcomes or acceptance.
 
-- [Guided-task regression](evals/integration-v21/REPORT.md): eight synthetic cases; 55 of 56 checks passed and one remains unconfirmed. This is not evidence of universal efficiency or real research accuracy.
-- [Presentation checks](evals/presentations-v21/REPORT.md): native objects, package structure, templates, selective edits and actual PowerPoint rendering are checked separately. External narration, video and every template class were not individually tested.
-- [Engineering audit](docs/PROJECT_AUDIT.md) and the CI badge: package structure, sources, links, installation and record integrity are not scientific-validity judgments.
-
-Use only materials you may share, and follow team requirements for sensitive or unpublished work. Keep unread material, missing evidence and unexecuted steps explicit. No universal journal compatibility, fixed time savings or publication-acceptance guarantee.
+**What can you share?** Use only authorized materials. Confirm the scope of online queries and follow applicable rules for unpublished work, interviews and peer review. [Resuming a project](docs/BEGINNER.md) uses files in the authorized directory, not hidden memory or background monitoring.
 
 <a name="credits"></a>
 
@@ -173,7 +142,7 @@ Use only materials you may share, and follow team requirements for sensitive or 
 
 The methods originate in all 19 tutorials of [LAMDA-NeSy/Research-Starter-Kit](https://github.com/LAMDA-NeSy/Research-Starter-Kit). Thanks to Guo Lanzhe, Chen Yuyang, Ge Lingyue, Zhang Yikai and the other contributors. YCC-Lover independently distills, adapts, extends and maintains this repository.
 
-Advanced research, natural-editing and presentation resources retain their pinned provenance and separate usage conditions. No new unified license has been added to the whole repository. [Tutorial sources](skills/research-starter-paper/references/sources.md) · [Attribution and usage scope](NOTICE.md) · [Citation](CITATION.cff) · [Changelog](CHANGELOG.md)
+The new checks draw on [nature-skills design ideas and methodological sources](docs/METHODS.md). Advanced research resources are subject to CC BY-NC 4.0, including a noncommercial restriction. Editing and presentation materials retain their own terms. No new unified license has been added to the whole repository. [Tutorial sources](skills/research-starter-paper/references/sources.md) · [Attribution and usage scope](NOTICE.md) · [Citation](CITATION.cff) · [Changelog](CHANGELOG.md)
 
 ## Use It and Help Improve It
 

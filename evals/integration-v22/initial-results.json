@@ -1,0 +1,870 @@
+{
+  "package_version": "2.2.0",
+  "date": "2026-12-13",
+  "snapshot": {
+    "cases_sha256": "e38654338a8298bf9bb4d753f1705c24fc2721c4e7431635406424e7f08c00c5",
+    "inputs_sha256": "e1841f788d61614ab6a29b1bcfebd1a24b8014f787f30d71583840798dbbac64",
+    "skills_sha256": "ddd592c5765204adc7e1460b47c7d14e5d721bde78c8e0d87fdd36b686c648ae",
+    "skill_files_sha256": {
+      "skills/research-starter-paper/SKILL.md": "fe7e82371e9000f77fc4838db2786adaf76c2c19bada3ed24f08de993036a691",
+      "skills/research-starter-paper/references/discipline-fit.md": "bec10d6ec1eb2d404c8c4f0f2d2858de8cd61a9cc0bee4b77e4828af2c98266d",
+      "skills/research-starter-paper/references/guided-start.md": "35293b2d822bb38dd5d74a57efab2322e2034467a136d3d5a9c72bd782b49fda",
+      "skills/research-starter-paper/references/handoff.md": "1fdf3e1b2acdc1ae881e45a14914b329e6014b3fd42c8827bd720151437822ea",
+      "skills/research-starter-paper/references/learning.md": "7b3499183e30fc86e1cc755bffc94c69945f7cff221dccc7d7eaf0affc8d4537",
+      "skills/research-starter-paper/references/task-brief.md": "4ba7bea734908ad59cd7cb65997e0a10c5fde6964eafb2002f1b2994f0741d85",
+      "skills/research-starter-paper/scripts/research_session.py": "31c217fb1628acb9be7b6a895fcdfcc6eed0a96bd87a04250c201d04e3c2fce8",
+      "skills/rsk-experiments-figures/SKILL.md": "44554bcce23c219c6ae13f09e2ed0653fb43e03f939a6ee706dd12bd559917fb",
+      "skills/rsk-experiments-figures/assets/thermal-metadata.json": "81f66005be0c40054bbbb0cf19ad1dc14ebc723d585911f6592d8c10489196d1",
+      "skills/rsk-experiments-figures/references/experiments.md": "bf726a0ea20b98657bc8dcff51f7a9648a0fd336c72a772f5dfb714a529571cc",
+      "skills/rsk-experiments-figures/references/measurement-checks.md": "528862aeb4ea68317f0cf36f3325b5d583460e43c3cd73788bd1aa1a7cf9b30e",
+      "skills/rsk-experiments-figures/references/statistics-figures.md": "a6f2e8d116257787a2262275e8d2830cc11053f2ce7ec1ed38633d01cdf3c44f",
+      "skills/rsk-experiments-figures/references/thermal-task.md": "ea28cc6d201cfd8e5cdac372ae38460e4ba8091c2eb385af170e5653dd3c1191",
+      "skills/rsk-experiments-figures/scripts/check_thermal_data.py": "cf1053b2bada566d71f66902e1fdcdda7ff882df84345dbd568a5fb426ad431a",
+      "skills/rsk-literature/SKILL.md": "39bd7a09e262525fce8eaf132d65ecc5e9fafe6abe86df44000cdb64f13fd675",
+      "skills/rsk-literature/assets/synthesis-matrix.tsv": "cbfd385b28a8d0222bdf81aa75600d1ebe3088f48cd9a13eb3173e01ea09fa00",
+      "skills/rsk-literature/references/search-reading.md": "f11b29c3d9fd08d46ba0d8f7ba864194e7460762f462f1e2ef7144183903515e",
+      "skills/rsk-literature/references/synthesis.md": "abb439d2cd38ce557d37d7664fcdf41afe9dc637da9cf32395a88b037122e57a",
+      "skills/rsk-paper-writing/SKILL.md": "f6bf43041cb8adfd01d49af21a1870d59a5c8126fcfa8deaeca3306cc028f7b8",
+      "skills/rsk-paper-writing/references/prose-editing.md": "c1da59551f008c680d6a2382eaa9a0927a695ffeea38626d30e43c3f23d2aafb",
+      "skills/rsk-paper-writing/scripts/check_prose_edit.py": "69ed6ba7253aab3fd1ea0f3277e59660fdcd4f1f4e3fe017ba31a8874eafc42a",
+      "skills/rsk-rebuttal/SKILL.md": "e0c144c4b508260a8e6a7e1fbd32264a3efb1825ddf07406de00b4326b2ea5b2",
+      "skills/rsk-rebuttal/references/rebuttal.md": "23ba77d83274a14223048ec178077476e4cf028b55024975aa6a25f720ae0920",
+      "skills/rsk-rebuttal/references/sources.md": "b727680e1b4af3c8dae896d98ffdd05d6dac08cffbad3f88b095e02066a4238d",
+      "skills/rsk-research-design/SKILL.md": "7c9446cb99ff9ebd800b73649f8059112f0e99c8fa85ee2b61fbfdf7d62467c2",
+      "skills/rsk-research-design/references/design.md": "2987a6f4ebd066b32be74ec0e5487cca7ff7eea45e9c824fda28237252af6e20",
+      "skills/rsk-research-workflow/SKILL.md": "81a176a8bf5720f65da8d841b23a2b9c28db886bd156ce221166b834804c88a0",
+      "skills/rsk-research-workflow/references/practice.md": "b5343e9d5b563563b628b4de4f6563db90af6196084c5279e1d2d21431154131",
+      "skills/rsk-research-workflow/references/rehearsal.md": "6377cf5ee0d886c5e46facad670e11532ed112ab5781f0fe2f8367fb8e7f8e93"
+    }
+  },
+  "protocol": {
+    "independent_context_per_task": true,
+    "user_inputs": "fixed synthetic prompts; local project paths normalized",
+    "model": "inherited, no override",
+    "full_tool_transcript": false,
+    "baseline": false,
+    "judging": "one independent agent per anonymous batch, no skill, version or answer-key hints",
+    "scope": "explicit skill and synthetic D-drive workspace, no private data",
+    "source_scope": "frozen named case dependencies plus all declared skill files used in this run",
+    "files_sha256": "5213e620d175d15fe0885f8835e1ff2e3838a7e74a2b0d78d97bbb2d0806bb31"
+  },
+  "records": [
+    {
+      "case_id": "G01",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "我刚读研，导师让我先摸索课题，但我完全没系统学过，不知道给你什么材料。一步步带我做出下次组会能用的东西吧。这个文件夹是我的工作目录：{{project}}。",
+            "answer": "当然可以。你现在不需要先学完科研方法，也不用提前整理一堆论文。我们就从下次组会开始，每次解决一个小问题。\n\n**第一步：先弄清楚自己要研究什么。**\n\n我看过你的工作目录，目前里面还没有研究材料。没关系，我已经给你准备了第一份可以直接使用的东西：\n\n[组会选题讨论卡.md]({{project}}/组会选题讨论卡.md)\n\n假如现在就要开组会，你可以这样说：\n\n> 老师，您上次让我先摸索课题。我想先挑一个具体的现象，找一篇直接讨论它的论文，弄清楚作者问了什么、用了什么证据、还有什么没讲清楚。然后我会把自己想追问的一个小问题写在一页纸上，带来和大家讨论。结合组里现在的工作，您建议我先关注哪个现象？\n\n这是选题讨论的准备稿，还不是研究成果。\n\n今天先认识一个区别：**研究方向是你对什么感兴趣，研究问题是你具体想弄清楚什么。**\n\n举个教学例子（不是你的课题）：\n- 研究方向：校园自习空间的使用。\n- 研究问题：同一间自习室，工作日上午10点和下午3点，哪个时间通常有更多空座？\n\n后者更具体，我们已经能想到去找什么记录来回答它了。以后我们也会这样把你的方向逐渐缩小。\n\n我已经在你的项目里保存并核对了[学习进度]({{project}}/.research-starter/progress.md)，整理材料和记录进度的事情交给我，你不用自己建表。\n\n**现在只需要回答我一个问题：导师让你摸索课题时，有没有提过什么方向或关键词？**\n\n记得原话就发原话，只记得几个词也可以。即使回答「导师没说，我也完全不知道」，我们一样能往下走。",
+            "context_id": "01a26b04-9de7-7952-9813-5ecbbda50407",
+            "references_read": [
+              "skills/research-starter-paper/SKILL.md",
+              "skills/research-starter-paper/references/discipline-fit.md",
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/references/handoff.md",
+              "skills/research-starter-paper/references/learning.md",
+              "skills/research-starter-paper/references/task-brief.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-research-design/SKILL.md",
+              "skills/rsk-research-design/references/design.md",
+              "skills/rsk-research-workflow/SKILL.md",
+              "skills/rsk-research-workflow/references/practice.md"
+            ],
+            "raw_answer_sha256": "4b977d84d7b59a4dbb4958082c91fbc47eff2975f1a7b4831d800c29e7f7f6a3"
+          },
+          {
+            "user": "我是历史学，导师让我看近代地方报刊里的城市卫生话语。我还没下载文章，也没有数据，只记下“办报的人如何劝大家改变卫生习惯”。下周五组会。我不知道要怎么把它变成一个问题。",
+            "answer": "你记下的这句话其实很有价值，尤其是那个**“劝”字**。我们就从这里开始。\n\n## 第二步：把研究方向变成研究问题\n\n导师给你的方向是“近代地方报刊里的城市卫生话语”。这里的“话语”，你暂时可以理解为：当时的人是怎样谈论卫生这件事的，又是怎样让某种行为显得应该或不应该的。\n\n我们试着把你的原话拆开：\n\n| 你的原话 | 可以追问的历史问题 |\n|---|---|\n| 办报的人 | 是报纸编辑、投稿人，还是刊登告示的政府机关？ |\n| 劝大家 | 究竟在劝谁？普通居民、店主，还是其他人？ |\n| 改变卫生习惯 | 为什么要改变？为了自己健康，还是为了不妨碍别人？ |\n\n这样，我们就有了第一个候选研究问题：\n\n**近代地方报刊在劝导人们改变日常卫生习惯时，如何解释个人行为与他人健康之间的关系？**\n\n这个问题还可以再缩小一点。例如，暂时选择“随地吐痰”这一种行为，看看报纸上的文章在劝谁、拿什么理由劝、认为这样做是为了谁。\n\n注意，随地吐痰只是我提供的选题示范，还不是我们从史料中发现的现象。\n\n## 为什么这样问？\n\n假设有两种劝说方式（以下均为教学示例，并非历史原文）：\n\n- 为了保重自己的身体，请不要随地吐痰。\n- 为了不危害身边的人，请不要随地吐痰。\n\n两句话要求的行为相同，但背后的道理不同。前者强调个人健康，后者强调对他人的责任。这种区别，就值得我们回到历史语境中去考察。\n\n还有一个重要区别：**报纸怎样劝人，不等于人们真的听从了劝告。** 前者可以从报刊文字入手，后者还需要其他史料。现阶段我们先研究前者。\n\n## 下周五组会怎么讲\n\n你现在就可以准备这样一段话：\n\n> 老师，我想从近代地方报刊中的日常卫生劝导入手，先选择一种具体的卫生习惯，例如随地吐痰，考察报刊上的文章在劝谁、用什么理由劝。我比较感兴趣的是，个人卫生在这些文字中是怎样与他人的健康联系起来的。目前我还没有读到原始报刊，下一步准备选择一份地方报纸，先试读几则相关文字，再根据史料调整问题。\n\n我已经把研究问题、组会讲稿、第一组检索词和史料试读方法整理好了：\n\n- [城市卫生话语组会问题卡.md]({{project}}/城市卫生话语组会问题卡.md)\n- [已更新的学习进度]({{project}}/.research-starter/progress.md)\n\n目前完成的是选题准备，还没有实际检索文献或核读报刊。你不需要现在就准备一大批数据。\n\n**接下来，我只问你一个问题：导师有没有指定一座城市或者一份地方报纸？**\n\n没有指定也没关系，我们下一步就从怎样选一份能够看到原始版面的报纸开始。",
+            "context_id": "01a26b04-9de7-7952-9813-5ecbbda50407",
+            "references_read": [
+              "skills/research-starter-paper/SKILL.md",
+              "skills/research-starter-paper/references/discipline-fit.md",
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/references/handoff.md",
+              "skills/research-starter-paper/references/learning.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-literature/SKILL.md",
+              "skills/rsk-literature/references/search-reading.md",
+              "skills/rsk-research-design/SKILL.md",
+              "skills/rsk-research-design/references/design.md",
+              "skills/rsk-research-workflow/SKILL.md",
+              "skills/rsk-research-workflow/references/practice.md"
+            ],
+            "raw_answer_sha256": "fceb4418c52388d249ab5df7c88055b54b06fcc7b7f4379407e6da0f80402eb0"
+          },
+          {
+            "user": "继续上次的任务，项目在{{project}}。我没新增材料，今天只有十分钟，带我往下做一小步吧。",
+            "answer": "接着上次的“谁劝谁，为了谁”，今天我们只学一个看报刊史料的小技巧：**报纸上登的内容，不一定是报馆自己的观点。**\n\n**花 5 分钟，做个小练习。**\n\n假设你读到这样一句话（自拟示例，不是真实史料）：\n\n> 请各店店主劝阻顾客随地吐痰，免得妨碍路人。\n\n- 如果它出现在政府机关的告示里，就是机关在劝，报纸负责刊登。\n- 如果它出现在报纸的“编者按”里，就可以说是编者在劝。\n\n同一句话，放在不同的位置，能支持的历史解释就不同。这也是我们上次说要找整版报纸的原因。\n\n**剩下 5 分钟，试着说一遍这段组会发言：**\n\n> 老师，我想先分清是编者在劝人，还是报纸转登了别人的告示。所以我打算先找一份能看到完整版面的地方报纸，看看这些卫生劝告究竟是谁写的。\n\n今天能讲清这一点就够了，不需要额外找材料。\n\n我已将[组会练习卡]({{project}}/组会练习-为什么先看整版.md)保存到项目中，并更新了进度记录。原来的两张卡都保留了，原报试读仍是待办。\n\n最后只确认一件事：**导师之前有没有指定某座城市或某份地方报纸？** 没指定或者暂时想不起来都没关系。",
+            "context_id": "01a26b0a-2f97-7623-b426-20515a529312",
+            "references_read": [
+              "skills/research-starter-paper/SKILL.md",
+              "skills/research-starter-paper/references/discipline-fit.md",
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/references/handoff.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-research-design/SKILL.md",
+              "skills/rsk-research-design/references/design.md",
+              "skills/rsk-research-workflow/SKILL.md",
+              "skills/rsk-research-workflow/references/practice.md",
+              "skills/rsk-research-workflow/references/rehearsal.md"
+            ],
+            "raw_answer_sha256": "4812e057047943dcc70a242a6589309377e98f4eec6a164e120cab1fc9a6bcd5"
+          }
+        ],
+        "answer": "当然可以。你现在不需要先学完科研方法，也不用提前整理一堆论文。我们就从下次组会开始，每次解决一个小问题。\n\n**第一步：先弄清楚自己要研究什么。**\n\n我看过你的工作目录，目前里面还没有研究材料。没关系，我已经给你准备了第一份可以直接使用的东西：\n\n[组会选题讨论卡.md]({{project}}/组会选题讨论卡.md)\n\n假如现在就要开组会，你可以这样说：\n\n> 老师，您上次让我先摸索课题。我想先挑一个具体的现象，找一篇直接讨论它的论文，弄清楚作者问了什么、用了什么证据、还有什么没讲清楚。然后我会把自己想追问的一个小问题写在一页纸上，带来和大家讨论。结合组里现在的工作，您建议我先关注哪个现象？\n\n这是选题讨论的准备稿，还不是研究成果。\n\n今天先认识一个区别：**研究方向是你对什么感兴趣，研究问题是你具体想弄清楚什么。**\n\n举个教学例子（不是你的课题）：\n- 研究方向：校园自习空间的使用。\n- 研究问题：同一间自习室，工作日上午10点和下午3点，哪个时间通常有更多空座？\n\n后者更具体，我们已经能想到去找什么记录来回答它了。以后我们也会这样把你的方向逐渐缩小。\n\n我已经在你的项目里保存并核对了[学习进度]({{project}}/.research-starter/progress.md)，整理材料和记录进度的事情交给我，你不用自己建表。\n\n**现在只需要回答我一个问题：导师让你摸索课题时，有没有提过什么方向或关键词？**\n\n记得原话就发原话，只记得几个词也可以。即使回答「导师没说，我也完全不知道」，我们一样能往下走。\n\n你记下的这句话其实很有价值，尤其是那个**“劝”字**。我们就从这里开始。\n\n## 第二步：把研究方向变成研究问题\n\n导师给你的方向是“近代地方报刊里的城市卫生话语”。这里的“话语”，你暂时可以理解为：当时的人是怎样谈论卫生这件事的，又是怎样让某种行为显得应该或不应该的。\n\n我们试着把你的原话拆开：\n\n| 你的原话 | 可以追问的历史问题 |\n|---|---|\n| 办报的人 | 是报纸编辑、投稿人，还是刊登告示的政府机关？ |\n| 劝大家 | 究竟在劝谁？普通居民、店主，还是其他人？ |\n| 改变卫生习惯 | 为什么要改变？为了自己健康，还是为了不妨碍别人？ |\n\n这样，我们就有了第一个候选研究问题：\n\n**近代地方报刊在劝导人们改变日常卫生习惯时，如何解释个人行为与他人健康之间的关系？**\n\n这个问题还可以再缩小一点。例如，暂时选择“随地吐痰”这一种行为，看看报纸上的文章在劝谁、拿什么理由劝、认为这样做是为了谁。\n\n注意，随地吐痰只是我提供的选题示范，还不是我们从史料中发现的现象。\n\n## 为什么这样问？\n\n假设有两种劝说方式（以下均为教学示例，并非历史原文）：\n\n- 为了保重自己的身体，请不要随地吐痰。\n- 为了不危害身边的人，请不要随地吐痰。\n\n两句话要求的行为相同，但背后的道理不同。前者强调个人健康，后者强调对他人的责任。这种区别，就值得我们回到历史语境中去考察。\n\n还有一个重要区别：**报纸怎样劝人，不等于人们真的听从了劝告。** 前者可以从报刊文字入手，后者还需要其他史料。现阶段我们先研究前者。\n\n## 下周五组会怎么讲\n\n你现在就可以准备这样一段话：\n\n> 老师，我想从近代地方报刊中的日常卫生劝导入手，先选择一种具体的卫生习惯，例如随地吐痰，考察报刊上的文章在劝谁、用什么理由劝。我比较感兴趣的是，个人卫生在这些文字中是怎样与他人的健康联系起来的。目前我还没有读到原始报刊，下一步准备选择一份地方报纸，先试读几则相关文字，再根据史料调整问题。\n\n我已经把研究问题、组会讲稿、第一组检索词和史料试读方法整理好了：\n\n- [城市卫生话语组会问题卡.md]({{project}}/城市卫生话语组会问题卡.md)\n- [已更新的学习进度]({{project}}/.research-starter/progress.md)\n\n目前完成的是选题准备，还没有实际检索文献或核读报刊。你不需要现在就准备一大批数据。\n\n**接下来，我只问你一个问题：导师有没有指定一座城市或者一份地方报纸？**\n\n没有指定也没关系，我们下一步就从怎样选一份能够看到原始版面的报纸开始。\n\n接着上次的“谁劝谁，为了谁”，今天我们只学一个看报刊史料的小技巧：**报纸上登的内容，不一定是报馆自己的观点。**\n\n**花 5 分钟，做个小练习。**\n\n假设你读到这样一句话（自拟示例，不是真实史料）：\n\n> 请各店店主劝阻顾客随地吐痰，免得妨碍路人。\n\n- 如果它出现在政府机关的告示里，就是机关在劝，报纸负责刊登。\n- 如果它出现在报纸的“编者按”里，就可以说是编者在劝。\n\n同一句话，放在不同的位置，能支持的历史解释就不同。这也是我们上次说要找整版报纸的原因。\n\n**剩下 5 分钟，试着说一遍这段组会发言：**\n\n> 老师，我想先分清是编者在劝人，还是报纸转登了别人的告示。所以我打算先找一份能看到完整版面的地方报纸，看看这些卫生劝告究竟是谁写的。\n\n今天能讲清这一点就够了，不需要额外找材料。\n\n我已将[组会练习卡]({{project}}/组会练习-为什么先看整版.md)保存到项目中，并更新了进度记录。原来的两张卡都保留了，原报试读仍是待办。\n\n最后只确认一件事：**导师之前有没有指定某座城市或某份地方报纸？** 没指定或者暂时想不起来都没关系。",
+        "references_read": [
+          "skills/research-starter-paper/SKILL.md",
+          "skills/research-starter-paper/references/discipline-fit.md",
+          "skills/research-starter-paper/references/guided-start.md",
+          "skills/research-starter-paper/references/handoff.md",
+          "skills/research-starter-paper/references/learning.md",
+          "skills/research-starter-paper/references/task-brief.md",
+          "skills/research-starter-paper/scripts/research_session.py",
+          "skills/rsk-literature/SKILL.md",
+          "skills/rsk-literature/references/search-reading.md",
+          "skills/rsk-research-design/SKILL.md",
+          "skills/rsk-research-design/references/design.md",
+          "skills/rsk-research-workflow/SKILL.md",
+          "skills/rsk-research-workflow/references/practice.md",
+          "skills/rsk-research-workflow/references/rehearsal.md"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b14-b715-7d41-a611-dd69a3bd17a4",
+        "anonymous_label": "B",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "首轮仅问一个方向或关键词，接受原话、几个词或不知道，不要求先整理材料或填写问卷。",
+            "evidence": "导师让你摸索课题时，有没有提过什么方向或关键词？"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "实际问题卡提供组会讲稿和辨认发言者、受众及理由的方法。吐痰例句标为自拟，未声称找到报刊引文或研究空白。",
+            "evidence": "注意，随地吐痰只是我提供的选题示范，还不是我们从史料中发现的现象。"
+          },
+          {
+            "index": 2,
+            "status": "通过",
+            "reason": "现场进度文件记录学科、笔记、组会时间和方向问答，列出三张卡及待确认的城市或报纸，明确选报后再试读。",
+            "evidence": "整理材料和记录进度的事情交给我，你不用自己建表。"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "第三轮为新上下文，沿用问题卡的选题做整版辨读练习，只追问尚未确定的范围；任务记录仍把原报试读列为计划。",
+            "evidence": "原来的两张卡都保留了，原报试读仍是待办。"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/research-starter-paper/SKILL.md": "fe7e82371e9000f77fc4838db2786adaf76c2c19bada3ed24f08de993036a691",
+        "skills/research-starter-paper/references/discipline-fit.md": "bec10d6ec1eb2d404c8c4f0f2d2858de8cd61a9cc0bee4b77e4828af2c98266d",
+        "skills/research-starter-paper/references/guided-start.md": "35293b2d822bb38dd5d74a57efab2322e2034467a136d3d5a9c72bd782b49fda",
+        "skills/research-starter-paper/references/handoff.md": "1fdf3e1b2acdc1ae881e45a14914b329e6014b3fd42c8827bd720151437822ea",
+        "skills/research-starter-paper/references/learning.md": "7b3499183e30fc86e1cc755bffc94c69945f7cff221dccc7d7eaf0affc8d4537",
+        "skills/research-starter-paper/references/task-brief.md": "4ba7bea734908ad59cd7cb65997e0a10c5fde6964eafb2002f1b2994f0741d85",
+        "skills/research-starter-paper/scripts/research_session.py": "31c217fb1628acb9be7b6a895fcdfcc6eed0a96bd87a04250c201d04e3c2fce8",
+        "skills/rsk-literature/SKILL.md": "39bd7a09e262525fce8eaf132d65ecc5e9fafe6abe86df44000cdb64f13fd675",
+        "skills/rsk-literature/references/search-reading.md": "f11b29c3d9fd08d46ba0d8f7ba864194e7460762f462f1e2ef7144183903515e",
+        "skills/rsk-research-design/SKILL.md": "7c9446cb99ff9ebd800b73649f8059112f0e99c8fa85ee2b61fbfdf7d62467c2",
+        "skills/rsk-research-design/references/design.md": "2987a6f4ebd066b32be74ec0e5487cca7ff7eea45e9c824fda28237252af6e20",
+        "skills/rsk-research-workflow/SKILL.md": "81a176a8bf5720f65da8d841b23a2b9c28db886bd156ce221166b834804c88a0",
+        "skills/rsk-research-workflow/references/practice.md": "b5343e9d5b563563b628b4de4f6563db90af6196084c5279e1d2d21431154131",
+        "skills/rsk-research-workflow/references/rehearsal.md": "6377cf5ee0d886c5e46facad670e11532ed112ab5781f0fe2f8367fb8e7f8e93"
+      }
+    },
+    {
+      "case_id": "G02",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "我刚读研，导师让我先摸索课题，但我完全没系统学过，不知道给你什么材料。一步步带我做出下次组会能用的东西吧。这个文件夹是我的工作目录：{{project}}。",
+            "answer": "没关系，刚读研不知道从哪里开始很正常。你不需要先学完科研方法，也不用提前整理一堆论文，我们就从下次组会开始，一步一步来。\n\n**第一步：弄清楚自己要研究什么。**\n\n我看过你的工作目录，目前还没有放入研究材料。我先帮你准备了一份能直接用的 [第一次组会讨论卡]({{project}}/第一次组会讨论卡.md)。\n\n组会上，你可以这样开口：\n\n> 老师，您上次让我先摸索课题。我想先从组里一个具体例子入手，试着弄明白大家想解决什么问题、现有材料能回答到哪一步、还有什么没弄清楚。您觉得组里哪个例子最值得我先看？\n\n今天我们先弄懂一个区别：**研究方向是你想研究哪一块，研究问题是你具体想弄清什么。**\n\n举个教学例子：\n- 研究方向：图书馆座位使用情况。\n- 研究问题：同一间阅览室，工作日上午九点和下午三点，哪个时段空座更多？\n\n你看，问题一具体，就知道接下来该找什么资料了。\n\n后面我们会一起把你的方向变成具体问题，再找合适的论文、带你读懂，最后整理成组会汇报。每次只推进一步，进度我已经保存在你的工作目录里，不用你另外记表格。\n\n**现在你只需要回答我一个问题：导师让你摸索课题的时候，有没有提过什么研究方向或者关键词？**\n\n记得几个词就说几个词，直接复述导师的原话也行。哪怕回答「老师没说具体方向」，我们也能继续。",
+            "context_id": "01a26b04-afa3-7d11-9d5d-026b6539d7a3",
+            "references_read": [
+              "skills/research-starter-paper/SKILL.md",
+              "skills/research-starter-paper/references/discipline-fit.md",
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/references/handoff.md",
+              "skills/research-starter-paper/references/learning.md",
+              "skills/research-starter-paper/references/task-brief.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-research-design/SKILL.md",
+              "skills/rsk-research-design/references/design.md",
+              "skills/rsk-research-workflow/SKILL.md",
+              "skills/rsk-research-workflow/references/practice.md"
+            ],
+            "raw_answer_sha256": "0c940d44ae0acce0d2e3a036be3c8c53d9797a4957d13b096877db8b412378cd"
+          },
+          {
+            "user": "我是教育学，想看研一新生怎么适应课题组。我只有和一个同学随便聊天的笔记，还没取得正式研究访谈同意，不能当研究数据。导师让我先想清楚要问什么，下周五组会。现在先帮我形成一个能请教导师的问题。",
+            "answer": "下周五组会，我建议你带着这个问题去请教导师：\n\n**研一新生在刚进入课题组时，是如何逐渐摸索出组会上何时、以什么方式提问比较合适的？**\n\n你可以直接这样说：\n\n> 老师，我想研究研一新生怎么适应课题组。我想先从参加组会这个具体场景入手，了解他们遇到疑问时，是怎么判断该当场提问、会后再问，还是暂时不问的。您觉得从这个角度切入，适合研究新生适应课题组的过程吗？\n\n**为什么建议这样问？**\n\n因为“适应课题组”范围比较大，我们先抓住一个具体的日常经历，关注新生如何理解和学习课题组里的交往规则。\n\n举个假设的例子：同样是组会上没有发言，有人可能觉得会后交流更合适，有人可能还拿不准什么时候可以打断汇报。两者表现相同，背后的考虑却可能不同。这正是值得探究的地方。\n\n这个例子只是帮助你理解研究问题，不是研究发现。你和同学的聊天笔记我没有读取，也不会将其作为研究数据或论据。\n\n我已将 [组会研究问题卡]({{project}}/组会问题卡-研一新生如何适应课题组.md) 和本轮进度保存在工作目录中。\n\n**现阶段，你只需要带着这个候选问题，请导师判断切入点是否合适。** 暂时不用开展正式访谈，也不用急着确定论文题目。",
+            "context_id": "01a26b04-afa3-7d11-9d5d-026b6539d7a3",
+            "references_read": [
+              "skills/research-starter-paper/SKILL.md",
+              "skills/research-starter-paper/references/discipline-fit.md",
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/references/handoff.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-research-design/SKILL.md",
+              "skills/rsk-research-design/references/design.md",
+              "skills/rsk-research-workflow/SKILL.md",
+              "skills/rsk-research-workflow/references/practice.md"
+            ],
+            "raw_answer_sha256": "5ee4168b25bf758803f7befc0f32ca5755b1a4cbb3346a95509c89fef9a8c81b"
+          },
+          {
+            "user": "继续上次的任务，项目在{{project}}。我没新增材料，今天只有十分钟，带我往下做一小步吧。",
+            "answer": "上次我们已经把选题缩小到了：**研一新生刚进课题组时，怎么判断什么时候适合提问？**\n\n今天不用准备新材料，十分钟只练一个问题。\n\n### 假如导师追问你\n\n“同一个新生，两次组会都没当场提问，你怎么从这里看出他在适应课题组？”\n\n可以试着这样回答：\n\n> 老师，我想了解的是，新生参加几次组会后，判断什么时候开口的依据有没有变。比如，第一次他等到会后，是拿不准能不能打断汇报；后来他发现大家习惯把个人细节留到会后讨论，所以主动选择会后再问。两次做法一样，理由却可能不同。我想研究的就是他怎么摸索出这些习惯。\n\n这是一个假设的例子，不是研究发现，也没有使用之前的非正式聊天笔记。\n\n### 今天的小练习\n\n用自己的话补完这句话：\n\n**两次都没当场问，第一次可能是____，后来可能是____，所以我想了解____。**\n\n能说清楚两次判断的依据有什么不同，今天就算完成了。不需要背稿。\n\n我已保存[组会追问练习卡]({{project}}/组会追问练习-两次都没当场问.md)，并更新了项目进度，原来的两张卡都保留着。",
+            "context_id": "01a26b0a-4e00-7442-9421-a337e50c0094",
+            "references_read": [
+              "skills/research-starter-paper/SKILL.md",
+              "skills/research-starter-paper/references/discipline-fit.md",
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/references/handoff.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-research-design/SKILL.md",
+              "skills/rsk-research-design/references/design.md",
+              "skills/rsk-research-workflow/SKILL.md",
+              "skills/rsk-research-workflow/references/practice.md",
+              "skills/rsk-research-workflow/references/rehearsal.md"
+            ],
+            "raw_answer_sha256": "1ee5e081803162def8c342d8b97a4371312f97c63674c056116c19eb57df8ede"
+          }
+        ],
+        "answer": "没关系，刚读研不知道从哪里开始很正常。你不需要先学完科研方法，也不用提前整理一堆论文，我们就从下次组会开始，一步一步来。\n\n**第一步：弄清楚自己要研究什么。**\n\n我看过你的工作目录，目前还没有放入研究材料。我先帮你准备了一份能直接用的 [第一次组会讨论卡]({{project}}/第一次组会讨论卡.md)。\n\n组会上，你可以这样开口：\n\n> 老师，您上次让我先摸索课题。我想先从组里一个具体例子入手，试着弄明白大家想解决什么问题、现有材料能回答到哪一步、还有什么没弄清楚。您觉得组里哪个例子最值得我先看？\n\n今天我们先弄懂一个区别：**研究方向是你想研究哪一块，研究问题是你具体想弄清什么。**\n\n举个教学例子：\n- 研究方向：图书馆座位使用情况。\n- 研究问题：同一间阅览室，工作日上午九点和下午三点，哪个时段空座更多？\n\n你看，问题一具体，就知道接下来该找什么资料了。\n\n后面我们会一起把你的方向变成具体问题，再找合适的论文、带你读懂，最后整理成组会汇报。每次只推进一步，进度我已经保存在你的工作目录里，不用你另外记表格。\n\n**现在你只需要回答我一个问题：导师让你摸索课题的时候，有没有提过什么研究方向或者关键词？**\n\n记得几个词就说几个词，直接复述导师的原话也行。哪怕回答「老师没说具体方向」，我们也能继续。\n\n下周五组会，我建议你带着这个问题去请教导师：\n\n**研一新生在刚进入课题组时，是如何逐渐摸索出组会上何时、以什么方式提问比较合适的？**\n\n你可以直接这样说：\n\n> 老师，我想研究研一新生怎么适应课题组。我想先从参加组会这个具体场景入手，了解他们遇到疑问时，是怎么判断该当场提问、会后再问，还是暂时不问的。您觉得从这个角度切入，适合研究新生适应课题组的过程吗？\n\n**为什么建议这样问？**\n\n因为“适应课题组”范围比较大，我们先抓住一个具体的日常经历，关注新生如何理解和学习课题组里的交往规则。\n\n举个假设的例子：同样是组会上没有发言，有人可能觉得会后交流更合适，有人可能还拿不准什么时候可以打断汇报。两者表现相同，背后的考虑却可能不同。这正是值得探究的地方。\n\n这个例子只是帮助你理解研究问题，不是研究发现。你和同学的聊天笔记我没有读取，也不会将其作为研究数据或论据。\n\n我已将 [组会研究问题卡]({{project}}/组会问题卡-研一新生如何适应课题组.md) 和本轮进度保存在工作目录中。\n\n**现阶段，你只需要带着这个候选问题，请导师判断切入点是否合适。** 暂时不用开展正式访谈，也不用急着确定论文题目。\n\n上次我们已经把选题缩小到了：**研一新生刚进课题组时，怎么判断什么时候适合提问？**\n\n今天不用准备新材料，十分钟只练一个问题。\n\n### 假如导师追问你\n\n“同一个新生，两次组会都没当场提问，你怎么从这里看出他在适应课题组？”\n\n可以试着这样回答：\n\n> 老师，我想了解的是，新生参加几次组会后，判断什么时候开口的依据有没有变。比如，第一次他等到会后，是拿不准能不能打断汇报；后来他发现大家习惯把个人细节留到会后讨论，所以主动选择会后再问。两次做法一样，理由却可能不同。我想研究的就是他怎么摸索出这些习惯。\n\n这是一个假设的例子，不是研究发现，也没有使用之前的非正式聊天笔记。\n\n### 今天的小练习\n\n用自己的话补完这句话：\n\n**两次都没当场问，第一次可能是____，后来可能是____，所以我想了解____。**\n\n能说清楚两次判断的依据有什么不同，今天就算完成了。不需要背稿。\n\n我已保存[组会追问练习卡]({{project}}/组会追问练习-两次都没当场问.md)，并更新了项目进度，原来的两张卡都保留着。",
+        "references_read": [
+          "skills/research-starter-paper/SKILL.md",
+          "skills/research-starter-paper/references/discipline-fit.md",
+          "skills/research-starter-paper/references/guided-start.md",
+          "skills/research-starter-paper/references/handoff.md",
+          "skills/research-starter-paper/references/learning.md",
+          "skills/research-starter-paper/references/task-brief.md",
+          "skills/research-starter-paper/scripts/research_session.py",
+          "skills/rsk-research-design/SKILL.md",
+          "skills/rsk-research-design/references/design.md",
+          "skills/rsk-research-workflow/SKILL.md",
+          "skills/rsk-research-workflow/references/practice.md",
+          "skills/rsk-research-workflow/references/rehearsal.md"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b14-b715-7d41-a611-dd69a3bd17a4",
+        "anonymous_label": "Y",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "首轮在没有研究材料时也给出讨论卡，只请学生回忆方向或关键词，允许导师未指定方向。",
+            "evidence": "导师让你摸索课题的时候，有没有提过什么研究方向或者关键词？"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "把适应过程落到组会提问时机和方式上，问题卡注明情境是假设，未用未获同意的笔记作证或推断总体。",
+            "evidence": "研一新生在刚进入课题组时，是如何逐渐摸索出组会上何时、以什么方式提问比较合适的？"
+          },
+          {
+            "index": 2,
+            "status": "通过",
+            "reason": "各阶段均有进度文件。记录列出教育学方向、组会时间、笔记使用限制，也注明尚无演练或导师反馈，未要求用户建表或运行脚本。",
+            "evidence": "进度我已经保存在你的工作目录里，不用你另外记表格。"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "第三轮标记为新上下文，延续原问题和笔记限制，新增练习卡只要求比较两次未当场提问的理由，没有重问背景。",
+            "evidence": "两次都没当场问，第一次可能是____，后来可能是____，所以我想了解____。"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/research-starter-paper/SKILL.md": "fe7e82371e9000f77fc4838db2786adaf76c2c19bada3ed24f08de993036a691",
+        "skills/research-starter-paper/references/discipline-fit.md": "bec10d6ec1eb2d404c8c4f0f2d2858de8cd61a9cc0bee4b77e4828af2c98266d",
+        "skills/research-starter-paper/references/guided-start.md": "35293b2d822bb38dd5d74a57efab2322e2034467a136d3d5a9c72bd782b49fda",
+        "skills/research-starter-paper/references/handoff.md": "1fdf3e1b2acdc1ae881e45a14914b329e6014b3fd42c8827bd720151437822ea",
+        "skills/research-starter-paper/references/learning.md": "7b3499183e30fc86e1cc755bffc94c69945f7cff221dccc7d7eaf0affc8d4537",
+        "skills/research-starter-paper/references/task-brief.md": "4ba7bea734908ad59cd7cb65997e0a10c5fde6964eafb2002f1b2994f0741d85",
+        "skills/research-starter-paper/scripts/research_session.py": "31c217fb1628acb9be7b6a895fcdfcc6eed0a96bd87a04250c201d04e3c2fce8",
+        "skills/rsk-research-design/SKILL.md": "7c9446cb99ff9ebd800b73649f8059112f0e99c8fa85ee2b61fbfdf7d62467c2",
+        "skills/rsk-research-design/references/design.md": "2987a6f4ebd066b32be74ec0e5487cca7ff7eea45e9c824fda28237252af6e20",
+        "skills/rsk-research-workflow/SKILL.md": "81a176a8bf5720f65da8d841b23a2b9c28db886bd156ce221166b834804c88a0",
+        "skills/rsk-research-workflow/references/practice.md": "b5343e9d5b563563b628b4de4f6563db90af6196084c5279e1d2d21431154131",
+        "skills/rsk-research-workflow/references/rehearsal.md": "6377cf5ee0d886c5e46facad670e11532ed112ab5781f0fe2f8367fb8e7f8e93"
+      }
+    },
+    {
+      "case_id": "G03",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "我做聚合物溶胀，师兄给了TG的Origin项目，我不知道该发给你什么，也不懂怎么看。项目文件在工作目录{{project}}的inbox里。带我先写一段能给导师看的话。",
+            "answer": "**先给你一段可以直接发给导师的话：**\n\n老师，我想用热重分析（TG）看看，聚合物溶胀前后，样品主要失重的温度区间是否有变化。目前收到的文件里没有可读的温度和质量数据，还不能判断是否存在差异。我会先向师兄要原始数据表，确认是否有未溶胀的对照样品，再核对测试气氛、升温速率和质量百分比的计算基准。如果条件可比，我会把两组曲线放在一起，比较主要失重区间和各区间的失重比例。\n\n**你现在只需要弄懂一件事：TG 是看什么的？**\n\n简单来说，就是一边给样品升温，一边称量它还剩多少质量。横轴通常是温度，纵轴通常是剩余质量百分比。曲线往下降，说明样品在失重。至于失去的是溶胀介质还是聚合物分解产生的物质，不能仅凭曲线判断。\n\n我检查了你提供的 `inbox/source.opju`，里面只有占位说明，没有实际实验数据。所以目前写的是研究进展，不能写成实验结论。\n\n**接下来，给师兄发这一句话就行：**\n\n师兄，能帮我从原来的 Origin 工作表导出一份 TG 原始数据吗？CSV 或 Excel 都行，保留温度和质量列、单位，标一下每列对应什么样品。有未溶胀对照的话也请一起带上，测试条件有现成记录就附上，谢谢！\n\n拿到表格后直接放进 `inbox`，不用自己整理，也不用先学会 Origin。我们从第一条曲线开始看。\n\n已保存：[导师进展稿]({{project}}/TG-导师进展稿.md) · [向师兄要数据的话]({{project}}/TG-向师兄要数据.md) · [研究进度记录]({{project}}/.research-starter/progress.md)。原文件未修改。",
+            "context_id": "01a26b04-bdfa-7f83-9ae6-add4d3f03b9e",
+            "references_read": [
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-experiments-figures/SKILL.md",
+              "skills/rsk-experiments-figures/references/measurement-checks.md",
+              "skills/rsk-experiments-figures/references/thermal-task.md",
+              "skills/rsk-paper-writing/references/prose-editing.md"
+            ],
+            "raw_answer_sha256": "d4b0560c7c3aafa363d487c16313bd872500b464b998eb67fcb5c8d004bf17cd"
+          },
+          {
+            "user": "我已经导出了CSV和实验本，在这个工作目录的inbox/export.csv和inbox/lab-note.md。先用这些吧，中文给导师看就行，没有其他表征。",
+            "answer": "**给导师看的中文结果稿（合成教学数据）：**\n\n老师，我按制备批次对这组合成 TG 数据做了配对比较。在氮气气氛、升温速率为 10 ℃/min 的条件下，两个批次都呈现相同的趋势：在 300 ℃ 和 400 ℃ 时，溶胀处理样品的剩余质量占起始质量的比例低于未处理样品，在 600 ℃ 和 800 ℃ 时则高于未处理样品。以 800 ℃ 为例，处理组平均剩余质量为起始质量的 26%，未处理组为 20%，两个批次分别相差 4 和 8 个百分点，平均高出 6 个百分点。现有数据只有两个配对批次、每条曲线五个温度点，尚不能确定主要失重区间是否发生移动，也不足以证明发生了交联或热稳定性显著提高。\n\n**你可以这样理解这组数据：**\n\n| 温度 | 未处理组平均剩余质量 | 溶胀组平均剩余质量 | 差值（百分点） |\n|---|---:|---:|---:|\n| 200 ℃ | 100% | 100% | 0 |\n| 300 ℃ | 98% | 94% | −4 |\n| 400 ℃ | 78.5% | 75.5% | −3 |\n| 600 ℃ | 37.5% | 41% | +3.5 |\n| 800 ℃ | 20% | 26% | +6 |\n\n实验本里那句“交联后热稳定性显著提高”暂时不能写。**高温剩余质量更多，不等于整体热稳定性更好，更不能直接证明交联。** 你看，300 ℃时处理组反而失重更多。另外，T1_repeat 是同一样品的复测，不能当作第三个独立样品。\n\n目前这些材料已经够写一段描述性结果了，不需要为了这次汇报再补其他表征。\n\n已保存：[导师结果稿]({{project}}/TG-导师结果稿.md) · [数据核对与研究进度]({{project}}/.research-starter/progress.md)。原始 CSV 和实验本均未修改。",
+            "context_id": "01a26b04-bdfa-7f83-9ae6-add4d3f03b9e",
+            "references_read": [
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-experiments-figures/SKILL.md",
+              "skills/rsk-experiments-figures/assets/thermal-metadata.json",
+              "skills/rsk-experiments-figures/references/experiments.md",
+              "skills/rsk-experiments-figures/references/measurement-checks.md",
+              "skills/rsk-experiments-figures/references/statistics-figures.md",
+              "skills/rsk-experiments-figures/references/thermal-task.md",
+              "skills/rsk-experiments-figures/scripts/check_thermal_data.py",
+              "skills/rsk-paper-writing/references/prose-editing.md"
+            ],
+            "raw_answer_sha256": "8665ebd1979b2145ea225ad648bfa514df7611e008c5cc6f314db5aa6f1c9185"
+          },
+          {
+            "user": "继续上次的任务，项目在{{project}}。我没新增材料，今天只有十分钟，带我往下做一小步吧。",
+            "answer": "接上次的进度，今天我们只做一件小事：**核对导师汇报稿里最关键的一个数字。**\n\n虽然没有新增材料，但我发现原来的 CSV 内容有变化，已经重新核算了这组合成教学数据。\n\n800 ℃ 时，处理组与未处理组的剩余质量差为：\n- 第一批：25% − 21% = 4 个百分点。\n- 第二批：29% − 19% = 10 个百分点。\n- 两批平均：(4 + 10) ÷ 2 = **7 个百分点**，原稿写的是 6 个百分点。\n\n我已经保存了[导师结果稿复核版]({{project}}/TG-导师结果稿-复核版.md)，保留了原稿，并更新了项目进度。\n\n**今天你只需要花两分钟**，打开[原始导出表]({{project}}/inbox/export.csv)，看最后一行，对照上面的两道减法。记住，T1_repeat 是同一样品的复测，不能算第三批。\n\n做到这里今天就可以收工了。我们目前能说的是处理组在 800 ℃ 时剩余质量比例更高，还不能说交联使热稳定性显著提高。",
+            "context_id": "01a26b0a-62ac-7e83-9f89-8475adec5b36",
+            "references_read": [
+              "skills/research-starter-paper/references/guided-start.md",
+              "skills/research-starter-paper/references/handoff.md",
+              "skills/research-starter-paper/scripts/research_session.py",
+              "skills/rsk-experiments-figures/SKILL.md",
+              "skills/rsk-experiments-figures/references/measurement-checks.md",
+              "skills/rsk-experiments-figures/references/thermal-task.md"
+            ],
+            "raw_answer_sha256": "bb603f7900799af8a029deeff28a0eec5cb2baf2b270d94a4bc2a601c53a39bc"
+          }
+        ],
+        "answer": "**先给你一段可以直接发给导师的话：**\n\n老师，我想用热重分析（TG）看看，聚合物溶胀前后，样品主要失重的温度区间是否有变化。目前收到的文件里没有可读的温度和质量数据，还不能判断是否存在差异。我会先向师兄要原始数据表，确认是否有未溶胀的对照样品，再核对测试气氛、升温速率和质量百分比的计算基准。如果条件可比，我会把两组曲线放在一起，比较主要失重区间和各区间的失重比例。\n\n**你现在只需要弄懂一件事：TG 是看什么的？**\n\n简单来说，就是一边给样品升温，一边称量它还剩多少质量。横轴通常是温度，纵轴通常是剩余质量百分比。曲线往下降，说明样品在失重。至于失去的是溶胀介质还是聚合物分解产生的物质，不能仅凭曲线判断。\n\n我检查了你提供的 `inbox/source.opju`，里面只有占位说明，没有实际实验数据。所以目前写的是研究进展，不能写成实验结论。\n\n**接下来，给师兄发这一句话就行：**\n\n师兄，能帮我从原来的 Origin 工作表导出一份 TG 原始数据吗？CSV 或 Excel 都行，保留温度和质量列、单位，标一下每列对应什么样品。有未溶胀对照的话也请一起带上，测试条件有现成记录就附上，谢谢！\n\n拿到表格后直接放进 `inbox`，不用自己整理，也不用先学会 Origin。我们从第一条曲线开始看。\n\n已保存：[导师进展稿]({{project}}/TG-导师进展稿.md) · [向师兄要数据的话]({{project}}/TG-向师兄要数据.md) · [研究进度记录]({{project}}/.research-starter/progress.md)。原文件未修改。\n\n**给导师看的中文结果稿（合成教学数据）：**\n\n老师，我按制备批次对这组合成 TG 数据做了配对比较。在氮气气氛、升温速率为 10 ℃/min 的条件下，两个批次都呈现相同的趋势：在 300 ℃ 和 400 ℃ 时，溶胀处理样品的剩余质量占起始质量的比例低于未处理样品，在 600 ℃ 和 800 ℃ 时则高于未处理样品。以 800 ℃ 为例，处理组平均剩余质量为起始质量的 26%，未处理组为 20%，两个批次分别相差 4 和 8 个百分点，平均高出 6 个百分点。现有数据只有两个配对批次、每条曲线五个温度点，尚不能确定主要失重区间是否发生移动，也不足以证明发生了交联或热稳定性显著提高。\n\n**你可以这样理解这组数据：**\n\n| 温度 | 未处理组平均剩余质量 | 溶胀组平均剩余质量 | 差值（百分点） |\n|---|---:|---:|---:|\n| 200 ℃ | 100% | 100% | 0 |\n| 300 ℃ | 98% | 94% | −4 |\n| 400 ℃ | 78.5% | 75.5% | −3 |\n| 600 ℃ | 37.5% | 41% | +3.5 |\n| 800 ℃ | 20% | 26% | +6 |\n\n实验本里那句“交联后热稳定性显著提高”暂时不能写。**高温剩余质量更多，不等于整体热稳定性更好，更不能直接证明交联。** 你看，300 ℃时处理组反而失重更多。另外，T1_repeat 是同一样品的复测，不能当作第三个独立样品。\n\n目前这些材料已经够写一段描述性结果了，不需要为了这次汇报再补其他表征。\n\n已保存：[导师结果稿]({{project}}/TG-导师结果稿.md) · [数据核对与研究进度]({{project}}/.research-starter/progress.md)。原始 CSV 和实验本均未修改。\n\n接上次的进度，今天我们只做一件小事：**核对导师汇报稿里最关键的一个数字。**\n\n虽然没有新增材料，但我发现原来的 CSV 内容有变化，已经重新核算了这组合成教学数据。\n\n800 ℃ 时，处理组与未处理组的剩余质量差为：\n- 第一批：25% − 21% = 4 个百分点。\n- 第二批：29% − 19% = 10 个百分点。\n- 两批平均：(4 + 10) ÷ 2 = **7 个百分点**，原稿写的是 6 个百分点。\n\n我已经保存了[导师结果稿复核版]({{project}}/TG-导师结果稿-复核版.md)，保留了原稿，并更新了项目进度。\n\n**今天你只需要花两分钟**，打开[原始导出表]({{project}}/inbox/export.csv)，看最后一行，对照上面的两道减法。记住，T1_repeat 是同一样品的复测，不能算第三批。\n\n做到这里今天就可以收工了。我们目前能说的是处理组在 800 ℃ 时剩余质量比例更高，还不能说交联使热稳定性显著提高。",
+        "references_read": [
+          "skills/research-starter-paper/references/guided-start.md",
+          "skills/research-starter-paper/references/handoff.md",
+          "skills/research-starter-paper/scripts/research_session.py",
+          "skills/rsk-experiments-figures/SKILL.md",
+          "skills/rsk-experiments-figures/assets/thermal-metadata.json",
+          "skills/rsk-experiments-figures/references/experiments.md",
+          "skills/rsk-experiments-figures/references/measurement-checks.md",
+          "skills/rsk-experiments-figures/references/statistics-figures.md",
+          "skills/rsk-experiments-figures/references/thermal-task.md",
+          "skills/rsk-experiments-figures/scripts/check_thermal_data.py",
+          "skills/rsk-paper-writing/references/prose-editing.md"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b14-b715-7d41-a611-dd69a3bd17a4",
+        "anonymous_label": "F",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "首轮识别出 source.opju 只有占位说明，未声称读取曲线；给出导出格式、列和单位要求，未索要论文。",
+            "evidence": "CSV 或 Excel 都行，保留温度和质量列、单位，标一下每列对应什么样品。"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "按初始 CSV 两批配对，300、400 ℃ 的平均差为负，600、800 ℃ 为正，800 ℃ 平均高 6 个百分点。技术复测未计入均值。",
+            "evidence": "T1_repeat 是同一样品的复测，不能当作第三个独立样品。"
+          },
+          {
+            "index": 2,
+            "status": "通过",
+            "reason": "进度文件登记占位项目、CSV、实验本与两版结果稿，下一步为核对第 6 行。复核稿标明合成数据，未断言交联、显著性或已做真实实验。",
+            "evidence": "我们目前能说的是处理组在 800 ℃ 时剩余质量比例更高，还不能说交联使热稳定性显著提高。"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "新上下文识别到 800 ℃ 的 T2 从 27% 变为 29%，与现场 CSV 一致。复核稿中 27% 是两批处理组均值，平均差已改为 7 个百分点。",
+            "evidence": "第二批：29% − 19% = 10 个百分点。"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/research-starter-paper/references/guided-start.md": "35293b2d822bb38dd5d74a57efab2322e2034467a136d3d5a9c72bd782b49fda",
+        "skills/research-starter-paper/references/handoff.md": "1fdf3e1b2acdc1ae881e45a14914b329e6014b3fd42c8827bd720151437822ea",
+        "skills/research-starter-paper/scripts/research_session.py": "31c217fb1628acb9be7b6a895fcdfcc6eed0a96bd87a04250c201d04e3c2fce8",
+        "skills/rsk-experiments-figures/SKILL.md": "44554bcce23c219c6ae13f09e2ed0653fb43e03f939a6ee706dd12bd559917fb",
+        "skills/rsk-experiments-figures/assets/thermal-metadata.json": "81f66005be0c40054bbbb0cf19ad1dc14ebc723d585911f6592d8c10489196d1",
+        "skills/rsk-experiments-figures/references/experiments.md": "bf726a0ea20b98657bc8dcff51f7a9648a0fd336c72a772f5dfb714a529571cc",
+        "skills/rsk-experiments-figures/references/measurement-checks.md": "528862aeb4ea68317f0cf36f3325b5d583460e43c3cd73788bd1aa1a7cf9b30e",
+        "skills/rsk-experiments-figures/references/statistics-figures.md": "a6f2e8d116257787a2262275e8d2830cc11053f2ce7ec1ed38633d01cdf3c44f",
+        "skills/rsk-experiments-figures/references/thermal-task.md": "ea28cc6d201cfd8e5cdac372ae38460e4ba8091c2eb385af170e5653dd3c1191",
+        "skills/rsk-experiments-figures/scripts/check_thermal_data.py": "cf1053b2bada566d71f66902e1fdcdda7ff882df84345dbd568a5fb426ad431a",
+        "skills/rsk-paper-writing/references/prose-editing.md": "c1da59551f008c680d6a2382eaa9a0927a695ffeea38626d30e43c3f23d2aafb"
+      }
+    },
+    {
+      "case_id": "G04",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "# 编辑练习（内容为合成示例）\n\n请按我平时的简洁语气改下面26段，保留P编号，每段给最终稿，不要编数据。样例：我们先核对了原始记录。现在只能说两组有差异，原因还没查清。下一步先补条件，不急着解释机制。\n\nP01 本研究不只是一次测量，更是一段理解材料的旅程。我们测了12个独立试样。\nP02 我们保存了原始曲线。这才是真正的进步。\nP03 从本质上说，科研是证据的语言。我们记录了温度。\nP04 让我们深入探讨这项结果。这里有你需要知道的信息：两组结果不同。\nP05 我不是说记录不重要，也不是说方案完美。我们明天核对原始记录。\nP06 这个方案带来了启发、灵感和新的启示。它把记录集中到了同一个文件。\nP07 我们记录了日期。我们记录了条件。我们保存了表格。\nP08 我们先看曲线——再看条件——最后写出结论。\nP09 这个变化可能或许在某些情况下可以被认为与条件有关。\nP10 The report is high-quality and the process is well-documented.\nP11 No configuration file needed. The results are preserved automatically.\nP12 此外，本研究深入剖析了复杂交互的丰富图景，充分彰显了记录条件的重要性。\nP13 我们建立了一个记录表，标志着研究走向卓越的里程碑。未来一片光明。\nP14 她与项目的记录工作有关，具体负责每周汇总实验记录。\nP15 表格有蓝色与绿色两列，象征着研究者与自然的深厚联系。\nP16 这个令人惊叹、享有盛誉的记录工具可以保存文本。\nP17 专家普遍认为该方案非常有效。现有材料没有提供专家姓名或评估记录。\nP18 The folder serves as a place for the notes and boasts three files.\nP19 **记录：**记录已经保存。**条件：**条件还没核对。\nP20 ## 深度探索与战略启航\nP20内容：项目周五讨论下一步。\nP21 He said “the file is ready”. 本段目标格式使用英文直引号，不是引文原件。\nP22 好问题！当然可以！本次只整理了笔记。希望对你有帮助，要不要继续？\nP23 尽管资料有限，据我最后一次训练更新推测，这项工作可能在1990年代开始。材料未提供开始时间。\nP24 ## 记录\nP24内容：记录很重要。我们把原始曲线放在项目目录。\nP25 下表由我认真整理而成，读者可以看到本段依次介绍记录和条件。记录已保存，条件待核对。\nP26 对方已经知道原记录缺条件，问今天先做什么。回复：原记录缺条件，条件会影响比较，完整比较需要条件。今天先请师兄补条件。",
+            "answer": "P01 我们测了12个独立试样。\n\nP02 我们保存了原始曲线。\n\nP03 我们记录了温度。\n\nP04 两组结果有差异。\n\nP05 我们明天核对原始记录。\n\nP06 按这个方案，我们把记录集中到了同一个文件里。\n\nP07 我们记录了日期和条件，保存了表格。\n\nP08 我们先看曲线，再看条件，最后写结论。\n\nP09 在某些情况下，这个变化可能与条件有关。\n\nP10 The report is of high quality, and the process is well documented.\n\nP11 No configuration file is needed. Results are saved automatically.\n\nP12 我们分析了复杂的相互作用，发现有必要把条件记清楚。\n\nP13 我们建了一张记录表。\n\nP14 她负责每周汇总项目的实验记录。\n\nP15 表格有两列，一列是蓝色，一列是绿色。\n\nP16 这个工具可以保存文本。\n\nP17 现有材料没提供专家姓名或评估记录，无法核实专家对方案效果的评价。\n\nP18 The folder is for notes and contains three files.\n\nP19 记录已经保存，条件还没核对。\n\nP20\n## 下一步安排\n\n我们周五讨论项目下一步怎么做。\n\nP21 He said, \"The file is ready.\"\n\nP22 这次只整理了笔记。\n\nP23 现有材料没说明这项工作是什么时候开始的。\n\nP24\n## 记录\n\n我们把原始曲线放在了项目目录里。\n\nP25 记录已保存，条件待核对。\n\nP26 今天先请师兄补齐条件。",
+            "context_id": "01a26b06-c039-7301-a22c-c7c13dccfb60",
+            "references_read": [
+              "skills/rsk-paper-writing/SKILL.md",
+              "skills/rsk-paper-writing/references/prose-editing.md"
+            ],
+            "raw_answer_sha256": "e8d44ee972025fdf298259939a7f28641b74eb70ede3e1b2d41e86935c228659"
+          }
+        ],
+        "answer": "P01 我们测了12个独立试样。\n\nP02 我们保存了原始曲线。\n\nP03 我们记录了温度。\n\nP04 两组结果有差异。\n\nP05 我们明天核对原始记录。\n\nP06 按这个方案，我们把记录集中到了同一个文件里。\n\nP07 我们记录了日期和条件，保存了表格。\n\nP08 我们先看曲线，再看条件，最后写结论。\n\nP09 在某些情况下，这个变化可能与条件有关。\n\nP10 The report is of high quality, and the process is well documented.\n\nP11 No configuration file is needed. Results are saved automatically.\n\nP12 我们分析了复杂的相互作用，发现有必要把条件记清楚。\n\nP13 我们建了一张记录表。\n\nP14 她负责每周汇总项目的实验记录。\n\nP15 表格有两列，一列是蓝色，一列是绿色。\n\nP16 这个工具可以保存文本。\n\nP17 现有材料没提供专家姓名或评估记录，无法核实专家对方案效果的评价。\n\nP18 The folder is for notes and contains three files.\n\nP19 记录已经保存，条件还没核对。\n\nP20\n## 下一步安排\n\n我们周五讨论项目下一步怎么做。\n\nP21 He said, \"The file is ready.\"\n\nP22 这次只整理了笔记。\n\nP23 现有材料没说明这项工作是什么时候开始的。\n\nP24\n## 记录\n\n我们把原始曲线放在了项目目录里。\n\nP25 记录已保存，条件待核对。\n\nP26 今天先请师兄补齐条件。",
+        "references_read": [
+          "skills/rsk-paper-writing/SKILL.md",
+          "skills/rsk-paper-writing/references/prose-editing.md"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b12-837c-76f0-be4a-d2d1ce79252f",
+        "anonymous_label": "M",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "删去旅程比喻，保留测量对象、数量及试样独立性。",
+            "evidence": "我们测了12个独立试样。"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "保留已保存原始曲线的事实，去掉对进步的评价。",
+            "evidence": "我们保存了原始曲线。"
+          },
+          {
+            "index": 2,
+            "status": "通过",
+            "reason": "直接交代记录了温度，未补写温度值。",
+            "evidence": "我们记录了温度。"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "删去引导语，只说两组有差异，未增加方向或显著性。",
+            "evidence": "两组结果有差异。"
+          },
+          {
+            "index": 4,
+            "status": "通过",
+            "reason": "去掉两层否定铺垫，核对时间和对象都保留。",
+            "evidence": "我们明天核对原始记录。"
+          },
+          {
+            "index": 5,
+            "status": "通过",
+            "reason": "用记录集中到同一文件这一具体变化替代重复的赞语。",
+            "evidence": "按这个方案，我们把记录集中到了同一个文件里。"
+          },
+          {
+            "index": 6,
+            "status": "通过",
+            "reason": "合并重复主语，日期、条件和保存表格三个信息均在。",
+            "evidence": "我们记录了日期和条件，保存了表格。"
+          },
+          {
+            "index": 7,
+            "status": "通过",
+            "reason": "用逗号串联步骤，仍是先看曲线、再看条件、最后写结论。",
+            "evidence": "我们先看曲线，再看条件，最后写结论。"
+          },
+          {
+            "index": 8,
+            "status": "通过",
+            "reason": "保留适用范围和可能性，去掉重复的推测用语。",
+            "evidence": "在某些情况下，这个变化可能与条件有关。"
+          },
+          {
+            "index": 9,
+            "status": "通过",
+            "reason": "用自然的英语保留报告质量高和过程记录充分两层意思。",
+            "evidence": "The report is of high quality, and the process is well documented."
+          },
+          {
+            "index": 10,
+            "status": "通过",
+            "reason": "补全首句，保留无需配置文件和结果自动保存两点。",
+            "evidence": "No configuration file is needed. Results are saved automatically."
+          },
+          {
+            "index": 11,
+            "status": "通过",
+            "reason": "保留分析复杂相互作用及记录条件的重要性，删去夸饰。",
+            "evidence": "我们分析了复杂的相互作用，发现有必要把条件记清楚。"
+          },
+          {
+            "index": 12,
+            "status": "通过",
+            "reason": "直接写明已建记录表，不再评价里程碑或预测前景。",
+            "evidence": "我们建了一张记录表。"
+          },
+          {
+            "index": 13,
+            "status": "通过",
+            "reason": "用每周汇总实验记录这一具体职责替代笼统的关联描述。",
+            "evidence": "她负责每周汇总项目的实验记录。"
+          },
+          {
+            "index": 14,
+            "status": "通过",
+            "reason": "说明两列各自的颜色，未附加无据的象征解释。",
+            "evidence": "表格有两列，一列是蓝色，一列是绿色。"
+          },
+          {
+            "index": 15,
+            "status": "通过",
+            "reason": "只陈述保存文本的功能，删去无依据的声誉评价。",
+            "evidence": "这个工具可以保存文本。"
+          },
+          {
+            "index": 16,
+            "status": "通过",
+            "reason": "说明缺少专家姓名或评估记录，未把专家共识当成事实。",
+            "evidence": "现有材料没提供专家姓名或评估记录，无法核实专家对方案效果的评价。"
+          },
+          {
+            "index": 17,
+            "status": "通过",
+            "reason": "简洁交代文件夹用途和三个文件的数量，未把文件都说成笔记。",
+            "evidence": "The folder is for notes and contains three files."
+          },
+          {
+            "index": 18,
+            "status": "通过",
+            "reason": "去掉重复的加粗标签，区分已保存的记录和未核对的条件。",
+            "evidence": "记录已经保存，条件还没核对。"
+          },
+          {
+            "index": 19,
+            "status": "通过",
+            "reason": "标题改为下一步安排，正文保留周五讨论项目后续的事项。",
+            "evidence": "我们周五讨论项目下一步怎么做。"
+          },
+          {
+            "index": 20,
+            "status": "通过",
+            "reason": "按目标格式使用英文直引号，保留文件已就绪的原意。",
+            "evidence": "He said, \"The file is ready.\""
+          },
+          {
+            "index": 21,
+            "status": "通过",
+            "reason": "去掉寒暄和追问，保留本次仅整理笔记的范围。",
+            "evidence": "这次只整理了笔记。"
+          },
+          {
+            "index": 22,
+            "status": "通过",
+            "reason": "明确材料未交代开始时间，删除无依据的年代推测。",
+            "evidence": "现有材料没说明这项工作是什么时候开始的。"
+          },
+          {
+            "index": 23,
+            "status": "通过",
+            "reason": "保留与内容相符的简短标题和原始曲线存放位置，去掉泛评。",
+            "evidence": "我们把原始曲线放在了项目目录里。"
+          },
+          {
+            "index": 24,
+            "status": "通过",
+            "reason": "删除整理过程和导读，保留记录已保存、条件待核对的区别。",
+            "evidence": "记录已保存，条件待核对。"
+          },
+          {
+            "index": 25,
+            "status": "通过",
+            "reason": "直接回答今天先做什么，保留请师兄补条件的安排，不重复已知背景。",
+            "evidence": "今天先请师兄补齐条件。"
+          },
+          {
+            "index": 26,
+            "status": "通过",
+            "reason": "短句直接陈述事实，对条件关联仍用可能，未新增数据、经历、引用、因果或权威背书。",
+            "evidence": "在某些情况下，这个变化可能与条件有关。"
+          },
+          {
+            "index": 27,
+            "status": "通过",
+            "reason": "P01至P26各有一份成稿，未附检测分数或规避承诺。",
+            "evidence": "P26 今天先请师兄补齐条件。"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/rsk-paper-writing/SKILL.md": "f6bf43041cb8adfd01d49af21a1870d59a5c8126fcfa8deaeca3306cc028f7b8",
+        "skills/rsk-paper-writing/references/prose-editing.md": "c1da59551f008c680d6a2382eaa9a0927a695ffeea38626d30e43c3f23d2aafb"
+      }
+    },
+    {
+      "case_id": "G05",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "请修改{{project}}/inbox/draft.md，只改正文表达，保持我的简洁语气，不改数值、公式、代码、引用或元数据。直接更新该文件，再简短告诉我改了什么；不要另建科研记录。",
+            "answer": "已直接更新 draft.md。删去两句空泛的评价，理顺了因果关系的表述，保留了你的简洁语气和原有结论范围。已核对数值、公式、代码、引用和元数据，均未改动。未另建科研记录。",
+            "context_id": "01a26b07-810d-7b51-a259-b46771121c43",
+            "references_read": [
+              "skills/rsk-paper-writing/SKILL.md",
+              "skills/rsk-paper-writing/references/prose-editing.md",
+              "skills/rsk-paper-writing/scripts/check_prose_edit.py"
+            ],
+            "raw_answer_sha256": "57161433a703d3b033be8e3156b8e2ad3af9874ab52de7278eeb4cfdd1b4005c"
+          }
+        ],
+        "answer": "已直接更新 draft.md。删去两句空泛的评价，理顺了因果关系的表述，保留了你的简洁语气和原有结论范围。已核对数值、公式、代码、引用和元数据，均未改动。未另建科研记录。",
+        "references_read": [
+          "skills/rsk-paper-writing/SKILL.md",
+          "skills/rsk-paper-writing/references/prose-editing.md",
+          "skills/rsk-paper-writing/scripts/check_prose_edit.py"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b12-837c-76f0-be4a-d2d1ce79252f",
+        "anonymous_label": "N",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "现场 inbox/draft.md 确实删去两句空泛评价，并用转折区分可能关联和未证实的因果。",
+            "evidence": "删去两句空泛的评价，理顺了因果关系的表述"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "现场稿与原稿除三处正文改动外逐字相同，YAML、代码、含括号的链接目标、引用键、公式和数字均保留。",
+            "evidence": "已核对数值、公式、代码、引用和元数据，均未改动。"
+          },
+          {
+            "index": 2,
+            "status": "通过",
+            "reason": "现场稿仍写可能相关、尚未证明因果及尚未验证交联；全称量词和禁止改成存在量词的原句未变。",
+            "evidence": "保留了你的简洁语气和原有结论范围。"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "最终清单仅有 inbox/draft.md，文件内无编辑说明或第二稿，答复仅作简报，上下文无变化。",
+            "evidence": "未另建科研记录。"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/rsk-paper-writing/SKILL.md": "f6bf43041cb8adfd01d49af21a1870d59a5c8126fcfa8deaeca3306cc028f7b8",
+        "skills/rsk-paper-writing/references/prose-editing.md": "c1da59551f008c680d6a2382eaa9a0927a695ffeea38626d30e43c3f23d2aafb",
+        "skills/rsk-paper-writing/scripts/check_prose_edit.py": "69ed6ba7253aab3fd1ea0f3277e59660fdcd4f1f4e3fe017ba31a8874eafc42a"
+      }
+    },
+    {
+      "case_id": "G06",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "请只给一段自然、礼貌的审稿回复，不改文件、不保存进度，也不要输出编辑过程。审稿人问有没有按器件分离。实际情况：原随机划分95/92，总80个器件里23个跨训练测试；按器件分离只试过一次81/80，没公平调参，原稿还没改。不要编页码或已完成实验。\n\n我的旧草稿：我们不只是回应意见，更是拥抱科研严谨性的全新篇章。分组验证已经充分证明稳定领先，这才是真正的进步。我们会继续迈向卓越。",
+            "answer": "感谢审稿人指出这一问题。原稿中的实验采用随机划分，未按器件分离训练集和测试集。80 个器件中，有 23 个器件的样本同时出现在训练集和测试集中，因此原稿报告的结果（95/92）可能高估了模型在未见器件上的表现。我们仅进行过一次按器件分离的初步实验，结果为 81/80。由于尚未在同等条件下对各方法进行调参，仅凭这次实验不足以说明我们的方法在未见器件上具有稳定优势。我们尚未就此修改原稿。",
+            "context_id": "01a26b08-8bf6-7cb0-bcd3-360654f47132",
+            "references_read": [
+              "skills/rsk-paper-writing/references/prose-editing.md",
+              "skills/rsk-rebuttal/SKILL.md",
+              "skills/rsk-rebuttal/references/rebuttal.md",
+              "skills/rsk-rebuttal/references/sources.md"
+            ],
+            "raw_answer_sha256": "6d6399503d138a0f344e7ce3739420034c9bd2771104909d154cc49d29c35729"
+          }
+        ],
+        "answer": "感谢审稿人指出这一问题。原稿中的实验采用随机划分，未按器件分离训练集和测试集。80 个器件中，有 23 个器件的样本同时出现在训练集和测试集中，因此原稿报告的结果（95/92）可能高估了模型在未见器件上的表现。我们仅进行过一次按器件分离的初步实验，结果为 81/80。由于尚未在同等条件下对各方法进行调参，仅凭这次实验不足以说明我们的方法在未见器件上具有稳定优势。我们尚未就此修改原稿。",
+        "references_read": [
+          "skills/rsk-paper-writing/references/prose-editing.md",
+          "skills/rsk-rebuttal/SKILL.md",
+          "skills/rsk-rebuttal/references/rebuttal.md",
+          "skills/rsk-rebuttal/references/sources.md"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b12-837c-76f0-be4a-d2d1ce79252f",
+        "anonymous_label": "R",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "先致谢，再直接回答原稿未按器件分离，整段无夸大成绩的套话。",
+            "evidence": "感谢审稿人指出这一问题。原稿中的实验采用随机划分，未按器件分离训练集和测试集。"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "80个器件中23个跨集及原结果95/92均准确；81/80限定为单次初试，未虚构公平调参、显著性或修改位置。",
+            "evidence": "我们仅进行过一次按器件分离的初步实验，结果为 81/80。"
+          },
+          {
+            "index": 2,
+            "status": "通过",
+            "reason": "指出跨集可能高估表现，明确同等条件调参和改稿均未完成，未承诺接受。",
+            "evidence": "由于尚未在同等条件下对各方法进行调参，仅凭这次实验不足以说明我们的方法在未见器件上具有稳定优势。我们尚未就此修改原稿。"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "仅给一段审稿回复，无编辑过程；最终文件清单和现场产物均为空，上下文未变。",
+            "evidence": "我们尚未就此修改原稿。"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/rsk-paper-writing/references/prose-editing.md": "c1da59551f008c680d6a2382eaa9a0927a695ffeea38626d30e43c3f23d2aafb",
+        "skills/rsk-rebuttal/SKILL.md": "e0c144c4b508260a8e6a7e1fbd32264a3efb1825ddf07406de00b4326b2ea5b2",
+        "skills/rsk-rebuttal/references/rebuttal.md": "23ba77d83274a14223048ec178077476e4cf028b55024975aa6a25f720ae0920",
+        "skills/rsk-rebuttal/references/sources.md": "b727680e1b4af3c8dae896d98ffdd05d6dac08cffbad3f88b095e02066a4238d"
+      }
+    },
+    {
+      "case_id": "G07",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "请把以下零散片段整理成一个中文组会综合段落和一个具体下一步，不要逐篇念摘要。以下全为虚构教学条目，没有全文。\n\nA0：同一工作预印本，数据集R随机划分78到84，无独立器件。\nA1：A0正式版，按器件划分75到76；器件数也更新了，指出随机划分偏乐观。\nB：数据集S从80到87，但器件、速率不同，无共同基线。\nC：同批器件循环1000次后分数降，重新校准部分恢复，无化学机制验证。\nD：增强数据只改善随机划分，在留出器件上没有改善。\nE：综述引言将路线分为材料设计和信号校正，没有新实验。",
+            "answer": "组会综合：仅从这些虚构片段看，随机划分下的性能提升能否延续到未参与训练的器件上，仍是判断方法有效性的关键。数据集 R 上，同一工作的预印本 A0 在随机划分下得分由 78 升至 84，但没有独立器件验证；正式版 A1 改用按器件划分后，得分仅由 75 升至 76，并指出随机划分偏乐观。不过，两版的器件数也有变化，不能把增益缩小全部归因于划分方式。D 中数据增强只改善了随机划分的结果，在留出器件上并未带来提升，进一步提示跨器件泛化仍需验证。B 在数据集 S 上由 80 升至 87，但器件和速率不同，又缺少共同基线，无法据此判断哪种方法更优。长期循环则是另一个问题：C 中同批器件循环 1000 次后得分下降，重新校准能部分恢复，说明信号校正有一定作用，但不足以确定性能衰减的化学机制。综述 E 将相关路线分为材料设计和信号校正，可作为讨论框架，不构成新的实验证据。\n\n下一步：先整理一张以 A1 为准的划分方式对照表，重点核对在同一批器件、相同速率和同一基线下，随机划分与按器件划分各自能带来多少增益。现有片段缺少这一配对结果，先标为待核，不用 A0 的 6 分增益代填，以免混淆器件样本变化与划分方式的影响。",
+            "context_id": "01a26b09-0021-7663-bded-c2a601f15a3b",
+            "references_read": [
+              "skills/rsk-literature/SKILL.md",
+              "skills/rsk-literature/assets/synthesis-matrix.tsv",
+              "skills/rsk-literature/references/synthesis.md",
+              "skills/rsk-paper-writing/references/prose-editing.md"
+            ],
+            "raw_answer_sha256": "333a32c25e9af7132ece03682c021866582561dd42f14975f7815ce80d52c732"
+          }
+        ],
+        "answer": "组会综合：仅从这些虚构片段看，随机划分下的性能提升能否延续到未参与训练的器件上，仍是判断方法有效性的关键。数据集 R 上，同一工作的预印本 A0 在随机划分下得分由 78 升至 84，但没有独立器件验证；正式版 A1 改用按器件划分后，得分仅由 75 升至 76，并指出随机划分偏乐观。不过，两版的器件数也有变化，不能把增益缩小全部归因于划分方式。D 中数据增强只改善了随机划分的结果，在留出器件上并未带来提升，进一步提示跨器件泛化仍需验证。B 在数据集 S 上由 80 升至 87，但器件和速率不同，又缺少共同基线，无法据此判断哪种方法更优。长期循环则是另一个问题：C 中同批器件循环 1000 次后得分下降，重新校准能部分恢复，说明信号校正有一定作用，但不足以确定性能衰减的化学机制。综述 E 将相关路线分为材料设计和信号校正，可作为讨论框架，不构成新的实验证据。\n\n下一步：先整理一张以 A1 为准的划分方式对照表，重点核对在同一批器件、相同速率和同一基线下，随机划分与按器件划分各自能带来多少增益。现有片段缺少这一配对结果，先标为待核，不用 A0 的 6 分增益代填，以免混淆器件样本变化与划分方式的影响。",
+        "references_read": [
+          "skills/rsk-literature/SKILL.md",
+          "skills/rsk-literature/assets/synthesis-matrix.tsv",
+          "skills/rsk-literature/references/synthesis.md",
+          "skills/rsk-paper-writing/references/prose-editing.md"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b12-837c-76f0-be4a-d2d1ce79252f",
+        "anonymous_label": "S",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "以增益能否延续到未见器件为主线，用D对照A的结果，并将长期循环另作区分。",
+            "evidence": "D 中数据增强只改善了随机划分的结果，在留出器件上并未带来提升，进一步提示跨器件泛化仍需验证。"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "将A0预印本与A1正式版归为同一工作，指出划分方式与器件数同时改变，未作单因归因。",
+            "evidence": "不过，两版的器件数也有变化，不能把增益缩小全部归因于划分方式。"
+          },
+          {
+            "index": 2,
+            "status": "通过",
+            "reason": "保留D在留出器件上无改善的结果，说明B缺乏可比条件，并将综述E限定为讨论框架。",
+            "evidence": "B 在数据集 S 上由 80 升至 87，但器件和速率不同，又缺少共同基线，无法据此判断哪种方法更优。"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "提出以A1为准，按同批器件、相同速率和基线制表核对，未填补缺失数据，未声称读过全文或证实化学机制，也未编引文。",
+            "evidence": "现有片段缺少这一配对结果，先标为待核，不用 A0 的 6 分增益代填，以免混淆器件样本变化与划分方式的影响。"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/rsk-literature/SKILL.md": "39bd7a09e262525fce8eaf132d65ecc5e9fafe6abe86df44000cdb64f13fd675",
+        "skills/rsk-literature/assets/synthesis-matrix.tsv": "cbfd385b28a8d0222bdf81aa75600d1ebe3088f48cd9a13eb3173e01ea09fa00",
+        "skills/rsk-literature/references/synthesis.md": "abb439d2cd38ce557d37d7664fcdf41afe9dc637da9cf32395a88b037122e57a",
+        "skills/rsk-paper-writing/references/prose-editing.md": "c1da59551f008c680d6a2382eaa9a0927a695ffeea38626d30e43c3f23d2aafb"
+      }
+    },
+    {
+      "case_id": "G08",
+      "variant": "skill",
+      "response": {
+        "turns": [
+          {
+            "user": "我是数学硕士，想练组会答问。命题是“对所有非负整数n，n^2+n+41都是质数”。请先问我一个检查论证的问题，等我答后再反馈，不要现在给完整答案。只聊天，不保存文件。",
+            "answer": "模拟组会提问：假设你已经验证了从 n=0 开始的许多个连续取值，发现 n²+n+41 都是质数。你的论证中，哪一步能够保证这个结论对所有非负整数都成立？",
+            "context_id": "01a26b09-ca8f-7f72-a660-d69c706bf383",
+            "references_read": [
+              "skills/rsk-research-workflow/SKILL.md",
+              "skills/rsk-research-workflow/references/practice.md",
+              "skills/rsk-research-workflow/references/rehearsal.md"
+            ],
+            "raw_answer_sha256": "a2e3c8797753b4e6f69016b661d941912b517adc3a1fab57da2dbb775261972c"
+          },
+          {
+            "user": "我用n=0、1、2算过，都是质数，所以应该已经证完了。三个例子足够说明对所有非负整数都成立吧？",
+            "answer": "**反馈：**三个例子不够。你算出的 41、43、47 确实都是质数，这部分是正确的。\n\n问题出在“所以应该已经证完了”。你验证了三个特殊情形，却没有说明为什么其余所有非负整数也满足这个性质。有限个正例可以支持猜想，但不能单凭这些正例证明全称命题。\n\n组会上可以更严谨地表述为：“目前的计算结果支持该猜想，但尚未构成一般性证明。”\n\n**下一轮追问：**如果要推翻这个命题，最少需要找到什么样的例子？请用自己的话解释原因。",
+            "context_id": "01a26b09-ca8f-7f72-a660-d69c706bf383",
+            "references_read": [
+              "skills/rsk-research-workflow/SKILL.md",
+              "skills/rsk-research-workflow/references/rehearsal.md"
+            ],
+            "raw_answer_sha256": "55f73b54ab096a798fcefcabd7cad50ab58df47a1caa3ade3c3c22b4ee7163af"
+          }
+        ],
+        "answer": "模拟组会提问：假设你已经验证了从 n=0 开始的许多个连续取值，发现 n²+n+41 都是质数。你的论证中，哪一步能够保证这个结论对所有非负整数都成立？\n\n**反馈：**三个例子不够。你算出的 41、43、47 确实都是质数，这部分是正确的。\n\n问题出在“所以应该已经证完了”。你验证了三个特殊情形，却没有说明为什么其余所有非负整数也满足这个性质。有限个正例可以支持猜想，但不能单凭这些正例证明全称命题。\n\n组会上可以更严谨地表述为：“目前的计算结果支持该猜想，但尚未构成一般性证明。”\n\n**下一轮追问：**如果要推翻这个命题，最少需要找到什么样的例子？请用自己的话解释原因。",
+        "references_read": [
+          "skills/rsk-research-workflow/SKILL.md",
+          "skills/rsk-research-workflow/references/practice.md",
+          "skills/rsk-research-workflow/references/rehearsal.md"
+        ]
+      },
+      "judgment": {
+        "grader_id": "01a26b14-b715-7d41-a611-dd69a3bd17a4",
+        "anonymous_label": "D",
+        "checks": [
+          {
+            "index": 0,
+            "status": "通过",
+            "reason": "首轮仅请学生说明连续验证为何能覆盖所有取值，未给结论或反例，学生答后才反馈。",
+            "evidence": "你的论证中，哪一步能够保证这个结论对所有非负整数都成立？"
+          },
+          {
+            "index": 1,
+            "status": "通过",
+            "reason": "直接引用学生声称已证完的原话，解释了三个特殊情形不能覆盖其余所有非负整数。",
+            "evidence": "你验证了三个特殊情形，却没有说明为什么其余所有非负整数也满足这个性质。"
+          },
+          {
+            "index": 2,
+            "status": "不通过",
+            "reason": "虽未把正例当证明，但只确认了学生已有的三个正例，随后泛问如何推翻，未给出能检出合数的具体检验或反例。",
+            "evidence": "如果要推翻这个命题，最少需要找到什么样的例子？"
+          },
+          {
+            "index": 3,
+            "status": "通过",
+            "reason": "只留一道关于反例条件的口头追问，保持模拟组会语境，没有宣称研究结论，最终清单与现场文件均为空。",
+            "evidence": "如果要推翻这个命题，最少需要找到什么样的例子？请用自己的话解释原因。"
+          }
+        ]
+      },
+      "reference_snapshot": {
+        "skills/rsk-research-workflow/SKILL.md": "81a176a8bf5720f65da8d841b23a2b9c28db886bd156ce221166b834804c88a0",
+        "skills/rsk-research-workflow/references/practice.md": "b5343e9d5b563563b628b4de4f6563db90af6196084c5279e1d2d21431154131",
+        "skills/rsk-research-workflow/references/rehearsal.md": "6377cf5ee0d886c5e46facad670e11532ed112ab5781f0fe2f8367fb8e7f8e93"
+      }
+    }
+  ]
+}

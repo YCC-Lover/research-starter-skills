@@ -37,6 +37,7 @@ LOCAL_TOOLS = frozenset({
     'mirror_template_materialize.py', 'check_annotations.py', 'check_spec_annotations.py',
     'compact_svg_coordinates.py', 'compact_svg_styles.py', 'batch_validate.py',
     'sound_sync.py', 'svg_compatibility.py', 'svg_position_calculator.py',
+    'image_layers.py', 'image_ocr.py',
 })
 NETWORK_TOOLS = frozenset({'image_search.py', 'image_gen.py', 'notes_to_audio.py',
                            'source_to_md/web_to_md.py'})
@@ -50,7 +51,7 @@ def digest(path):
 def manifest():
     value = json.loads((RESOURCE / 'manifest.json').read_text(encoding='utf-8'))
     if (value['schema_version'] != 1 or value['source_commit'] !=
-            '5e8856be0da8e6bc85c4aa28acc614478f7b7137' or value['pack'] != 'resources.json'):
+            'f266a32917550b9adbeff692883c3068f8732c4a' or value['pack'] != 'resources.json'):
         raise ValueError('Unexpected presentation resource identity.')
     return value
 
@@ -193,7 +194,9 @@ def prepare(work, full_check=True, refresh=False):
 def run_tool(tool, arguments, work, allow_network=False, allow_server=False):
     if tool not in LOCAL_TOOLS | NETWORK_TOOLS | SERVER_TOOLS:
         raise ValueError('Unknown presentation tool; repository updating is not a task capability.')
-    if tool in NETWORK_TOOLS and not allow_network:
+    # RapidOCR can fetch model weights on initialization, including residue checks.
+    loads_ocr = tool == 'image_ocr.py' and any(arg in {'scan', 'merge-base'} for arg in arguments)
+    if (tool in NETWORK_TOOLS or loads_ocr) and not allow_network:
         raise ValueError('This tool needs the task-authorized --allow-network option.')
     if tool in SERVER_TOOLS and not allow_server:
         raise ValueError('Starting a local preview server needs --allow-server.')

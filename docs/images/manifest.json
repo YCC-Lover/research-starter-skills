@@ -1,6 +1,17 @@
 {
   "images": [
     {
+      "path": "docs/images/paired-units.png",
+      "kind": "synthetic-data-plot",
+      "creator": "YCC-Lover with Codex; generated with compare_groups.py and Matplotlib",
+      "description": "Four paired units, nine readings. Repeated readings within one unit and condition averaged first. Lines connect matching IDs; short horizontal marks are group means.",
+      "source": "skills/rsk-experiments-figures/scripts/compare_groups.py",
+      "data_source": "examples/worked/paired.csv",
+      "width": 1920,
+      "height": 1320,
+      "sha256": "4e29c619b6e8320270438eb14170f85a3417c55e5a4f4cbfe1e259d87869ef24"
+    },
+    {
       "path": "docs/images/presentation-native.png",
       "kind": "illustrative-output",
       "creator": "YCC-Lover with Codex; actual Microsoft PowerPoint render",

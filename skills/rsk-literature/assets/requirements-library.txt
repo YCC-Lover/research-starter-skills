@@ -1,0 +1,4 @@
+# Local, optional library and TeX checks. No network at execution time.
+bibtexparser==2.1.0
+rispy==0.10.0
+pylatexenc==2.11

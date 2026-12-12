@@ -16,16 +16,49 @@ ROOT = Path(__file__).resolve().parents[1]
 RECEIPT = '.research-starter-skills-install.json'
 
 
+def unlinked_stat(path):
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return None
+    if stat.S_ISLNK(info.st_mode):
+        raise ValueError('Linked paths are not supported: ' + str(path))
+    if getattr(info, 'st_file_attributes', 0) & getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0):
+        raise ValueError('Reparse-point paths are not supported: ' + str(path))
+    return info
+
+
 def unlinked_path(value):
     path = Path(value).expanduser().absolute()
-    for part in (path, *path.parents):
-        if part.is_symlink():
-            raise ValueError('Linked paths are not supported: ' + str(part))
-        if part.exists():
-            attributes = getattr(part.lstat(), 'st_file_attributes', 0)
-            if attributes & getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0):
-                raise ValueError('Reparse-point paths are not supported: ' + str(part))
+    for part in (*reversed(path.parents), path):
+        unlinked_stat(part)
     return path.resolve()
+
+
+def check_parents(path, checked):
+    # Siblings share a prefix. Cache directories only for a single read/preflight pass.
+    if path in checked:
+        return
+    if path == path.parent:
+        raise ValueError('Unexpected installation root: ' + str(path))
+    check_parents(path.parent, checked)
+    info = unlinked_stat(path)
+    if info is not None and not stat.S_ISDIR(info.st_mode):
+        raise ValueError('Unsafe destination directory: ' + str(path))
+    checked.add(path)
+
+
+def file_stamp(path):
+    info = unlinked_stat(path)
+    if info is None:
+        return None
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink > 1:
+        raise ValueError('Destination is not a regular unlinked file: ' + str(path))
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
+def checksum(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def bundle():
@@ -43,10 +76,18 @@ def bundle():
         if not source.is_dir() or not (source / 'SKILL.md').is_file():
             raise ValueError('Invalid skill source path: ' + item['path'])
         files = []
+        checked = {source}
         for file in sorted(source.rglob('*')):
-            unlinked_path(file)
-            if file.is_file():
+            check_parents(file.parent, checked)
+            info = unlinked_stat(file)
+            if info is None:
+                raise ValueError('Source changed during inspection: ' + str(file))
+            if stat.S_ISREG(info.st_mode):
                 files.append(file)
+            elif stat.S_ISDIR(info.st_mode):
+                checked.add(file)
+            else:
+                raise ValueError('Unexpected source type: ' + str(file))
         sources.append((name, source, files))
     if not sources:
         raise ValueError('The catalog contains no skills.')
@@ -72,19 +113,23 @@ def check_installation(destination):
                                 or not isinstance(receipt.get('package_version'), str)):
         raise ValueError('Invalid installation receipt; retain it and inspect the installation.')
     statuses = []
+    checked = {destination}
     for name, source, files in sources:
         missing, modified, local_changes = [], [], []
         for file in files:
             relative = file.relative_to(source)
             target = destination / name / relative
-            unlinked_path(target)
-            if not target.is_file():
+            check_parents(target.parent, checked)
+            info = unlinked_stat(target)
+            if info is None or not stat.S_ISREG(info.st_mode):
                 missing.append(relative.as_posix())
-            elif target.read_bytes() != file.read_bytes():
+                continue
+            content = target.read_bytes()
+            if content != file.read_bytes():
                 modified.append(relative.as_posix())
             key = name + '/' + relative.as_posix()
-            if receipt and key in receipt['files'] and target.is_file():
-                if hashlib.sha256(target.read_bytes()).hexdigest() != receipt['files'][key]:
+            if receipt and key in receipt['files']:
+                if hashlib.sha256(content).hexdigest() != receipt['files'][key]:
                     local_changes.append(relative.as_posix())
         statuses.append({'name': name, 'missing': missing, 'modified': modified,
                          'local_changes_since_install': local_changes,
@@ -100,7 +145,8 @@ def check_installation(destination):
 
 def diagnose_environment(destination):
     modules = {}
-    for name in ('numpy', 'PIL', 'pymupdf', 'docx'):
+    for name in ('numpy', 'PIL', 'pymupdf', 'docx', 'defusedxml', 'scipy', 'matplotlib', 'pptx', 'pypdf',
+                 'bibtexparser', 'rispy', 'pylatexenc'):
         try:
             modules[name] = importlib.util.find_spec(name) is not None
         except (ImportError, ValueError):
@@ -124,21 +170,18 @@ def install(destination, update=False, backup_dir=None, dry_run=False):
         for file in files:
             planned.append((file, target / file.relative_to(source)))
 
-    overwrites = [(source, target) for source, target in planned if target.exists()]
+    overwrites = []
     receipt_path = unlinked_path(destination / RECEIPT)
-    if receipt_path.exists() and (not receipt_path.is_file() or receipt_path.stat().st_nlink > 1):
-        raise ValueError('Installation receipt is not a regular unlinked file.')
-    if receipt_path.exists() and not update:
+    receipt_stamp = file_stamp(receipt_path)
+    if receipt_stamp is not None and not update:
         raise ValueError('Installation receipt already exists; use --update with --backup-dir.')
-    for _, target in planned:
-        unlinked_path(target)
-        if target.exists() and (not target.is_file() or target.stat().st_nlink > 1):
-            raise ValueError('Destination is not a regular file: ' + str(target))
-        ancestor = target.parent
-        while ancestor != destination.parent:
-            if ancestor.is_symlink() or (ancestor.exists() and not ancestor.is_dir()):
-                raise ValueError('Unsafe destination directory: ' + str(ancestor))
-            ancestor = ancestor.parent
+    checked = {destination}
+    stamps = {}
+    for source, target in planned:
+        check_parents(target.parent, checked)
+        stamps[target] = file_stamp(target)
+        if stamps[target] is not None:
+            overwrites.append((source, target))
 
     backup = None
     if update:
@@ -151,24 +194,38 @@ def install(destination, update=False, backup_dir=None, dry_run=False):
             raise ValueError('Backup and source repository must not overlap.')
         if backup_root.exists() and not backup_root.is_dir():
             raise ValueError('The backup path must be a directory.')
-        if (overwrites or receipt_path.exists()) and not dry_run:
+        if (overwrites or receipt_stamp is not None) and not dry_run:
             backup = backup_root / ('snapshot-' + uuid.uuid4().hex)
             backup.mkdir(parents=True, exist_ok=False)
-            for _, target in overwrites:
+            backup_targets = [target for _, target in overwrites]
+            if receipt_stamp is not None:
+                backup_targets.append(receipt_path)
+            for target in backup_targets:
                 saved = backup / target.relative_to(destination)
                 saved.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(target, saved)
-            if receipt_path.exists():
-                shutil.copy2(receipt_path, backup / RECEIPT)
+                if checksum(saved) != checksum(target):
+                    raise ValueError('Backup verification failed before update: ' + str(target))
 
     if not dry_run:
+        checksums = {}
+        if file_stamp(receipt_path) != receipt_stamp:
+            raise ValueError('Receipt changed during backup.')
+        checked = {destination}
         for source, target in planned:
+            check_parents(target.parent, checked)
             target.parent.mkdir(parents=True, exist_ok=True)
+            if file_stamp(target) != stamps[target]:
+                raise ValueError('Destination changed while installing: ' + str(target))
+            expected = checksum(source)
             shutil.copy2(source, target)
+            if checksum(target) != expected:
+                raise ValueError('Installed file did not match the source: ' + str(target))
+            checksums[target.relative_to(destination).as_posix()] = expected
+        if file_stamp(receipt_path) != receipt_stamp:
+            raise ValueError('Receipt changed while installing.')
         receipt = {'schema_version': 1, 'package_version': catalog['version'],
-                   'files': {target.relative_to(destination).as_posix():
-                             hashlib.sha256(source.read_bytes()).hexdigest()
-                             for source, target in planned}}
+                   'files': checksums}
         receipt_path.write_text(json.dumps(receipt, sort_keys=True, indent=2) + '\n', encoding='utf-8')
     return {'installed': [name for name, _, _ in sources] if not dry_run else [],
             'version': catalog['version'], 'destination': str(destination),

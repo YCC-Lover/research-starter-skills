@@ -1,6 +1,6 @@
 interface:
   display_name: "科研工作流与学术交流"
-  short_description: "制作可编辑科研汇报与模板改稿，组织会议交流、研究记录和答辩演练"
-  default_prompt: "使用 $rsk-research-workflow，依据我的真实材料准备科研汇报；需要 PPTX 时完成制作与检查，需要演练时一次问一个问题。"
+  short_description: "制作可编辑科研汇报与问答演练，整理研究记录及数据代码声明"
+  default_prompt: "使用 $rsk-research-workflow，根据我给出的研究记录和场景准备可用的汇报或交接材料。需要演练时一次只问一个问题。"
 policy:
   allow_implicit_invocation: true

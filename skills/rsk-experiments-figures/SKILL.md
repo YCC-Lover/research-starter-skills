@@ -1,6 +1,6 @@
 ---
 name: rsk-experiments-figures
-description: "依据 Research-Starter-Kit 规划公平实验、分析真实结果并设计论文图表，提供 TG/DTG 只读数据检查与材料表征证据核对。用于主张与证据对齐，不生成虚构数据或替代真实实验。"
+description: "实验设计与数据分析、两组独立或配对比较、统计报告、科研作图与图注、TG/DTG 等材料表征核查。区分技术复测和独立样本，追踪比较、单位、不确定性与证据边界。"
 ---
 
 # 实验设计、分析与论文图表
@@ -15,6 +15,7 @@ description: "依据 Research-Starter-Kit 规划公平实验、分析真实结�
 - 研究方法学、实验来源与主张对齐、可复现性和图像复核：[进阶实验与图表](references/advanced-evidence.md)。
 - teaser、方法示意、数据图表：[图表](references/figures.md)。
 - 重复类型、统计解释、预处理、TG/DTG 或跨学科比较：[测量与比较](references/measurement-checks.md)。
+- 重复读数与配对、两组统计计算、区间和图注复核、图件交付：[从原始读数到成图](references/statistics-figures.md)。只问报告是否合理时不自动重算或作图。
 - TG/DTG 输入、只读检查及可追溯计算：[热分析任务包](references/thermal-task.md)。
 - DSC、FTIR、XRD 等材料表征的输入和解释边界：[其他表征](references/characterization.md)。
 - 原文示例页和工具线索：[案例与资源](references/examples-resources.md)。

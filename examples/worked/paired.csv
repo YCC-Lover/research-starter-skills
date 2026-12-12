@@ -1,0 +1,10 @@
+group,unit_id,reading_id,value,unit
+before,U1,a,20,%
+after,U3,a,33,%
+before,U2,a,24,%
+before,U3,a,30,%
+after,U1,a,21,%
+after,U1,b,23,%
+after,U2,a,25,%
+before,U4,a,28,%
+after,U4,a,26,%

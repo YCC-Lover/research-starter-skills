@@ -4,6 +4,8 @@
 
 ## 首次安装
 
+只想先体验？在解压目录运行 `python -B -S scripts/try_examples.py`。不需要 Codex 登录、联网或安装依赖，七行 `[OK]` 表示公开示例命中了预设问题，不是对你的数据作判断。[逐步复做](../examples/worked/checks.md)
+
 准备 Python 3.10 或更新版本，下载并解压 [最新技能包](https://github.com/YCC-Lover/research-starter-skills/releases/latest)。在包含 `catalog.json` 的目录运行：
 
 ~~~text
@@ -20,6 +22,15 @@ python scripts/install_skills.py
 ~~~
 
 默认目标为 `$CODEX_HOME/skills`；未设置 `CODEX_HOME` 时为 `~/.codex/skills`。也可用 `--dest <完整路径>` 选择其他用户目录。总入口通过相对路径选择六个模块，完整安装便于协作。
+
+**只选择一个安装位置。** 上面是本项目安装器为兼容已有用户保留的路径。若按 [Codex 技能文档](https://developers.openai.com/codex/skills/) 使用用户级 `~/.agents/skills`，可改用以下命令；更新、诊断和比对也传同一个 `--dest`。同名技能不会自动合并。不要在两个路径重复安装。
+
+~~~text
+python scripts/install_skills.py --dest "~/.agents/skills"
+python scripts/install_skills.py --dest "~/.agents/skills" --check
+~~~
+
+安装后新开对话，输入 `$research-starter-paper` 确认候选入口。看不到时先核对本次安装输出的目标目录、是否切换系统用户或 `CODEX_HOME`、技能是否启用，再重启 Codex。收据只能证明文件状态，不能证明客户端发现了技能。
 
 ## 查看安装状态
 
@@ -48,7 +59,7 @@ python scripts/install_skills.py --doctor
 python scripts/install_skills.py --update --backup-dir D:\Codex\work\research-starter-skills-backups
 ~~~
 
-更新前将所有待覆盖文件及安装收据复制到唯一的snapshot目录，随后复制包内同名文件；额外文件继续保留。更新是文件替换，自定义内容由使用者先比较并合并。
+更新前将所有待覆盖文件及安装收据复制到唯一的 snapshot 目录，逐文件核对备份后再写入；安装后也核对源文件与目标的 SHA-256。额外文件继续保留。更新是文件替换，自定义内容由使用者先比较并合并。
 
 备份位置遵循自己的存储约定，保持与来源仓库、安装目标分开。本维护者使用D/E工作目录。安装器预检已有目录、路径链接、重解析点和待覆盖硬链接，遇到冲突给出错误。
 
@@ -66,7 +77,21 @@ python scripts/install_skills.py --update --backup-dir D:\Codex\work\research-st
 
 ## 从输入到成果
 
-v2.0.0 的进阶资源随七个技能一起复制，不再单独注册内部工作流。执行 Python 研究
+### 只装用得到的包
+
+安装 skills 不等于安装所有工具。需要使用可选功能时，在你选择的独立 Python 环境中只安装对应清单。先指定可用的临时与缓存目录，避免混用系统 Python；脚本中的 Python 必须与安装依赖的解释器相同。
+
+| 场景 | 在解压目录执行 | 不足时的替代方式 |
+| --- | --- | --- |
+| 文字、引导、记录、分组/拆分、两组描述统计、证据追踪、回复和可用性核对、DOI 预览 | 标准库即可 | 具体元数据请求需另行授权联网 |
+| BibTeX、RIS、TeX 引用键 | `python -m pip install -r requirements-library.txt` | 只核用户给出的可读条目，不能宣称已查全库 |
+| 配对或独立组推断、数据图 | `python -m pip install -r requirements-analysis.txt` | 只做描述，缺少模型条件不强行推断 |
+| PDF、流程契约、DOI 进阶工具与 Office 结构 | `python -m pip install -r requirements-research.txt` | Office 比对只需其中的 defusedxml，原生渲染还需相应软件 |
+| PPTX 制作与常用文档读取 | `python -m pip install -r requirements-presentations.txt` | 仅讲稿、提纲与互动练习不需要 |
+
+示例：需要统计推断和文献库解析时可以在同一环境安装 `python -m pip install -r requirements-analysis.txt -r requirements-library.txt`。没有 pip 的精简环境可请环境管理者准备。不要给文稿中出现的任意脚本执行权。
+
+进阶资源随七个技能一起复制，不再单独注册内部工作流。执行 Python 研究
 辅助工具时，可在用户选定的环境中使用已安装总入口内的
 `assets/requirements-research.txt`；发行仓库根目录的 `requirements-research.txt`
 指向同一份依赖清单。普通文字指导不需要安装这些包。Windows 的研究事务和文件
@@ -82,7 +107,7 @@ v2.0.0 的进阶资源随七个技能一起复制，不再单独注册内部工�
 
 ## 科研汇报制作
 
-v2.1.0 的制作资源随 `rsk-research-workflow` 安装；首次实际制稿时才展开到任务目录，
+演示制作资源随 `rsk-research-workflow` 安装；首次实际制稿时才展开到任务目录，
 不会新增一个独立技能入口。核心 Python 依赖见发行包的 `requirements-presentations.txt`
 或已安装模块的 `assets/requirements-presentations.txt`。建议安装到独立环境；
 普通提纲、问答演练和文字指导不需要它们。已有持久运行环境时，代理可读取安装目录

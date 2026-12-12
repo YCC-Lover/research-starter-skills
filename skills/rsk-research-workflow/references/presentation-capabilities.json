@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_commit": "5e8856be0da8e6bc85c4aa28acc614478f7b7137",
+  "source_commit": "f266a32917550b9adbeff692883c3068f8732c4a",
   "routes": {
     "generate": "workflows/generate-pptx.md",
     "create-template": "workflows/create-template.md",
@@ -17,6 +17,8 @@
     "layout-template": "workflows/create-template/create-layout.md",
     "deck-template": "workflows/create-template/create-deck.md",
     "data-charts-tables": "references/native-data-interface.md",
+    "verify-charts": "workflows/stages/verify-charts.md",
+    "image-ocr": "scripts/docs/image.md",
     "formulas": "references/native-formula.md",
     "native-shapes": "references/native-shape-authoring.md",
     "speaker-notes": "references/executor-notes.md",

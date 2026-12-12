@@ -18,6 +18,8 @@ CATALOG = SKILL / 'references/advanced-capabilities.json'
 # Deliberate local-only entrypoints. Provider dispatch and maintenance scripts
 # are not enabled merely because they are present in the source snapshot.
 LOCAL_COMMANDS = {
+    'scripts/check_author_letter.py',
+    'scripts/audit_panel_claims.py',
     'scripts/check_acronyms.py',
     'scripts/check_revision_token_conservation.py',
     'scripts/check_experiment_provenance.py',

@@ -3,7 +3,10 @@
 `resources/research-engine/` 包含 Cheng-I Wu 编写的
 [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills)
 的工作流、角色指导、契约、辅助脚本与相关测试资料，固定版本为
-`3224a27a2571cefef0fddfd437004cb006f2b0cb`。
+`945ab12a08a106dfe58a4233620371295ca59627`（上游标注 3.24.5）。
+本次更新保留本地 Windows 句柄读取、事务恢复和历史文件留存策略，适配旧筛选人标识。
+具体差异见 [适配清单](research-engine-patches.json)，原始第三方说明见
+[THIRD_PARTY](../resources/research-engine/THIRD_PARTY.md)。
 
 Copyright (c) 2026 Cheng-I Wu.
 

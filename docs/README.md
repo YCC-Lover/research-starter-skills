@@ -4,6 +4,8 @@
 
 按你当前要完成的任务进入，不需要从头读完所有文档。
 
+**第一次看项目**：[先看一份 CSV 如何变成结果和图](../examples/worked/checks.md) · [保留自己的写作语气](../skills/rsk-paper-writing/references/prose-editing.md) · [更新过数据，先查哪些段落](../skills/research-starter-paper/references/delivery-map.md)
+
 ## 第一次使用
 
 | 现在需要什么 | 从这里开始 |
@@ -32,7 +34,8 @@
 - 可直接改用的请求：[19 个任务提示词](../examples/README.md)。
 - 进阶模式、角色与条件：[研究流程索引](../skills/research-starter-paper/references/advanced-research.md)。
 - 依赖和可执行工具：[研究工具](../skills/research-starter-paper/references/runtime-helpers.md)、[演示工具](../skills/rsk-research-workflow/references/presentation-tools.md)。
-- 已实际完成什么：[当前新手回归](../evals/integration-v21/REPORT.md)、[演示验收](../evals/presentations-v21/REPORT.md)、[工程审查](PROJECT_AUDIT.md)。
+- 已实际完成什么：[当前新手回归](../evals/integration-v22/REPORT.md)、[旧版演示实物](../evals/presentations-v21/REPORT.md)、[工程审查](PROJECT_AUDIT.md)。
+- 方法与工具从哪里来：[专业资料、开源设计及实际采用范围](METHODS.md)。
 - 来源、归属与使用范围：[NOTICE](../NOTICE.md)、[逐篇原教程](../skills/research-starter-paper/references/sources.md)。
 
 公开练习采用合成材料；教学示意、模型实际产物和工具执行记录分别标明。私人项目进度不包含在仓库中。

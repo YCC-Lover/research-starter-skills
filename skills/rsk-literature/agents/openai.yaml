@@ -1,6 +1,6 @@
 interface:
   display_name: "文献检索、阅读与引用"
-  short_description: "围绕问题检索与阅读论文，综合多文献证据并核验引用关系和版本"
-  default_prompt: "使用 $rsk-literature，围绕我的课题整理文献、阅读卡和可核验的引用。"
+  short_description: "从检索式到逐句引证，检查版本更正、文献库与正文引用缺口"
+  default_prompt: "使用 $rsk-literature，围绕我的研究问题找依据，标出哪些只查到了题录，哪些句子有原文支持，哪些还要核验。"
 policy:
   allow_implicit_invocation: true

@@ -15,6 +15,18 @@ VALIDATOR = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(VALIDATOR)
 
 
+class HomepageTests(unittest.TestCase):
+    def test_preview_must_not_be_removed_or_hidden(self):
+        for name in ('README.md', 'README_EN.md'):
+            body = (ROOT / name).read_text(encoding='utf-8')
+            VALIDATOR.check_readme(body, name)
+            for image in ('workflow-product.png', 'presentation-native.png'):
+                row = next(line for line in body.splitlines() if '](docs/images/' + image + ')' in line)
+                for replacement in ('', '<details>\n' + row + '\n</details>', '<!-- ' + row + ' -->'):
+                    with self.assertRaisesRegex(ValueError, 'Missing visible preview'):
+                        VALIDATOR.check_readme(body.replace(row, replacement), name)
+
+
 class ValidationTests(unittest.TestCase):
     def setUp(self):
         self.work = Path(tempfile.mkdtemp(prefix='rsk-validation-test-'))

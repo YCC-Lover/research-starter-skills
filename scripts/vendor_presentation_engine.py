@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = '5e8856be0da8e6bc85c4aa28acc614478f7b7137'
+PIN = 'f266a32917550b9adbeff692883c3068f8732c4a'
 PREFIX = 'skills/ppt-master/'
 OUTPUT = ROOT / 'skills/rsk-research-workflow/resources/presentation-engine'
 
@@ -66,7 +66,7 @@ def build(source, git, refresh=False):
                          separators=(',', ':')) + '\n').encode('utf-8')
     (OUTPUT / 'resources.json').write_bytes(packed)
     manifest = {'schema_version': 1, 'source_repository': 'https://github.com/hugohe3/ppt-master',
-                'source_commit': PIN, 'source_version': '6.8.0', 'license': 'MIT',
+                'source_commit': PIN, 'source_version': '6.11.0', 'license': 'MIT',
                 'resource_count': len(rows), 'source_bytes': sum(row['bytes'] for row in rows),
                 'pack_sha256': hashlib.sha256(packed).hexdigest(),
                 'pack_bytes': len(packed), 'pack': 'resources.json',

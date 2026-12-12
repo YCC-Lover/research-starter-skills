@@ -27,3 +27,12 @@ v2.0.0 的进阶研究资源整合自 Cheng-I Wu 的 [Academic Research Skills](
 按维护者明确选择，本仓库目前不增加整体许可或原创代码与素材的新许可。公开可读、来源致谢与引用信息均不等于授予任意转载、商业使用或再许可权。需要这些用途时，应向相应权利人确认授权，而不是推断默认采用某个开源许可。
 
 v2.1.0 的演示制作资源整合自 Hugo He 的 [PPT Master](https://github.com/hugohe3/ppt-master)，固定提交 `5e8856be0da8e6bc85c4aa28acc614478f7b7137`、skill 版本 6.8.0。原始代码与工作流的 MIT 许可、署名门，以及图标/声音/形状数据的独立声明均保留；科研汇报适配和保留策略的边界见 [演示资源说明](skills/rsk-research-workflow/references/ppt-master-notices.md)。这不改变本仓库其他部分的许可。
+
+
+## v2.2.0 版本与改动
+
+保留以上版本沿革。当前进阶研究资源固定于 [Cheng-I Wu / Academic Research Skills 3.24.5](https://github.com/Imbad0202/academic-research-skills/tree/945ab12a08a106dfe58a4233620371295ca59627)，继续适用 CC BY-NC 4.0，含非商业限制。演示制作固定于 [Hugo He / PPT Master 6.11.0](https://github.com/hugohe3/ppt-master/tree/f266a32917550b9adbeff692883c3068f8732c4a)，保留代码许可与素材单项声明。自然润色更新对照 [Siqi Chen / Humanizer 4.0.0](https://github.com/blader/humanizer/tree/a32f24407364c74c812b43c15926d638bee1e072)，相关许可见原有第三方说明。
+
+本轮借鉴 [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills/tree/16c929d45e0f173009e6dc56c79e15058ce98060) 的按任务组织和验收思路，不打包其代码或文档。新指南、跨阶段映射与本地检查由本项目适配或编写；DOI 批查调用已注明来源的研究引擎规范化和状态判断逻辑。可选第三方 Python 包由使用者按需安装，许可各自适用。具体采用范围和专业资料见 [设计与方法来源](docs/METHODS.md)。
+
+新增示例使用合成数据，文献库例外使用公开的文章与更正题录，不包含论文全文。原产品图与原生演示图保留，新配对图来自仓库内的合成 CSV 和分析脚本。新一轮实际模型输出与练习示意分开，参见 [任务记录](evals/integration-v22/REPORT.md)。没有新增仓库整体许可。

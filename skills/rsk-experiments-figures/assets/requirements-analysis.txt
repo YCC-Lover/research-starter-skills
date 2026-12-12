@@ -1,0 +1,3 @@
+# Optional two-group inference and data figures. Descriptive checks use the standard library.
+scipy>=1.11,<2
+matplotlib>=3.8,<4

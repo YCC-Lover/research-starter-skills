@@ -1,116 +1,96 @@
 # Research Starter Skills
 
-**科研入门、论文写作与学术汇报，连接到你正在做的研究。**
+**从导师给的一句话，到第一次能讲清楚自己研究的组会。**
 
 [![技能校验状态](https://github.com/YCC-Lover/research-starter-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/YCC-Lover/research-starter-skills/actions/workflows/validate.yml) [![最新版本](https://img.shields.io/github/v/release/YCC-Lover/research-starter-skills?label=release&color=087F8C)](https://github.com/YCC-Lover/research-starter-skills/releases/latest)
 
-刚进课题组，缺少系统的科研训练或持续指导，不知道论文从哪里找、读完怎样形成问题、结果怎样写成论证？这里把科研方法整理为 **1 个总入口 + 6 个专业模块**，让 Codex 从你现有的一句话、一份笔记或一段草稿开始，陪你完成眼前的任务。
+刚进课题组，导师给了方向，接下来的路却要自己摸索？你可以先读 [Research-Starter-Kit 的对应教程](docs/LEARNING_PATH.md)，再把手边的一条笔记、一张图或一段草稿交给 Codex。没有论文、没有数据，也能先把方向缩成一个值得讨论的问题。
 
-读 [Research-Starter-Kit](https://github.com/LAMDA-NeSy/Research-Starter-Kit) 的对应原创教程理解方法，再用本项目的 skills 处理自己的材料。从选题、检索与阅读，到自然润色、审稿返修、可编辑科研汇报和学术交流，按需要进入相应阶段。
+**[下载安装](#quick-start) · [试一个例子](examples/worked/checks.md) · [查看实物](#deliverables) · [使用指南](docs/README.md) · [来源](#credits) · [English](README_EN.md)**
 
-**[三步开始](#quick-start) · [下载最新版](https://github.com/YCC-Lover/research-starter-skills/releases/latest) · [查看实际交付](#deliverables) · [文档导航](docs/README.md) · [English](README_EN.md)**
-
-科研方法源于原项目的 19 篇教程；本仓库由 YCC-Lover 独立提炼、适配与扩展维护。[来源与致谢](#credits)
+> **可以直接这样问**<br>
+> 使用 $research-starter-paper。导师让我研究研一新生怎么适应课题组。我没有正式访谈材料，下周就要组会，先帮我想一个能请教导师的问题。
+>
+> **本轮合成练习中的回答节选**<br>
+> 新生在组会上有疑问时，是怎么决定要不要当场提问的？<br>
+> [查看完整输入、答复与保存记录](evals/integration-v22/REPORT.md)
 
 ![Research Starter Skills：科研总入口按任务协调六个模块，并保留证据边界](docs/images/workflow-product.png)
 
 概念图由本项目使用 GPT-image 生成，不是软件界面或研究数据。[生成说明](docs/images/workflow-product.prompt.md) · [更多展示场景](examples/SHOWCASE.md)
 
-## 从你现在卡住的地方开始
+## 先解决手边的问题
 
-| 你当前的问题 | 可以一起完成的成果 |
-| --- | --- |
-| 导师给了方向，但不知道下一步做什么 | 一张能带去组会的问题卡、最小材料请求与下一步行动 |
-| 读了几篇论文，却写不出自己的观点 | 方法与证据对照、分歧梳理和有来源的综合段落 |
-| 有结果和草稿，但论证不清、语言生硬 | 可替换正文、自然润色、作者语气匹配与章节联动清单 |
-| 要返修、汇报或答辩，材料还很零散 | 有证据的回复、可编辑 PPTX、逐页讲稿与一问一答练习 |
+| 我卡在这里 | 交给 Codex 的一件材料 | 可以先拿到 |
+| --- | --- | --- |
+| 不知道如何选题 | 导师原话、可用条件 | [能带去组会的问题卡](docs/BEGINNER.md)和最小验证方案 |
+| 文献很多，读完写不成综述 | 两条摘要或一个读不懂的图 | [分歧对照与原文定位](skills/rsk-literature/references/verification.md)，分清版本和证据强弱 |
+| 处理后有五个读数，n 就是 5 吗？ | 原始表和复测说明 | [按单位配对的图、差值与图注](examples/worked/checks.md) |
+| 写出来像模板，改完又不像我 | 一段初稿，自己的样例可选 | [保留作者语气的改稿](skills/rsk-paper-writing/references/prose-editing.md)，保护数字、引文与不确定性 |
+| 返修后怕漏答或写过头 | 意见、当前稿和实际进度 | [逐点回复与新旧稿核对](skills/rsk-rebuttal/references/decision-review.md) |
+| 明天就要汇报或参会 | 笔记、时长或旧版 PPT | [可编辑汇报](examples/research-presentation/README.md)、讲稿、逐问演练和[会议准备](skills/rsk-research-workflow/references/conferences.md) |
 
-没有完整计划也能起步。已有明确任务时，直接处理当前文本或文件；只想检查时，给出发现与建议，不自动改稿。
+**v2.2.0 新增**：分组混杂与数据泄漏检查、文献库与引用键核对、两组分析与科学作图、原生文档保护、返修定位、数据与代码可用性检查。原始表格发生变化时，可沿已登记的关系定位要重查的图、结论和回复。[本版变化](CHANGELOG.md) · [设计与专业依据](docs/METHODS.md)
 
 <a name="quick-start"></a>
 
 ## 三步开始
 
-### 1. 安装七个技能
+**1. 下载。** 在 [最新正式版](https://github.com/YCC-Lover/research-starter-skills/releases/latest) 的 Assets 里选择 `research-starter-skills-v<版本>.zip`，解压后进入含 `catalog.json` 的目录。需要 Python 3.10 或更新版本。
 
-在 [最新发布页](https://github.com/YCC-Lover/research-starter-skills/releases/latest) 下载 Assets 中的 `research-starter-skills-v<版本>.zip`，解压后在含 `catalog.json` 的目录运行：
+**2. 先试，再安装。** 第一条命令只读公开练习，不需要 Codex、API 密钥、第三方包或私人论文。第二条把 7 个同级技能装到 `$CODEX_HOME/skills`，默认 `~/.codex/skills`。
 
 ~~~text
+python scripts/try_examples.py
 python scripts/install_skills.py
 ~~~
 
-安装只需 Python 3.10+ 和标准库。七个目录一起安装到 `$CODEX_HOME/skills`，未设置时为 `~/.codex/skills`。普通文字指导无需安装绘图、演示或语音依赖。
-
-<details>
-<summary>使用 Git 安装，或更新已有安装</summary>
-
-~~~text
-git clone https://github.com/YCC-Lover/research-starter-skills.git
-cd research-starter-skills
-python scripts/install_skills.py
-~~~
-
-更新前先检查当前副本，保留需要的自定义内容，再指定备份目录：
-
-~~~text
-python scripts/install_skills.py --check
-python scripts/install_skills.py --update --backup-dir <备份目录>
-~~~
-
-备份目录与来源、安装目录分开，按自己的存储约定选择。[完整安装与验收](docs/INSTALLATION.md)
-
-</details>
-
-### 2. 新开对话，带上一件材料
-
-可以是一段草稿、一份笔记、一篇论文或一个可读的数据导出。没有文件也可以先说方向，不用先整理成专业模板。[零材料起步](docs/BEGINNER.md)
-
-### 3. 说出想完成的事
+**3. 新开 Codex 对话。** 在自己的项目中输入：
 
 ~~~text
 使用 $research-starter-paper。
-我刚读研，没有系统学过科研。
-导师让我看看【用自己的话写方向】，
-带我做出下次组会能讨论的东西。
-项目目录是【路径】，请在这里保存进度。
+我刚进组，导师让我研究【方向】，下周要组会。
+先帮我做一份能拿去讨论的问题卡。
 ~~~
+
+想下次接着做，加一句“请在这个项目目录保存进度”。只想听建议就说“只读检查，不修改文件”。不必先填表、学命令或记住六个模块。
 
 <details>
-<summary>已有草稿、汇报材料或答辩任务？直接用这些请求</summary>
+<summary>已经安装过？先核对，再带备份更新</summary>
 
-**修改与自然润色**
-
-~~~text
-使用 $rsk-paper-writing。
-修改附件中的讨论，先给可替换正文。
-保留数值、引用、研究含义和我的语气，
-再列出关键修改与需要联动的章节。
-~~~
-
-**制作科研汇报**
+下载新版后，在新版目录运行：
 
 ~~~text
-使用 $rsk-research-workflow。
-根据附件笔记和数据制作8分钟组会PPT。
-保留可编辑图表，附逐页讲稿，
-说明证据不足之处，并检查实际导出文件。
+python scripts/install_skills.py --check
+python scripts/install_skills.py --doctor
 ~~~
 
-**练习开题问答**
+若 `local_changes_since_install` 列出改动，先比较并保留自定义内容。将下方占位符换成与源码、安装位置分开的备份目录：
 
 ~~~text
-使用 $rsk-research-workflow。
-根据我的开题材料一次问一个问题，
-等我回答后给针对性反馈，再继续追问。
+python scripts/install_skills.py --update --backup-dir <备份目录>
+python scripts/install_skills.py --check
 ~~~
+
+不自动删除多余文件。使用 Git 获取源码、安装可选分析环境或排查入口未出现，见 [安装与诊断](docs/INSTALLATION.md)。
 
 </details>
 
-[19 个任务提示词](examples/README.md) · [七套完整教学任务](examples/worked/README.md) · [原教程学习路径](docs/LEARNING_PATH.md)
+[19 个现成请求](examples/README.md) · [七套教学任务](examples/worked/README.md) · [从原教程自学](docs/LEARNING_PATH.md)
 
 <a name="deliverables"></a>
 
-## 看一份真实生成的交付
+## 从数据看到交付
+
+### 九条读数，四对样本
+
+同一单位测量两次，不会变成两个独立样本。这个合成例子中，先对技术复测取均值，再按 ID 匹配：平均变化为 **+1 个百分点**，95% 置信区间跨过零，仍不能确定变化方向。下图直接由包内脚本生成，短横线表示组均值。
+
+[![合成教学图：四对单位三升一降，平均值从 25.5% 到 26.5%](docs/images/paired-units.png)](examples/worked/checks.md)
+
+[原始 CSV](examples/worked/paired.csv) · [逐行计算、图注和复做方法](examples/worked/checks.md) · [更多预览](examples/SHOWCASE.md)
+
+### 从笔记到可编辑汇报
 
 下面是 v2.1.0 四页合成教学汇报的实际 PowerPoint 渲染，展示其中的原生图表与表格。可以下载 PPTX，直接查看数据编辑、公式和讲稿。
 
@@ -120,27 +100,20 @@ python scripts/install_skills.py --update --backup-dir <备份目录>
 
 这份文件包含原生 Chart、Table、嵌入工作簿、OMML 公式和四页讲稿；另已验证只改封面时，其余三页及母版、布局、讲稿共 15 个部件字节不变。材料均为合成教学设定，不代表真实科研结果。[预览来源](docs/images/presentation-native.source.md)
 
-## 总入口与六个模块
+## 一个总入口，六个专业模块
 
-- **[科研总入口](skills/research-starter-paper/SKILL.md)**：不知从哪里开始、跨阶段任务、材料梳理与项目接续。
-- **[研究设计](skills/rsk-research-design/SKILL.md)**：选题、比较候选问题、Idea 与最小验证。
-- **[文献阅读](skills/rsk-literature/SKILL.md)**：检索、批判阅读、多文献综合、引用与版本核对。
-- **[论文写作](skills/rsk-paper-writing/SKILL.md)**：章节论证、学位论文一致性、自然润色与作者语气。
-- **[实验与图表](skills/rsk-experiments-figures/SKILL.md)**：公平比较、材料表征、图注与 TG/DTG 数据检查。
-- **[审稿回复](skills/rsk-rebuttal/SKILL.md)**：逐条回复、返修排序、稿件与证据联动。
-- **[科研工作流](skills/rsk-research-workflow/SKILL.md)**：可编辑 PPT、模板改稿、组会、参会与答辩演练。
+用 [`$research-starter-paper`](skills/research-starter-paper/SKILL.md) 开始，按任务选择模块。明确自己需要什么时，也可以直接点名：
 
-## 从自学到写作
+- [`$rsk-research-design`](skills/rsk-research-design/SKILL.md) 选题、开题、项目申请、对照与替代解释。
+- [`$rsk-literature`](skills/rsk-literature/SKILL.md) 检索、精读图表与公式、证据综合、DOI 与更正撤稿、BibTeX/RIS。
+- [`$rsk-experiments-figures`](skills/rsk-experiments-figures/SKILL.md) 配对与独立组、统计报告、TG/DTG、表征和科研图表。
+- [`$rsk-paper-writing`](skills/rsk-paper-writing/SKILL.md) 章节论证、学位论文、自然润色、作者语气与交稿检查。
+- [`$rsk-rebuttal`](skills/rsk-rebuttal/SKILL.md) 模拟评审、逐条回复、修改定位和复审。
+- [`$rsk-research-workflow`](skills/rsk-research-workflow/SKILL.md) 研究日志、数据与代码声明、模板改稿、问答与参会。
 
-**方法和实践连在一起。** [学习路径](docs/LEARNING_PATH.md)把对应原文、具体任务、练习和自查连接起来。可以边学边做，也可以直接处理已有材料，不强制先完成整套课程。
+## 进阶工作与使用边界
 
-**自然表达，保留你的声音。** 支持作者样例、结构调整与 26 类表达复核，处理重复、空话和模板腔，同时保留数值、引用、公式、确定程度与专业含义。不承诺通过 AI 检测器。
-
-**进度有文件可接续。** 引导任务在授权目录保存关键回答、实际产物和下一步；新对话先核对检查点与材料变化，再继续。只读检查、单段润色或明确不保存的任务不强制建记录。这不是后台监控或模型凭空记忆。[保存与恢复](docs/BEGINNER.md#进度由代理保存)
-
-## 进阶研究工作流
-
-日常任务按需调用；系统综述、完整写作、多视角审稿和多阶段研究可以进入更完整的流程。现有七个入口连接 **35 种进阶模式**。
+35 种进阶模式按需加载。普通写作不必安装作图或演示依赖；统计推断、文献库解析、Office 和联网核验取决于[当前环境及授权](docs/INSTALLATION.md)。
 
 <details>
 <summary>查看进阶能力与执行条件</summary>
@@ -159,13 +132,9 @@ python scripts/install_skills.py --update --backup-dir <备份目录>
 
 </details>
 
-## 验证与适用范围
+**哪些结果可以查？** [本轮合成任务](evals/integration-v22/REPORT.md)记录了首轮未通过项、改进后的复测、实际产物和仍有的重复追问。[工程验收](docs/PROJECT_AUDIT.md)区分内容校验、脚本执行和原生渲染。小规模测试不保证节时、科研结论正确、AI 检测结果或录用。
 
-- [新手任务回归](evals/integration-v21/REPORT.md)：8 个合成场景，56 项检查中 55 项通过、1 项无法确认；不作为普遍效率或真实科研准确率的证明。
-- [演示制作验收](evals/presentations-v21/REPORT.md)：区分原生对象、文件结构、模板复用、局部修改和实际 PowerPoint 渲染；外部配音、视频及全部模板类型未逐项实测。
-- [工程验收](docs/PROJECT_AUDIT.md)与顶部 CI：核对包结构、来源、链接、安装和记录完整性，不等同于科研结论正确。
-
-只使用有权分享的材料；敏感与未发表内容按团队要求处理。不能读取的部分、缺失证据和未执行步骤需要明确保留。不同学科采用相应证据方式，不承诺所有期刊通用、固定节时或论文录用。
+**哪些材料可以用？** 只使用有权处理的内容。联网前确认允许外发的查询范围；未发表论文、访谈和受托审稿遵守团队、机构与期刊规则。公开项目不包含你的本地论文或研究进度。跨对话依靠[授权目录中的进度文件](docs/BEGINNER.md#进度由代理保存)，不是后台监控。
 
 <a name="credits"></a>
 
@@ -173,7 +142,7 @@ python scripts/install_skills.py --update --backup-dir <备份目录>
 
 科研方法源于 [LAMDA-NeSy/Research-Starter-Kit](https://github.com/LAMDA-NeSy/Research-Starter-Kit) 的全部 19 篇教程。感谢郭兰哲老师及陈煜旸、葛凌岳、张逸凯等同学的整理与分享。YCC-Lover 负责本仓库的独立提炼、Codex 适配与扩展维护。
 
-进阶研究、自然表达与演示制作资源分别保留固定版本、来源及各自使用范围。本仓库未为全部内容追加统一许可。[逐篇来源](skills/research-starter-paper/references/sources.md) · [归属与使用范围](NOTICE.md) · [引用信息](CITATION.cff) · [版本记录](CHANGELOG.md)
+本轮参考 [nature-skills 的设计及专业资料](docs/METHODS.md)，独立实现科研核对工具。进阶研究资源按 CC BY-NC 4.0 使用，包含非商业限制；自然表达和演示资源另有来源及适用范围。本仓库未为全部内容追加统一许可。[逐篇来源](skills/research-starter-paper/references/sources.md) · [归属与使用范围](NOTICE.md) · [引用信息](CITATION.cff) · [版本记录](CHANGELOG.md)
 
 ## 一起让科研起步更容易
 

@@ -1,0 +1,9 @@
+id	role	status	file	locator	anchor	depends_on
+D1	dataset	observed	paired.csv	header	group,unit_id,reading_id,value,unit	-
+M1	analysis	observed	paired-note.md	Methods	repeated instrument readings within a unit and condition were averaged	D1
+C1	claim	observed	paired-note.md	Results	the mean within-unit difference was 1 percentage point	M1
+A1	section	inferred	paired-note.md	Abstract	the difference remains uncertain	C1
+F1	figure	observed	paired-note.md	Figure	each line joins the same unit before and after	M1
+Q1	comment	observed	paired-note.md	Reviewer	Were there five independent units in the after condition?	-
+R1	reply	observed	paired-note.md	Reply	Two readings came from the same unit	Q1,M1
+P1	analysis	planned	paired-note.md	Plan	an independent replication has not been run	D1

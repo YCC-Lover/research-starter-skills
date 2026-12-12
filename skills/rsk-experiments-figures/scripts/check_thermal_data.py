@@ -3,12 +3,15 @@
 import argparse
 import csv
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
 
 
 def number(value, location):
+    if isinstance(value, bool):
+        raise ValueError('Boolean is not a measurement at ' + location)
     try:
         result = float(value)
     except (TypeError, ValueError) as error:
@@ -23,8 +26,8 @@ def check_data(path, metadata=None, derive=False):
     if path.suffix.lower() != '.csv':
         raise ValueError('Use a readable CSV export; this tool does not parse Origin/XLSX files.')
     raw = path.read_bytes()
-    with path.open(encoding='utf-8-sig', newline='') as handle:
-        reader = csv.DictReader(handle)
+    with io.StringIO(raw.decode('utf-8-sig'), newline='') as handle:
+        reader = csv.DictReader(handle, strict=True)
         names = reader.fieldnames or []
         if not names or len(names) != len(set(names)) or any(not name for name in names):
             raise ValueError('Missing, empty or duplicate CSV column names.')
@@ -33,7 +36,7 @@ def check_data(path, metadata=None, derive=False):
         raise ValueError('At least two rows are needed.')
     if any(None in row or any(value is None for value in row.values()) for row in records):
         raise ValueError('CSV row length differs from the header.')
-    config = metadata or {}
+    config = {} if metadata is None else metadata
     if not isinstance(config, dict):
         raise ValueError('Metadata must be an object.')
     temperature_name = config.get('temperature_column', 'temperature_C')
@@ -92,6 +95,8 @@ def check_data(path, metadata=None, derive=False):
                  if any(value < 0 or value > 100 for value in values) else []}
         if derive:
             derivative = -np.gradient(values, temperature, edge_order=1)
+            if not np.isfinite(derivative).all():
+                raise ValueError('Non-finite derivative; inspect sampling intervals for ' + name)
             entry['derivative'] = {'definition': '-d(mass%)/dT', 'unit': '%/C',
                                    'method': 'numpy.gradient(edge_order=1)',
                                    'numpy_version': np.__version__, 'smoothing': None,
@@ -102,7 +107,7 @@ def check_data(path, metadata=None, derive=False):
         values = [entry['conditions'][field] for entry in output]
         if any(value in (None, '') for value in values):
             unknown.append(field)
-        elif any(value != values[0] for value in values[1:]):
+        if len({value for value in values if value not in (None, '')}) > 1:
             mismatches.append(field)
     return {'input_name': path.name, 'input_sha256': hashlib.sha256(raw).hexdigest(),
             'data_kind': config.get('data_kind', 'not-verified'),
@@ -121,14 +126,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('csv', type=Path)
     parser.add_argument('--metadata', type=Path)
-    parser.add_argument('--derive', action='store_true', help='Explicitly calculate -d(mass%)/dT; requires NumPy.')
+    parser.add_argument('--derive', action='store_true', help='Explicitly calculate -d(mass%%)/dT; requires NumPy.')
     args = parser.parse_args()
     try:
-        metadata = json.loads(args.metadata.read_text(encoding='utf-8')) if args.metadata else None
+        raw = args.metadata.read_bytes() if args.metadata else None
+        metadata = json.loads(raw.decode('utf-8-sig')) if raw is not None else None
+        if args.metadata and not isinstance(metadata, dict):
+            raise ValueError('Metadata must be an object.')
         result = check_data(args.csv, metadata, args.derive)
         if args.metadata:
-            result['metadata_sha256'] = hashlib.sha256(args.metadata.read_bytes()).hexdigest()
-    except (ValueError, OSError, TypeError) as error:
+            result['metadata_sha256'] = hashlib.sha256(raw).hexdigest()
+    except (ValueError, OSError, TypeError, csv.Error) as error:
         parser.exit(1, 'Thermal check failed: ' + str(error) + '\n')
     print(json.dumps(result, ensure_ascii=False, allow_nan=False))
 

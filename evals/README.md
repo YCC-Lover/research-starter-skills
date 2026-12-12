@@ -8,7 +8,10 @@
 
 | 轮次 | 关注什么 | 输入与记录 |
 | --- | --- | --- |
-| v1.5.0 新手与表达 | 材料不清时如何开始、真实自动保存、全新上下文恢复、编辑保护与语气 | [当前报告](guided/REPORT.md)、[固定协议](guided/PROTOCOL.md) |
+| v2.2.0 当前 | 八例合成回归、首轮失败、三例依赖复测、文件留存及实际用户操作 | [当前报告](integration-v22/REPORT.md)、[可复做的脚本练习](../examples/worked/checks.md) |
+| v2.1.0 历史 | 科研汇报、可编辑对象、原有演练回归 | [汇报验收](presentations-v21/REPORT.md)、[八例回归](integration-v21/REPORT.md) |
+| v2.0.0 历史 | 进阶研究工作流与新手任务 | [当期报告](integration-v2/REPORT.md) |
+| v1.5.0 新手与表达 | 材料不清时如何开始、真实自动保存、全新上下文恢复、编辑保护与语气 | [当期报告](guided/REPORT.md)、[固定协议](guided/PROTOCOL.md) |
 | v1.4.0 历史验收 | 原复杂任务与方法记录，不代表当前来源验证 | [历史报告](utility/REPORT.md)、[原始答复](utility/OUTPUTS.md) |
 | v1.3.1 基础验证 | 数值、材料状态、修改范围与演练首问 | [八题报告](runs/2026-10-20/REPORT.md)、[十六份答复](runs/2026-10-20/OUTPUTS.md) |
 | v1.2.0 初轮验证 | 新手学习、阅读边界、跨对话接续及资料指令处理 | [报告](REPORT.md)、[逐项记录](results.json)、[初轮与重测](history/2026-10-09-round1.json) |
