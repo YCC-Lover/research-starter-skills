@@ -12,11 +12,12 @@ EX = ROOT / 'examples/worked'
 
 
 def execute(module, name, status, *args):
-    cmd = [sys.executable, '-B', str(ROOT / 'skills' / module / 'scripts' / (name + '.py')), *args]
+    # A parent's -S is not inherited. Exercise the same dependency-free path on every machine.
+    cmd = [sys.executable, '-B', '-S', str(ROOT / 'skills' / module / 'scripts' / (name + '.py')), *args]
     proc = subprocess.run(cmd, cwd=EX, env={**os.environ, 'PYTHONUTF8': '1'},
                           text=True, capture_output=True, encoding='utf-8', timeout=60)
     if proc.returncode != status:
-        raise ValueError(f'{name}: expected exit {status}, got {proc.returncode}. {proc.stderr[:300]}')
+        raise ValueError(f'{name}: expected exit {status}, got {proc.returncode}. {proc.stderr[-500:]}')
     return json.loads(proc.stdout)
 
 

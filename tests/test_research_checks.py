@@ -304,6 +304,23 @@ class MetadataTests(LocalCase):
             DOIS.batch(self.path, self.digest, get=self.fetch)
         self.assertFalse(self.calls)
 
+    def test_preview_ignores_resolver_tracking_and_note_boundaries(self):
+        text = ('# public list\rhttps://dx.doi.org/10.1234%2FStudy?private=true#fragment '
+                'note\u202810.1234/hidden\r\ndoi:10.1234/STUDY.\n'
+                'https://doi.org/10.1234/secret%20note\nhttps://notdoi.org/10.1234/no\n'
+                '10.1234/data\f10.1234/note\nhttps://doi.org/10.1234/%ff')
+        self.assertEqual(DOIS.preview_ids(text), (['10.1234/study', '10.1234/data'], [4, 5, 7]))
+
+    def test_preview_cli_in_isolated_standard_library(self):
+        command = [sys.executable, '-B', '-I', '-S', DOIS.__file__, 'doi', str(self.path)]
+        result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        preview = json.loads(result.stdout)
+        self.assertFalse(preview['network_requested'])
+        self.assertEqual(preview['distinct_dois'], ['10.1234/study'])
+        self.assertEqual(preview['input_sha256'], self.digest)
+        self.assertNotIn('secret-note', result.stdout)
+
     def test_note_and_correction(self):
         result = DOIS.batch(self.path, self.digest, self.fetch)
         self.assertEqual(len(self.calls), 2)

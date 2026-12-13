@@ -13,18 +13,57 @@ from urllib import error, parse, request
 
 
 ENGINE = Path(__file__).resolve().parents[2] / 'research-starter-paper/resources/research-engine/scripts'
-sys.path.insert(0, str(ENGINE))
-try:
-    from check_manuscript_retractions import parse_list
-    from retraction_status import normalize_doi, resolve_retraction_signal
-finally:
-    sys.path.pop(0)
 
 
 HOSTS = ('api.crossref.org', 'api.openalex.org')
 MAX_BYTES = 4_000_000
 LIMITS = ['Metadata only. No full text, author identity or claim support was checked.',
           'Records are not independent studies. Absence of an update is not clearance.']
+
+
+def normalize_doi(value):
+    if not isinstance(value, str):
+        return None
+    token = value.strip()
+    if re.match(r'https?://(?:dx\.)?doi\.org/', token, re.I):
+        try:
+            token = parse.unquote(parse.urlsplit(token).path[1:], errors='strict')
+        except ValueError:
+            return None
+    else:
+        token = re.sub(r'^doi:\s*', '', token, flags=re.I)
+    token = token.rstrip('.').lower()
+    if not re.fullmatch(r'10\.[0-9]{4,9}/[^\s\x00-\x1f\x7f<>"{}|\\^\x60\[\]]+', token):
+        return None
+    return token
+
+
+def preview_ids(text):
+    # Only CR and LF start another record. A Unicode separator inside a note is not a DOI boundary.
+    identifiers, invalid = {}, []
+    for number, line in enumerate(re.split(r'\r\n?|\n', text), 1):
+        fields = line.split(None, 1)
+        if not fields or fields[0].startswith('#'):
+            continue
+        doi = normalize_doi(fields[0])
+        if doi is None:
+            invalid.append(number)
+        else:
+            identifiers[doi] = None
+    return list(identifiers), invalid
+
+
+def load_resolver():
+    # The advanced resolver imports optional schema and YAML dependencies.
+    sys.path.insert(0, str(ENGINE))
+    try:
+        from retraction_status import resolve_retraction_signal
+    except ImportError as exc:
+        raise ValueError('Online DOI checks require the research engine and requirements-research.txt. '
+                         'No request sent. Omit the approval flag for an offline preview.') from exc
+    finally:
+        sys.path.pop(0)
+    return resolve_retraction_signal
 
 
 class NoRedirect(request.HTTPRedirectHandler):
@@ -99,21 +138,21 @@ def search(query, limit=5, online=False, get=fetch):
 
 def batch(path, approved_sha256=None, get=fetch, pause=time.sleep):
     raw = Path(path).read_bytes()
-    entries, invalid = parse_list(raw.decode('utf-8-sig'))
+    identifiers, invalid = preview_ids(raw.decode('utf-8-sig'))
     digest = hashlib.sha256(raw).hexdigest()
-    result = {'input_sha256': digest, 'distinct_dois': [e['doi'] for e in entries],
+    result = {'input_sha256': digest, 'distinct_dois': identifiers,
               'invalid_lines': invalid, 'sources': HOSTS, 'limits': LIMITS,
               'state': 'preview', 'network_requested': False, 'items': []}
     if approved_sha256 is None:
         return result
-    if approved_sha256 != digest or invalid or not 1 <= len(entries) <= 25:
+    if approved_sha256 != digest or invalid or not 1 <= len(identifiers) <= 25:
         raise ValueError('Recheck the exact file and authorize its SHA-256; 1-25 valid distinct DOIs required.')
+    resolve_retraction_signal = load_resolver()
     result.update(state='checked', network_requested=True)
     stopped = set()
-    for i, entry in enumerate(entries):
+    for i, doi in enumerate(identifiers):
         if i:
             pause(1)
-        doi = entry['doi']
         quoted = parse.quote(doi, safe='')
         lookups = ((HOSTS[0], '/works/' + quoted, {}),
                    (HOSTS[1], '/works/doi:' + quoted,
