@@ -8,16 +8,18 @@
 
 **[下载安装](#quick-start) · [试一个例子](examples/worked/checks.md) · [查看实物](#deliverables) · [使用指南](docs/README.md) · [来源](#credits) · [English](README_EN.md)**
 
+**科研地图**　[简体中文](docs/atlas/zh.md) · [English](docs/atlas/en.md) · [日本語](docs/atlas/ja.md) · [한국어](docs/atlas/ko.md) · [Español](docs/atlas/es.md) · [Français](docs/atlas/fr.md)
+
+[![科研地图：一本立体书串起研究设计、文献阅读、实验与图表、论文写作、审稿回复和科研交流，点击查看中文提问示例](docs/images/atlas-zh.png)](docs/atlas/zh.md)
+
+[看图选任务](docs/atlas/zh.md) · [下载六语交互版（主分支源码）](https://github.com/YCC-Lover/research-starter-skills/archive/refs/heads/main.zip)，解压后打开 `docs/atlas/index.html`。可点场景、切换语言、复制提问，不用安装依赖。
+
 > **可以直接这样问**<br>
 > 使用 $research-starter-paper。导师让我研究研一新生怎么适应课题组。我没有正式访谈材料，下周就要组会，先帮我想一个能请教导师的问题。
 >
 > **本轮合成练习中的回答节选**<br>
 > 新生在组会上有疑问时，是怎么决定要不要当场提问的？<br>
 > [查看完整输入、答复与保存记录](evals/integration-v22/REPORT.md)
-
-![Research Starter Skills：科研总入口按任务协调六个模块，并保留证据边界](docs/images/workflow-product.png)
-
-概念图由本项目使用 GPT-image 生成，不是软件界面或研究数据。[生成说明](docs/images/workflow-product.prompt.md) · [更多展示场景](examples/SHOWCASE.md)
 
 ## 先解决手边的问题
 
@@ -101,6 +103,10 @@ python scripts/install_skills.py --check
 这份文件包含原生 Chart、Table、嵌入工作簿、OMML 公式和四页讲稿；另已验证只改封面时，其余三页及母版、布局、讲稿共 15 个部件字节不变。材料均为合成教学设定，不代表真实科研结果。[预览来源](docs/images/presentation-native.source.md)
 
 ## 一个总入口，六个专业模块
+
+![Research Starter Skills：科研总入口按任务协调六个模块，并保留证据边界](docs/images/workflow-product.png)
+
+这张原版详图展示模块间的关系。两幅概念图的插画由 GPT Image 生成，图表仅为示意。[新版设计与提示词](docs/images/research-atlas.prompt.md) · [原版说明](docs/images/workflow-product.prompt.md) · [更多展示场景](examples/SHOWCASE.md)
 
 用 [`$research-starter-paper`](skills/research-starter-paper/SKILL.md) 开始，按任务选择模块。明确自己需要什么时，也可以直接点名：
 

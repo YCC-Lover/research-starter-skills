@@ -1,6 +1,76 @@
 {
   "images": [
     {
+      "path": "docs/images/research-atlas.png",
+      "kind": "original-diagram",
+      "creator": "YCC-Lover with Codex GPT-image",
+      "description": "Original unlettered paper book illustration for the multilingual Research Starter Skills map.",
+      "source": "docs/images/research-atlas.prompt.md",
+      "width": 1961,
+      "height": 802,
+      "sha256": "6a7588bd3ace597c10af3bf92999494df4809461802b289f2e7ffb2237d5a984"
+    },
+    {
+      "path": "docs/images/atlas-zh.png",
+      "kind": "original-diagram",
+      "creator": "YCC-Lover with Codex; GPT-image artwork, HTML typesetting and Lucide icons",
+      "description": "Research map (zh-CN): one entry point, six scenes and four evidence states. Conceptual illustration, not experimental data.",
+      "source": "docs/images/research-atlas.prompt.md",
+      "width": 1960,
+      "height": 1460,
+      "sha256": "6e00bda9db1e3a744733a1df7be422eced1be781c0ea350f0549bdb347c674e8"
+    },
+    {
+      "path": "docs/images/atlas-en.png",
+      "kind": "original-diagram",
+      "creator": "YCC-Lover with Codex; GPT-image artwork, HTML typesetting and Lucide icons",
+      "description": "Research map (en): one entry point, six scenes and four evidence states. Conceptual illustration, not experimental data.",
+      "source": "docs/images/research-atlas.prompt.md",
+      "width": 1960,
+      "height": 1446,
+      "sha256": "c813c4f22ab0f85cb6a51a15532e699956fe39fb2d6e4f20abd2820d0d5d6dd1"
+    },
+    {
+      "path": "docs/images/atlas-ja.png",
+      "kind": "original-diagram",
+      "creator": "YCC-Lover with Codex; GPT-image artwork, HTML typesetting and Lucide icons",
+      "description": "Research map (ja): one entry point, six scenes and four evidence states. Conceptual illustration, not experimental data.",
+      "source": "docs/images/research-atlas.prompt.md",
+      "width": 1960,
+      "height": 1460,
+      "sha256": "b8184ccb432037f9e51ed1f41e39bd2803551e5f6f7dbd8e51c60ad9d5f1e37d"
+    },
+    {
+      "path": "docs/images/atlas-ko.png",
+      "kind": "original-diagram",
+      "creator": "YCC-Lover with Codex; GPT-image artwork, HTML typesetting and Lucide icons",
+      "description": "Research map (ko): one entry point, six scenes and four evidence states. Conceptual illustration, not experimental data.",
+      "source": "docs/images/research-atlas.prompt.md",
+      "width": 1960,
+      "height": 1460,
+      "sha256": "0ef0edc7b81f15a6b34d54713bcb0e534143d80c9ba117ad5dac94d8f26e83d6"
+    },
+    {
+      "path": "docs/images/atlas-es.png",
+      "kind": "original-diagram",
+      "creator": "YCC-Lover with Codex; GPT-image artwork, HTML typesetting and Lucide icons",
+      "description": "Research map (es): one entry point, six scenes and four evidence states. Conceptual illustration, not experimental data.",
+      "source": "docs/images/research-atlas.prompt.md",
+      "width": 1960,
+      "height": 1446,
+      "sha256": "a152fcd1ca498e525951d905b47ce6654ca22c217dc93d29bf83e3a9e241c1cd"
+    },
+    {
+      "path": "docs/images/atlas-fr.png",
+      "kind": "original-diagram",
+      "creator": "YCC-Lover with Codex; GPT-image artwork, HTML typesetting and Lucide icons",
+      "description": "Research map (fr): one entry point, six scenes and four evidence states. Conceptual illustration, not experimental data.",
+      "source": "docs/images/research-atlas.prompt.md",
+      "width": 1960,
+      "height": 1446,
+      "sha256": "8157a2fa46852fe6a89e3254b988cfebc94f992aff412e1915c7db55cfe34cfb"
+    },
+    {
       "path": "docs/images/paired-units.png",
       "kind": "synthetic-data-plot",
       "creator": "YCC-Lover with Codex; generated with compare_groups.py and Matplotlib",

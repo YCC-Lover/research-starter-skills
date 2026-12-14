@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Research Starter Skills</title>
+<style>
+* { box-sizing: border-box; }
+:root { --ink:#112f33; --muted:#415e61; --teal:#006963; --red:#b93420; --line:#cbdad7; }
+body { margin:0; color:var(--ink); background:white; font:16px/1.55 "Segoe UI",Arial,sans-serif; letter-spacing:0; }
+:lang(zh-CN) body { font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif; }
+:lang(ja) body { font-family:"Segoe UI","Yu Gothic",Meiryo,sans-serif; }
+:lang(ko) body { font-family:"Segoe UI","Malgun Gothic",sans-serif; word-break:keep-all; }
+a { color:var(--teal); text-underline-offset:4px; }
+button { background:none; color:inherit; border:0; padding:0; font:inherit; cursor:pointer; }
+button:focus-visible,a:focus-visible { outline:3px solid #a43421; outline-offset:3px; }
+svg { width:1.24em; height:1.24em; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+.wrap { max-width:1180px; margin:auto; padding:0 40px; }
+nav,footer,.folio,.brand,.locales,.actions,.copy,.source,.download,.prompt-head,.reset { display:flex; align-items:center; }
+nav { position:sticky; top:0; z-index:2; background:white; justify-content:space-between; min-height:62px; border-bottom:1px solid var(--line); gap:12px; }
+.brand, .download, .source { font-weight:600; gap:7px; text-decoration:none; }
+.brand { font-family:Georgia,serif; font-size:19px; color:var(--ink); }
+.brand svg,.folio svg { color:var(--red); }
+.locales { gap:5px; }
+.locales svg { color:var(--teal); margin-right:5px; }
+.locales a { display:grid; place-items:center; border-bottom:3px solid transparent; min-height:46px; font:600 14px/1.4 "Segoe UI","Microsoft YaHei","Malgun Gothic","Yu Gothic",sans-serif; padding:6px 10px 3px; color:var(--muted); text-decoration:none; }
+.locales [aria-current=true],.locales a:hover { border-color:var(--red); color:var(--red); }
+.folio { display:none; }
+header { text-align:center; padding:26px 0 10px; }
+h1 { margin:0; font:bold 56px/1.1 Georgia,"Times New Roman",serif; text-wrap:balance; }
+h1 em { font-weight:normal; color:var(--teal); }
+#tagline { font-size:20px; font-weight:500; margin:10px 0 0; color:var(--muted); line-height:1.45; text-wrap:balance; }
+.scene { position:relative; max-width:1010px; margin:2px auto 8px; }
+.scene img { display:block; width:100%; height:auto; }
+#zones { position:absolute; inset:0; display:grid; grid-template-columns:repeat(6,1fr); }
+#zones button { position:relative; touch-action:manipulation; }
+#zones button:focus-visible { outline-offset:-4px; }
+#zones button::after { content:""; position:absolute; bottom:6%; left:18%; width:64%; height:4px; background:var(--red); opacity:0; }
+#zones button:is(:hover,:focus-visible)::after {opacity:1;}
+#modules { display:grid; grid-template-columns:repeat(6,1fr); align-items:stretch; border-block:1px solid var(--line); }
+.module { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; position:relative; padding:14px 5px 16px; border-bottom:3px solid transparent; }
+.module:not(:first-child)::before { content:""; position:absolute; left:0; top:18%; height:64%; border-left:1px solid var(--line); }
+.module svg { width:26px; height:26px; color:var(--teal); margin-bottom:6px; }
+.module strong { font-size:17px; line-height:1.3; font-weight:700; }
+.module span { font-size:14px; line-height:1.4; color:var(--muted); margin-top:4px; text-wrap:balance; }
+.module.hover,.module:hover,.module[aria-pressed=true] { background:#f0f7f5; border-color:var(--teal); }
+.module[aria-pressed=true] svg,.module.hover svg,.module:hover svg { color:var(--red); }
+#detail { max-width:900px; margin:28px auto 34px; }
+.prompt-head { justify-content:space-between; flex-wrap:wrap; gap:12px; }
+h2 { margin:0; font-size:22px; line-height:1.4; text-wrap:balance; }
+#prompt { font-size:17px; line-height:1.75; margin:15px 0; border-left:3px solid #dc4d39; padding-left:18px; overflow-wrap:anywhere; }
+code { color:var(--teal); font:bold 0.93em/1.55 Consolas,monospace; }
+.copy { gap:7px; padding:8px 16px; color:white; background:var(--teal); font-weight:600; min-height:42px; font-size:15px; border-radius:5px; }
+.copy:hover { background:#054e49; }
+.actions { font-size:14px; flex-wrap:wrap; gap:12px 24px; color:var(--teal); }
+.source:hover,.reset:hover,.download:hover,.brand:hover { text-decoration:underline; }
+.reset { font-weight:600; gap:6px; }
+#help { font-size:15px; margin:0 0 15px; color:var(--muted); }
+#help:empty,#status:empty { display:none; }
+#status { font-size:14px; color:var(--teal); margin:0; }
+footer { border-top:1px solid var(--line); justify-content:space-between; gap:10px 24px; padding:18px 0 28px; color:var(--muted); font-size:14px; flex-wrap:wrap; }
+.download { min-height:40px; }
+.print-line { display:none; }
+@media (max-width:1050px) {
+ .wrap { padding:0 26px; }
+ .module strong { font-size:15px; }
+ .module span { font-size:13px; }
+}
+@media (max-width:920px) {
+ #modules { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .module:nth-child(4)::before { display:none; }
+ .module:nth-child(-n+3) { box-shadow:inset 0 -1px var(--line); }
+ h1 { font-size:46px; }
+}
+@media (max-width:800px) {
+ nav { flex-wrap:wrap; justify-content:center; gap:0; padding:8px 0 0; }
+ .brand { display:none; }
+ .locales { justify-content:space-between; flex:1; }
+ .locales a { padding-inline:6px; }
+}
+@media (max-width:640px) {
+ .wrap { padding:0 16px; }
+ header { padding:20px 0 10px; }
+ h1 { font-size:36px; }
+ #tagline { font-size:16px; }
+ .scene { margin:0 auto 12px; }
+ .locales { display:grid; grid-template-columns:repeat(3,1fr); gap:0; }
+ .locales a { min-height:40px; font-size:14px; border-bottom-width:2px; }
+ .locales svg {display:none;}
+ nav { padding-top:2px; }
+ .module { padding:12px 3px; }
+ .module svg { width:23px; height:23px; }
+ .module strong { font-size:14px; }
+ .module span { font-size:13px; }
+ #detail { margin:22px 0 24px; }
+ #prompt { padding-left:12px; font-size:16px; }
+ h2 { font-size:19px; }
+ .copy { padding:7px 10px; font-size:14px; }
+ .actions { justify-content:space-between; }
+ footer { align-items:flex-start; flex-direction:column-reverse; }
+}
+@media (max-width:460px) {
+ h1 {font-size:32px;}
+ html:is(:lang(es),:lang(fr),:lang(en)) .module strong { font-size:13px; }
+ .module span { font-size:12px; }
+}
+@media (max-width:380px) {
+ .wrap { padding:0 10px; }
+ h1 { font-size:28px; }
+ html:is(:lang(es),:lang(fr),:lang(en)) #modules { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ html:is(:lang(es),:lang(fr),:lang(en)) .module:nth-child(odd)::before {display:none;}
+ html:is(:lang(es),:lang(fr),:lang(en)) .module:nth-child(4)::before {display:block;}
+ html:is(:lang(es),:lang(fr),:lang(en)) .module:nth-child(4) {box-shadow:inset 0 -1px var(--line);}
+}
+@media (prefers-reduced-motion:no-preference) {
+ .module,#zones button::after { transition:background-color .16s,border-color .16s,opacity .16s; }
+}
+.poster .wrap {width:1120px; padding:0 40px; background:#fff; }
+.poster nav,.poster footer,.poster #detail,.poster #zones { display:none; }
+.poster .folio { display:flex; gap:10px; padding:21px 0 12px; border-bottom:1.5px solid var(--teal); font-weight:600; font-size:17px; color:var(--teal); }
+.folio span:last-child { margin-left:auto; font:italic 18px Georgia,serif; color:var(--ink); }
+.poster header {padding:22px 0 16px;}
+.poster h1 {font-size:64px;}
+.poster #tagline {font-size:23px; margin-top:9px; color:var(--ink);}
+.poster .scene {max-width:none; margin:0 auto 8px;}
+.poster #modules {border-top:0; border-bottom:1.5px solid var(--teal);}
+.poster .module {padding:4px 4px 22px; background:none; border:0;}
+.poster .module svg {color:var(--teal); width:31px; height:31px; margin-bottom:8px;}
+.poster .module strong {font-size:19px;}
+.poster .module span {font-size:15px;}
+:lang(zh-CN) .poster .module strong,:lang(ko) .poster .module strong,:lang(ja) .poster .module strong {font-size:23px;}
+:lang(zh-CN) .poster .module span,:lang(ko) .poster .module span,:lang(ja) .poster .module span {font-size:17px;}
+.poster .print-line {display:flex;align-items:center;justify-content:space-between; gap:15px; padding:16px 0 22px; color:var(--muted); font-size:16px;}
+.print-line code {font-size:18px;}
+#legend {display:flex; gap:25px; font-size:17px; font-weight:600;}
+#legend span {display:flex; align-items:center; gap:9px;}
+#legend span::before {content:""; width:11px; height:11px; background:var(--teal); transform:rotate(45deg);}
+#legend span:nth-child(2)::before {background:#2c608d;}
+#legend span:nth-child(3)::before {background:#c28619;}
+#legend span:nth-child(4)::before {background:white; border:2px solid var(--red); box-sizing:border-box;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+ <a class="brand" href="https://github.com/YCC-Lover/research-starter-skills"><svg aria-hidden="true" viewBox="0 0 24 24">
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>YCC-Lover</a>
+ <div class="locales" aria-label="Language"><svg aria-hidden="true" viewBox="0 0 24 24">
+  <path d="m5 8 6 6" />
+  <path d="m4 14 6-6 2-3" />
+  <path d="M2 5h12" />
+  <path d="M7 2h1" />
+  <path d="m22 22-5-10-5 10" />
+  <path d="M14 18h6" />
+</svg>
+  <a lang="zh-CN" href="#zh" data-lang="zh">简体中文</a>
+  <a lang="en" href="#en" data-lang="en">English</a>
+  <a lang="ja" href="#ja" data-lang="ja">日本語</a>
+  <a lang="ko" href="#ko" data-lang="ko">한국어</a>
+  <a lang="es" href="#es" data-lang="es">Español</a>
+  <a lang="fr" href="#fr" data-lang="fr">Français</a>
+ </div>
+</nav>
+<main>
+ <div class="folio"><svg aria-hidden="true" viewBox="0 0 24 24">
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg><span id="guide"></span><span>YCC-Lover · Codex</span></div>
+ <header>
+  <h1>Research Starter <em>Skills</em></h1>
+  <p id="tagline"></p>
+ </header>
+ <div class="scene">
+  <img id="book" src="../images/research-atlas.png" alt="" width="1961" height="802">
+  <div id="zones" aria-hidden="true"></div>
+ </div>
+ <div id="modules" role="group"></div>
+ <div class="print-line"><code>$research-starter-paper</code><span id="legend"></span></div>
+ <section id="detail" aria-labelledby="question">
+  <div class="prompt-head">
+   <h2 id="question" aria-live="polite"></h2>
+   <button class="copy" type="button"><svg aria-hidden="true" viewBox="0 0 24 24">
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg><span></span></button>
+  </div>
+  <p id="prompt" dir="auto"><code></code> <span></span></p>
+  <p id="help"></p>
+  <div class="actions">
+   <button type="button" class="reset"><svg aria-hidden="true" viewBox="0 0 24 24">
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg><span></span></button>
+   <a class="source" href="#"><span></span><svg aria-hidden="true" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
+   <p role="status" id="status"></p>
+  </div>
+ </section>
+</main>
+<footer>
+ <span id="note"></span>
+ <a class="download" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24">
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg><span></span></a>
+</footer>
+</div>
+<template id="symbols">
+<svg aria-hidden="true" viewBox="0 0 24 24">
+  <path d="m12.99 6.74 1.93 3.44" />
+  <path d="M19.136 12a10 10 0 0 1-14.271 0" />
+  <path d="m21 21-2.16-3.84" />
+  <path d="m3 21 8.02-14.26" />
+  <circle cx="12" cy="5" r="2" />
+</svg>
+<svg aria-hidden="true" viewBox="0 0 24 24">
+  <path d="M11 22H5.5a1 1 0 0 1 0-5h4.501" />
+  <path d="m21 22-1.879-1.878" />
+  <path d="M3 19.5v-15A2.5 2.5 0 0 1 5.5 2H18a1 1 0 0 1 1 1v8" />
+  <circle cx="17" cy="18" r="3" />
+</svg>
+<svg aria-hidden="true" viewBox="0 0 24 24">
+  <path d="M6 18h8" />
+  <path d="M3 22h18" />
+  <path d="M14 22a7 7 0 1 0 0-14h-1" />
+  <path d="M9 14h2" />
+  <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" />
+  <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" />
+</svg>
+<svg aria-hidden="true" viewBox="0 0 24 24">
+  <path d="M13 21h8" />
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+</svg>
+<svg aria-hidden="true" viewBox="0 0 24 24">
+  <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+  <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" />
+</svg>
+<svg aria-hidden="true" viewBox="0 0 24 24">
+  <path d="M2 3h20" />
+  <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" />
+  <path d="m7 21 5-5 5 5" />
+</svg>
+</template>
+<!-- Icons only: Lucide Static 1.91.0. https://lucide.dev/license
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+===
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<script>
+const embeddedPosters = null;
+const skills = ["research-starter-paper","rsk-research-design","rsk-literature","rsk-experiments-figures","rsk-paper-writing","rsk-rebuttal","rsk-research-workflow"];
+const editions = {
+  "zh": {
+    "lang": "zh-CN",
+    "name": "简体中文",
+    "title": "从一个问题开始，让每个结论有据可查。",
+    "router": "科研总入口",
+    "guide": "科研地图",
+    "source": "技能原文（中文）",
+    "copy": "复制指令",
+    "done": "已复制",
+    "select": "已选中文本，可手动复制",
+    "download": "下载中文版概念图",
+    "view": "查看中文原图",
+    "start": "不确定从哪一步开始？",
+    "intro": "你可以从任何一个场景开始。说说手上有什么、这次想交付什么，总入口会按需选择模块。",
+    "example": "我只有导师给的研究方向，下周要开组会。请帮我把它缩成一个能讨论的问题，列出已知信息和一个可行的验证办法。",
+    "alt": "一本立体书展开为六个科研场景。红色书签连接圆规、图书馆、显微镜、手稿、审稿对话与讲台。",
+    "note": "红色书签串起六个研究场景，可从任一处开始。图表仅为示意。",
+    "entries": [
+      [
+        "研究设计",
+        "把方向变成问题",
+        "导师给了一个大方向。请根据我现有的时间和材料，提出一个能验证的问题，并说明什么结果会让我改变判断。"
+      ],
+      [
+        "文献阅读",
+        "从结论追到原文",
+        "比较这两篇论文。哪些结论相互印证，分歧来自哪里？请标出原文位置，找不到的依据单独列出。"
+      ],
+      [
+        "实验与图表",
+        "分清样本与读数",
+        "这是处理前后的测量表。先区分独立样本和技术复测，再按编号配对作图，说明哪些结论还不能下。"
+      ],
+      [
+        "论文写作",
+        "用自己的话写清楚",
+        "请把这段讨论改得更自然，保留我的语气、数字、引文和不确定性。把证据不足的说法标出来。"
+      ],
+      [
+        "审稿回复",
+        "逐条核对修改",
+        "对照审稿意见、旧稿和新稿，逐条指出改了哪里。单独列出漏答项，不把计划写成已经完成的修改。"
+      ],
+      [
+        "科研交流",
+        "组会、参会与答辩",
+        "把这份笔记整理成五分钟的组会汇报，区分观察与推断。最后模拟答辩，一次只问一个问题。"
+      ]
+    ],
+    "states": [
+      "观察",
+      "推断",
+      "计划",
+      "待补"
+    ]
+  },
+  "en": {
+    "lang": "en",
+    "name": "English",
+    "title": "Start with a question. Trace each claim to its source.",
+    "router": "Start here",
+    "guide": "Research map",
+    "source": "Skill guide in Chinese",
+    "copy": "Copy prompt",
+    "done": "Copied",
+    "select": "Text selected for manual copying",
+    "download": "Download English poster",
+    "view": "Open English poster",
+    "start": "Not sure where to begin?",
+    "intro": "Start with any scene. Tell the main skill what you have and what you need. It selects only the modules that fit.",
+    "example": "I have a broad topic from my supervisor and a lab meeting next week. Help me frame one question, list what we know and suggest one feasible way to test it.",
+    "alt": "An open pop-up book links a compass, library, microscope, manuscript, review discussion and lecture hall with a red ribbon.",
+    "note": "The ribbon links six research scenes. Start anywhere. Charts are illustrative.",
+    "entries": [
+      [
+        "Study design",
+        "Frame a question",
+        "My supervisor suggested a broad topic. Given my time and materials, propose a testable question and a finding that would change my mind."
+      ],
+      [
+        "Literature",
+        "Check the sources",
+        "Compare these two papers. Where do their findings agree or diverge, and why? Point to the relevant passages and flag anything you cannot verify."
+      ],
+      [
+        "Data & figures",
+        "Count the samples",
+        "Here are measurements from before and after treatment. Distinguish independent units from repeated readings, plot the pairs by ID and explain what the data cannot establish."
+      ],
+      [
+        "Writing",
+        "Keep your voice",
+        "Make this discussion sound natural in my voice. Preserve the numbers, citations and uncertainty. Flag any claims that need more evidence."
+      ],
+      [
+        "Peer review",
+        "Track revisions",
+        "Compare each reviewer comment with both drafts. Locate the edits and flag unanswered points. Keep planned work separate from changes already made."
+      ],
+      [
+        "Presentations",
+        "Talks and Q&A",
+        "Turn these notes into a five-minute lab talk. Separate observations from interpretations, then rehearse the Q&A with me one question at a time."
+      ]
+    ],
+    "states": [
+      "Observed",
+      "Inferred",
+      "Planned",
+      "Missing"
+    ]
+  },
+  "ja": {
+    "lang": "ja",
+    "name": "日本語",
+    "title": "ひとつの問いから、根拠をたどれる研究へ。",
+    "router": "総合窓口",
+    "guide": "研究マップ",
+    "source": "スキルの原文（中国語）",
+    "copy": "依頼文をコピー",
+    "done": "コピーしました",
+    "select": "選択したテキストをコピーしてください",
+    "download": "日本語版の図を保存",
+    "view": "日本語版の図を開く",
+    "start": "どこから始めればいい？",
+    "intro": "どの場面からでも始められます。手元の資料と今回の目標を伝えると、必要なスキルだけが選ばれます。",
+    "example": "指導教員から大まかなテーマをもらいました。来週のゼミに向けて、議論できる問いを一つに絞り、分かっていることと実行可能な検証方法を整理してください。",
+    "alt": "飛び出す絵本の中で、コンパス、図書館、顕微鏡、原稿、査読の対話、講演会場を赤いしおりがつなぐ。",
+    "note": "赤いしおりでつながる六つの場面。どこからでも始められます。図表は説明用です。",
+    "entries": [
+      [
+        "研究設計",
+        "問いを絞る",
+        "指導教員からもらったテーマを、今ある時間と資料で検証できる問いに絞ってください。どんな結果が出たら考えを改めるべきかも示してください。"
+      ],
+      [
+        "文献調査",
+        "原典に当たる",
+        "この二つの論文を比較し、結果の一致点と相違点、その理由を整理してください。該当箇所を示し、確認できない点は分けてください。"
+      ],
+      [
+        "実験と図表",
+        "標本数を確かめる",
+        "処理前後の測定表です。独立した試料と同一試料の反復測定を区別してから、ID ごとに対応させて図にし、断定できないことを説明してください。"
+      ],
+      [
+        "論文執筆",
+        "自分の言葉で書く",
+        "私の文体を残して考察を自然な表現にしてください。数値、引用、不確かさの表現を守り、根拠の弱い主張を指摘してください。"
+      ],
+      [
+        "査読対応",
+        "修正箇所を追う",
+        "査読コメントごとに旧稿と改訂稿を照合し、修正箇所と未回答の点を示してください。今後の予定は対応済みの内容と分けてください。"
+      ],
+      [
+        "研究発表",
+        "発表と質疑応答",
+        "このメモをゼミでの5分間の発表にまとめ、観察結果と解釈を分けてください。その後、質疑応答の練習として一問ずつ質問してください。"
+      ]
+    ],
+    "states": [
+      "観察",
+      "推論",
+      "計画",
+      "要確認"
+    ]
+  },
+  "ko": {
+    "lang": "ko",
+    "name": "한국어",
+    "title": "질문 하나에서 시작해 결론의 근거를 따라가세요.",
+    "router": "통합 도우미",
+    "guide": "연구 지도",
+    "source": "스킬 원문(중국어)",
+    "copy": "요청문 복사",
+    "done": "복사됨",
+    "select": "선택한 문장을 복사하세요",
+    "download": "한국어 포스터 다운로드",
+    "view": "한국어 포스터 보기",
+    "start": "어디서 시작할지 막막한가요?",
+    "intro": "어느 장면에서 시작해도 좋습니다. 가진 자료와 원하는 결과물을 알려 주면 필요한 모듈만 선택합니다.",
+    "example": "지도교수님께 큰 주제만 받은 상태이고 다음 주에 연구실 회의가 있어요. 논의할 질문 하나로 좁히고, 이미 아는 사실과 실행할 수 있는 검증 방법을 정리해 주세요.",
+    "alt": "펼쳐진 팝업북에서 빨간 책갈피가 컴퍼스와 도서관, 현미경, 원고, 심사 토론, 강연장을 잇습니다.",
+    "note": "빨간 책갈피는 여섯 장면을 잇습니다. 어디서든 시작할 수 있습니다. 그래프는 예시입니다.",
+    "entries": [
+      [
+        "연구 설계",
+        "질문 구체화",
+        "지도교수님께 받은 주제와 현재 가진 자료, 시간을 고려해 검증할 수 있는 질문 하나를 제안하고 어떤 결과가 나오면 판단을 바꿔야 할지 알려 주세요."
+      ],
+      [
+        "문헌 검토",
+        "원문 근거 확인",
+        "두 논문의 결과가 일치하는 부분과 다른 부분을 비교하고 이유를 짚어 주세요. 원문 위치를 밝히고 확인하지 못한 내용은 따로 표시해 주세요."
+      ],
+      [
+        "실험과 도표",
+        "표본 수 확인",
+        "처리 전후 측정표에서 독립 표본과 반복 측정값을 구분한 뒤 ID별로 짝을 지어 그림을 그려 주세요. 이 자료로 단정할 수 없는 점도 짚어 주세요."
+      ],
+      [
+        "논문 작성",
+        "나만의 문체 유지",
+        "제 문체를 살려 이 고찰 문단을 자연스럽게 다듬어 주세요. 수치, 인용, 불확실성 표현은 유지하고 근거가 약한 주장을 표시해 주세요."
+      ],
+      [
+        "심사 대응",
+        "수정 사항 대조",
+        "심사 의견별로 이전 원고와 수정본을 대조해 수정 위치와 답변이 빠진 항목을 알려 주세요. 향후 계획과 완료한 작업을 구분해 주세요."
+      ],
+      [
+        "연구 발표",
+        "발표와 질의응답",
+        "이 메모를 5분짜리 연구실 발표로 정리해 주세요. 관찰 결과와 해석을 구분하고 발표 후에는 한 번에 한 질문씩 질의응답을 연습해 주세요."
+      ]
+    ],
+    "states": [
+      "관찰",
+      "추론",
+      "계획",
+      "미확인"
+    ]
+  },
+  "es": {
+    "lang": "es",
+    "name": "Español",
+    "title": "Una pregunta para empezar. Evidencia para cada conclusión.",
+    "router": "Punto de partida",
+    "guide": "Mapa de investigación",
+    "source": "Guía del módulo en chino",
+    "copy": "Copiar solicitud",
+    "done": "Copiado",
+    "select": "Texto seleccionado para copiar",
+    "download": "Descargar póster en español",
+    "view": "Ver póster en español",
+    "start": "¿Por dónde empezar?",
+    "intro": "Elige cualquier escena. Cuéntale al asistente qué materiales tienes y qué necesitas entregar. Solo usará los módulos pertinentes.",
+    "example": "Mi tutor me ha dado un tema amplio y la semana que viene tengo una reunión de grupo. Ayúdame a formular una pregunta, resumir lo que sabemos y proponer una forma viable de comprobarlo.",
+    "alt": "Un libro desplegable une con una cinta roja un compás, una biblioteca, un microscopio, un manuscrito, un debate y una sala de conferencias.",
+    "note": "La cinta une seis escenas. Empieza por cualquiera de ellas. Las gráficas son ilustrativas.",
+    "entries": [
+      [
+        "Diseño",
+        "Define la pregunta",
+        "Mi tutor me ha dado un tema amplio. Con el tiempo y los recursos de que dispongo, propón una pregunta que pueda investigar y un resultado que me haría cambiar de opinión."
+      ],
+      [
+        "Bibliografía",
+        "Verifica las fuentes",
+        "Compara estos dos artículos. ¿En qué coinciden sus resultados y en qué difieren? Explica por qué, señala los pasajes relevantes e indica lo que no puedas verificar."
+      ],
+      [
+        "Datos y figuras",
+        "Revisa la muestra",
+        "Distingue las unidades independientes de las mediciones repetidas en esta tabla. Empareja los datos por identificador antes y después del tratamiento, represéntalos e indica qué no podemos concluir."
+      ],
+      [
+        "Redacción",
+        "Conserva tu voz",
+        "Dale naturalidad a esta discusión sin cambiar mi estilo, los datos, las citas ni el grado de incertidumbre. Señala qué afirmaciones necesitan más respaldo."
+      ],
+      [
+        "Revisión",
+        "Coteja los cambios",
+        "Compara cada comentario de los revisores con las dos versiones del artículo. Localiza los cambios y las preguntas pendientes. Distingue lo previsto de lo ya hecho."
+      ],
+      [
+        "Presentaciones",
+        "Expón y responde",
+        "Convierte estas notas en una presentación de cinco minutos para el grupo. Separa observaciones de interpretaciones y ensaya conmigo la ronda de preguntas, una por una."
+      ]
+    ],
+    "states": [
+      "Observado",
+      "Inferido",
+      "Previsto",
+      "Por verificar"
+    ]
+  },
+  "fr": {
+    "lang": "fr",
+    "name": "Français",
+    "title": "Une question pour commencer. Des preuves pour chaque conclusion.",
+    "router": "Point de départ",
+    "guide": "Carte de la recherche",
+    "source": "Guide du module en chinois",
+    "copy": "Copier la demande",
+    "done": "Copié",
+    "select": "Texte sélectionné, prêt à copier",
+    "download": "Télécharger l’affiche en français",
+    "view": "Voir l’affiche en français",
+    "start": "Par où commencer ?",
+    "intro": "Choisissez une scène. Précisez les documents dont vous disposez et le résultat attendu. Seuls les modules utiles seront sollicités.",
+    "example": "Mon encadrant m’a donné un thème général. Pour la réunion de la semaine prochaine, aide-moi à formuler une question, à préciser ce que nous savons et à proposer un moyen de le vérifier.",
+    "alt": "Un ruban rouge relie un compas, une bibliothèque, un microscope, un manuscrit, une discussion et un amphithéâtre dans un livre animé.",
+    "note": "Le ruban relie six scènes. Commencez où vous voulez. Les graphiques sont illustratifs.",
+    "entries": [
+      [
+        "Conception",
+        "Préciser la question",
+        "Mon encadrant m’a proposé un thème général. Compte tenu du temps et des ressources disponibles, formule une question vérifiable et donne un résultat qui me ferait changer d’avis."
+      ],
+      [
+        "Bibliographie",
+        "Vérifier les sources",
+        "Compare ces deux articles. Où leurs résultats concordent-ils et où divergent-ils ? Explique pourquoi, cite les passages pertinents et indique les points qui restent à vérifier."
+      ],
+      [
+        "Données",
+        "Vérifier l’effectif",
+        "Distingue les unités indépendantes des mesures répétées dans ce tableau. Relie les valeurs avant et après traitement par identifiant, trace le graphique et indique ce qu’il ne permet pas de conclure."
+      ],
+      [
+        "Rédaction",
+        "Garder son style",
+        "Rends cette discussion plus naturelle en gardant mon style, les chiffres, les références et les nuances d’incertitude. Relève les affirmations insuffisamment étayées."
+      ],
+      [
+        "Évaluation",
+        "Suivre les révisions",
+        "Pour chaque remarque des évaluateurs, compare les deux versions du manuscrit. Localise les corrections et signale les points sans réponse. Distingue les travaux prévus des modifications effectuées."
+      ],
+      [
+        "Présentations",
+        "Exposé et questions",
+        "Prépare un exposé de cinq minutes à partir de mes notes. Distingue les observations de leur interprétation, puis entraîne-moi à répondre aux questions, une à la fois."
+      ]
+    ],
+    "states": [
+      "Observé",
+      "Déduit",
+      "Prévu",
+      "À vérifier"
+    ]
+  }
+};
+const get = selector => document.querySelector(selector);
+const links = [...document.querySelectorAll('[data-lang]')];
+const tabs = [];
+const zones = [];
+let language, selected, timer;
+
+for (const [i, svg] of [...get('#symbols').content.children].entries()) {
+  const tab = document.createElement('button');
+  tab.type = 'button';
+  tab.className = 'module';
+  tab.append(svg, document.createElement('strong'), document.createElement('span'));
+  const zone = document.createElement('button');
+  zone.type = 'button';
+  zone.tabIndex = -1;
+  zone.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') tab.classList.add('hover');
+  });
+  zone.addEventListener('pointerleave', () => tab.classList.remove('hover'));
+  for (const button of [zone, tab]) {
+    button.addEventListener('click', () => choose(i + 1));
+  }
+  tabs.push(tab);
+  zones.push(zone);
+  get('#modules').append(tab);
+  get('#zones').append(zone);
+}
+
+function draw() {
+  const parts = location.hash.slice(1).split('/');
+  language = Object.hasOwn(editions, parts[0]) ? parts[0] : 'zh';
+  selected = /^[1-6]$/.test(parts[1]) ? Number(parts[1]) : 0;
+  const t = editions[language];
+  const row = t.entries[selected - 1];
+  clearTimeout(timer);
+  document.documentElement.lang = t.lang;
+  document.title = t.guide + ' | Research Starter Skills';
+  for (const a of links) {
+    a.setAttribute('aria-current', String(a.dataset.lang === language));
+    a.href = '#' + a.dataset.lang + (selected ? '/' + selected : '');
+  }
+  get('#guide').textContent = t.guide;
+  get('#tagline').textContent = t.title;
+  get('#book').alt = t.alt;
+  get('#modules').setAttribute('aria-label',t.guide);
+  t.entries.forEach(([name,summary], i) => {
+    const tab = tabs[i];
+    tab.querySelector('strong').textContent = name;
+    tab.querySelector('span').textContent = summary;
+    tab.setAttribute('aria-pressed', String(i + 1 === selected));
+    zones[i].title = name + ' · ' + summary;
+  });
+  get('#question').textContent = row ? row[0] + ' · ' + row[1] : t.start;
+  get('#prompt code').textContent = '$' + skills[selected];
+  get('#prompt span').textContent = row ? row[2] : t.example;
+  get('#help').textContent = row ? '' : t.intro;
+  get('.reset span').textContent = t.router;
+  get('.reset').style.display = row ? '' : 'none';
+  get('.source span').textContent = t.source;
+  get('.source').href = 'https://github.com/YCC-Lover/research-starter-skills/blob/main/skills/' + skills[selected] + '/SKILL.md';
+  get('.copy span').textContent = t.copy;
+  get('#status').textContent = '';
+  const poster = get('.download');
+  const canDownload = embeddedPosters || location.protocol !== 'file:';
+  poster.querySelector('span').textContent = canDownload ? t.download : t.view;
+  poster.href = embeddedPosters ? embeddedPosters[language] : '../images/atlas-' + language + '.png';
+  if (canDownload) poster.download = 'research-starter-skills-' + language + '.png';
+  else poster.querySelector('svg').replaceWith(get('.source svg').cloneNode(true));
+  get('#note').textContent = t.note;
+  get('#legend').replaceChildren(...t.states.map(state => {
+    const label = document.createElement('span');
+    label.textContent = state;
+    return label;
+  }));
+}
+
+function choose(index) {
+  location.hash = language + (index ? '/' + index : '');
+  draw();
+  if (get('#prompt').getBoundingClientRect().bottom > window.innerHeight) {
+    get('#detail').scrollIntoView({block:'nearest'});
+  }
+}
+get('.reset').addEventListener('click', () => {choose(0); get('.copy').focus({preventScroll:true});});
+get('.copy').addEventListener('click', async () => {
+  const t = editions[language];
+  const prompt = get('#prompt');
+  const content = prompt.textContent;
+  try {
+    await navigator.clipboard.writeText(content);
+    if (prompt.textContent !== content) return;
+    get('.copy span').textContent = t.done;
+    clearTimeout(timer);
+    timer = setTimeout(() => get('.copy span').textContent = t.copy, 1600);
+  } catch {
+    const r = document.createRange();
+    r.selectNodeContents(prompt);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(r);
+    get('#status').textContent = t.select;
+  }
+});
+window.addEventListener('hashchange', draw);
+draw();
+</script>
+</body>
+</html>

@@ -8,16 +8,18 @@ New to research and working with little day-to-day guidance? Bring Codex a note,
 
 **[Install](#quick-start) · [Try a worked example](examples/worked/checks.md) · [See the files](#deliverables) · [Guides](docs/README.md) · [Credits](#credits) · [中文](README.md)**
 
+**Research map** · [简体中文](docs/atlas/zh.md) · [English](docs/atlas/en.md) · [日本語](docs/atlas/ja.md) · [한국어](docs/atlas/ko.md) · [Español](docs/atlas/es.md) · [Français](docs/atlas/fr.md)
+
+[![A pop-up book connects study design, literature, data and figures, writing, peer review and presentations. Open the English map for prompts.](docs/images/atlas-en.png)](docs/atlas/en.md)
+
+[Explore the prompts](docs/atlas/en.md) · [Download the multilingual map (main branch)](https://github.com/YCC-Lover/research-starter-skills/archive/refs/heads/main.zip). Unzip and open `docs/atlas/index.html` to pick a scene, switch languages and copy a prompt. No installation needed.
+
 > **A first request**<br>
 > Use $research-starter-paper. I want to study how first-year graduate students adjust to a new research group. I have no formal interview data. Help me frame one question for my supervisor.
 >
 > **One possible result**<br>
 > When students have a question at a group meeting, how do they decide whether to ask it on the spot?<br>
 > [Original synthetic exercise and recorded responses in Chinese](evals/integration-v22/REPORT.md)
-
-![Research Starter Skills concept map: one router, six task-selected modules and evidence boundaries](docs/images/workflow-product.png)
-
-Generated with GPT-image. This is conceptual artwork, not a software interface or research data. [Generation notes](docs/images/workflow-product.prompt.md) · [More examples](examples/SHOWCASE.md)
 
 ## Start With the Problem
 
@@ -101,6 +103,10 @@ This is an actual PowerPoint render from the four-slide v2.1.0 synthetic teachin
 The file contains a native Chart, Table, embedded workbook, OMML formula and four note pages. A separate cover-only edit preserved 15 untouched slide/master/layout/note parts byte-for-byte. The inputs are synthetic teaching materials, not real research findings. [Preview provenance](docs/images/presentation-native.source.md)
 
 ## One Router, Six Modules
+
+![Research Starter Skills concept map: one router, six task-selected modules and evidence boundaries](docs/images/workflow-product.png)
+
+The original diagram shows how the modules connect. Both illustrations use GPT Image; the charts are conceptual. [Map design and prompt](docs/images/research-atlas.prompt.md) · [Original notes](docs/images/workflow-product.prompt.md) · [More examples](examples/SHOWCASE.md)
 
 Start with [`$research-starter-paper`](skills/research-starter-paper/SKILL.md) or choose a specific entry:
 

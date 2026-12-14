@@ -27,6 +27,12 @@
 
 ## 场景一：不确定从哪个模块开始
 
+**科研地图**　[简体中文](../docs/atlas/zh.md) · [English](../docs/atlas/en.md) · [日本語](../docs/atlas/ja.md) · [한국어](../docs/atlas/ko.md) · [Español](../docs/atlas/es.md) · [Français](../docs/atlas/fr.md)
+
+[![科研立体书：六个场景对应六种研究任务，红书签连接证据](../docs/images/atlas-zh.png)](../docs/atlas/zh.md)
+
+从任一场景开始。每种语言都有总入口示例和六个模块提问。[设计与生成说明](../docs/images/research-atlas.prompt.md)
+
 **输入：** 已有研究笔记、草稿与证据，以及本次范围。
 
 **过程：** 总入口识别任务，只读取相关模块；单段改写不强制启动全流程。
